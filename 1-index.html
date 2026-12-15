@@ -1,0 +1,1603 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مِعيار — برامج تدريبية جاهزة للطباعة للمدربين</title>
+<meta name="description" content="مِعيار: المدرب يختار الرياضة والمرحلة السنية وعدد الأسابيع، والموقع يطلّع برنامج تدريبي كامل جاهز للطباعة على A4: غلاف، قواعد، جدول حمل، صفحة لكل أسبوع، وصفحة ملاحظات.">
+<meta name="theme-color" content="#101B2B">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23101B2B'/%3E%3Cpath d='M9 21h14M9 16h9M9 11h12' stroke='%23C7F36B' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================================
+   مِعيار / MI'YAR — طبقة العرض
+   كحلي أساسي · ليموني للأفعال · تركواز لمؤشرات الأداء · أوف وايت للخلفية
+   ========================================================================== */
+
+:root {
+  --navy: #101B2B;
+  --navy-2: #1B2A3D;
+  --lime: #C7F36B;
+  --lime-dark: #B4E255;
+  --lime-tint: #F5FBE4;
+  --teal: #42B7A5;
+  --teal-dark: #2E8F80;
+  --teal-tint: #E9F7F4;
+  --ink: #101B2B;
+  --ink-soft: #64748B;
+  --line: #E3E6EA;
+  --line-soft: #EDEFF2;
+  --paper: #F5F4EF;
+  --sheet: #FFFFFF;
+  --radius: 14px;
+  --radius-sm: 10px;
+
+  --font-body: 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, system-ui, sans-serif;
+  --font-head: 'Alexandria', 'IBM Plex Sans Arabic', system-ui, sans-serif;
+  --font-num: 'Inter', 'IBM Plex Sans Arabic', system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+  margin: 0 0 8px;
+  line-height: 1.35;
+  font-family: var(--font-head);
+  font-weight: 700;
+  letter-spacing: -.01em;
+}
+
+p { margin: 0 0 10px; }
+a { color: var(--navy); }
+a:focus-visible, button:focus-visible, input:focus-visible {
+  outline: 3px solid rgba(199, 243, 107, .7);
+  outline-offset: 2px;
+}
+
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 18px; }
+
+/* ---------- الهيدر ---------- */
+.topbar {
+  background: var(--navy);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+.topbar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 66px; }
+.brand { display: flex; align-items: baseline; gap: 10px; text-decoration: none; color: #fff; font-family: var(--font-head); font-weight: 700; font-size: 21px; }
+.brand .latin { font-family: var(--font-num); font-size: 12px; letter-spacing: .16em; color: var(--lime); font-weight: 600; }
+.brand span.sub { font-family: var(--font-body); font-size: 12.5px; font-weight: 400; color: #A9B4C2; }
+.topbar nav { display: flex; gap: 20px; font-size: 14px; }
+.topbar nav a { text-decoration: none; color: #C3CCD8; padding: 5px 0; border-bottom: 2px solid transparent; }
+.topbar nav a:hover { color: #fff; }
+.topbar nav a.on { color: var(--lime); border-bottom-color: var(--lime); }
+
+/* ---------- الصفحة الرئيسية ---------- */
+.hero { padding: 46px 0 12px; }
+.hero h1 { font-size: clamp(28px, 4.4vw, 44px); max-width: 24ch; color: var(--navy); }
+.hero .lead { font-size: clamp(15px, 2vw, 18px); color: var(--ink-soft); max-width: 62ch; }
+.hero .eyebrow {
+  display: inline-block; font-size: 12.5px; font-weight: 600; color: var(--navy);
+  background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 5px 13px; margin-bottom: 16px;
+}
+
+.builder {
+  background: var(--sheet); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 24px; margin: 24px 0 36px; box-shadow: 0 1px 2px rgba(16, 27, 43, .05);
+}
+.builder .step { margin-bottom: 24px; }
+.builder .step:last-of-type { margin-bottom: 8px; }
+.step-head { display: flex; align-items: center; gap: 10px; margin-bottom: 13px; }
+.step-num {
+  width: 26px; height: 26px; border-radius: 8px; background: var(--navy); color: var(--lime);
+  font-family: var(--font-num); font-size: 13px; font-weight: 700; display: grid; place-items: center; flex: none;
+}
+.step-head h2 { font-size: 16px; margin: 0; color: var(--navy); }
+.step-head .hint { font-size: 12.5px; color: var(--ink-soft); font-weight: 400; }
+
+.choices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.choice {
+  position: relative; text-align: right; background: #fff; border: 1px solid var(--line);
+  border-radius: var(--radius); padding: 14px 15px; cursor: pointer; font: inherit; color: inherit;
+  transition: border-color .15s, background .15s, box-shadow .15s;
+}
+.choice:hover:not(:disabled) { border-color: #B9C2CC; box-shadow: 0 2px 8px rgba(16, 27, 43, .06); }
+.choice.on { border-color: var(--navy); box-shadow: inset 0 0 0 1px var(--navy); background: var(--lime-tint); }
+.choice.on::after {
+  content: '✓'; position: absolute; top: 11px; left: 12px; width: 20px; height: 20px; border-radius: 50%;
+  background: var(--lime); color: var(--navy); font-size: 12px; font-weight: 800; display: grid; place-items: center;
+}
+.choice:disabled { cursor: not-allowed; opacity: .6; background: #FBFAF7; }
+.choice .t { font-weight: 600; font-size: 15px; display: block; color: var(--navy); }
+.choice .d { font-size: 12.5px; color: var(--ink-soft); display: block; }
+.choice .soon {
+  display: inline-block; font-size: 11px; font-weight: 600; color: var(--ink-soft);
+  background: #F1F3F6; border-radius: 999px; padding: 2px 9px; margin-top: 7px;
+}
+
+.weeks { display: flex; flex-wrap: wrap; gap: 8px; }
+.wk {
+  min-width: 48px; height: 44px; border-radius: var(--radius-sm); border: 1px solid var(--line); background: #fff;
+  font-family: var(--font-num); font-size: 15px; font-weight: 600; color: var(--navy); cursor: pointer;
+  transition: background .15s, color .15s, border-color .15s;
+}
+.wk:hover { border-color: #B9C2CC; }
+.wk.on { background: var(--navy); border-color: var(--navy); color: var(--lime); }
+.wk-note { font-size: 12.5px; color: var(--ink-soft); margin-top: 10px; }
+
+.matchrow { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 16px; padding-top: 15px; border-top: 1px solid var(--line-soft); }
+.match-label { font-size: 13.5px; font-weight: 600; color: var(--navy); }
+.matchrow input[type="date"] {
+  font: inherit; font-size: 14px; height: 50px; padding: 0 13px; border: 1px solid var(--line);
+  border-radius: var(--radius-sm); background: #fff; color: var(--navy); font-family: var(--font-num);
+}
+.matchrow input[type="date"]:disabled { opacity: .45; background: #FBFAF7; }
+.match-unknown { display: inline-flex; align-items: center; gap: 8px; font-size: 13.5px; color: var(--ink-soft); cursor: pointer; }
+.match-unknown input { width: 18px; height: 18px; accent-color: var(--teal); }
+
+.details { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.field label { display: block; font-size: 12.5px; font-weight: 600; color: var(--ink-soft); margin-bottom: 6px; }
+.field input {
+  width: 100%; font: inherit; font-size: 14px; height: 50px; padding: 0 13px;
+  border: 1px solid var(--line); border-radius: var(--radius-sm); background: #fff; color: var(--navy);
+}
+.field input:focus, .matchrow input[type="date"]:focus { outline: none; border-color: var(--navy); box-shadow: 0 0 0 3px rgba(199, 243, 107, .45); }
+
+.actions { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--line-soft); }
+.btn {
+  font: inherit; font-weight: 600; border-radius: var(--radius-sm); height: 48px; padding: 0 22px;
+  cursor: pointer; border: 1px solid transparent; text-decoration: none;
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; white-space: nowrap;
+  transition: background .15s, border-color .15s, color .15s;
+}
+.btn-primary { background: var(--lime); color: var(--navy); border-color: var(--lime); }
+.btn-primary:hover { background: var(--lime-dark); border-color: var(--lime-dark); }
+.btn-ghost { background: #fff; border-color: var(--line); color: var(--navy); }
+.btn-ghost:hover { border-color: #B9C2CC; }
+.actions .note { font-size: 12.5px; color: var(--ink-soft); }
+
+/* ---------- إزاي بيشتغل ---------- */
+.steps3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 10px 0 36px; }
+.steps3 .box { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; }
+.steps3 .box h3 { font-size: 15px; color: var(--navy); }
+.steps3 .box p { font-size: 13.5px; color: var(--ink-soft); margin: 0; }
+.steps3 .box .n { font-family: var(--font-num); font-size: 12px; font-weight: 700; color: var(--teal-dark); }
+
+.section-title { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 32px 0 14px; }
+.section-title h2 { font-size: 19px; margin: 0; color: var(--navy); }
+.section-title span { font-size: 12.5px; color: var(--ink-soft); }
+
+.catalog { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-bottom: 44px; }
+.cat { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; }
+.cat h3 { font-size: 15px; margin-bottom: 10px; color: var(--navy); }
+.cat ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.cat li { display: flex; align-items: center; justify-content: space-between; font-size: 13.5px; padding: 9px 0; border-bottom: 1px solid var(--line-soft); }
+.cat li:last-child { border-bottom: 0; }
+.cat .ready { color: var(--teal-dark); background: var(--teal-tint); border-radius: 999px; padding: 2px 10px; font-size: 11.5px; font-weight: 600; }
+.cat .later { color: var(--ink-soft); background: #F1F3F6; border-radius: 999px; padding: 2px 10px; font-size: 11.5px; font-weight: 600; }
+
+.site-footer { background: #fff; border-top: 1px solid var(--line); padding: 26px 0 44px; font-size: 12.5px; color: var(--ink-soft); }
+.site-footer p { margin: 0 0 5px; }
+
+/* ---------- صفحة إزاي بنبني ---------- */
+.prose { max-width: 760px; margin: 0 auto; }
+.prose h1 { font-size: clamp(24px, 3.6vw, 32px); margin: 34px 0 14px; color: var(--navy); }
+.prose h2 { font-size: 19px; margin: 28px 0 8px; color: var(--navy); }
+.prose ol, .prose ul { padding-inline-start: 22px; }
+.prose li { margin-bottom: 8px; }
+.prose .callout { background: var(--lime-tint); border: 1px solid #E4F0C8; border-radius: var(--radius); padding: 16px 18px; font-size: 14px; }
+.prose table { width: 100%; border-collapse: collapse; font-size: 13.5px; margin: 10px 0 18px; background: #fff; border-radius: var(--radius); overflow: hidden; }
+.prose th, .prose td { border-bottom: 1px solid var(--line); padding: 10px 12px; text-align: right; }
+.prose th { background: #F7F8FA; font-weight: 600; color: var(--navy); }
+
+/* ==========================================================================
+   المستند — أوراق A4 (ورق أبيض، نص كحلي)
+   ========================================================================== */
+
+.docbar { position: sticky; top: 66px; z-index: 15; background: #fff; border-bottom: 1px solid var(--line); }
+.docbar .wrap { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 11px 18px; }
+.docbar .title { font-family: var(--font-head); font-weight: 700; font-size: 15px; color: var(--navy); }
+.docbar .meta { font-size: 12.5px; color: var(--ink-soft); }
+.docbar .spacer { flex: 1; }
+.docbar .btn { height: 44px; }
+
+.doc { padding: 24px 0 56px; }
+.sheet {
+  background: var(--sheet); width: 210mm; min-height: 297mm; margin: 0 auto 18px;
+  padding: 14mm 14mm 12mm; position: relative; border-radius: var(--radius);
+  box-shadow: 0 8px 24px -18px rgba(16, 27, 43, .45), 0 0 0 1px var(--line);
+  display: flex; flex-direction: column;
+}
+.sheet-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 10.5px; color: var(--ink-soft); border-bottom: 1px solid var(--line); padding-bottom: 6px; margin-bottom: 16px; }
+.sheet-foot { margin-top: auto; padding-top: 8px; border-top: 1px solid var(--line); font-size: 10px; color: #8A93A0; display: flex; justify-content: space-between; gap: 10px; }
+
+/* الغلاف */
+.cover-top { font-size: 11px; font-weight: 700; color: var(--navy); letter-spacing: .02em; margin-bottom: 8px; }
+.cover h1 { font-size: 30px; margin-bottom: 6px; color: var(--navy); }
+.cover .sub { font-size: 13px; color: var(--ink-soft); margin-bottom: 26px; }
+.cover-fields { display: grid; gap: 11px; margin-bottom: 24px; max-width: 76%; }
+.cover-field { display: flex; align-items: baseline; gap: 8px; font-size: 13.5px; }
+.cover-field .k { font-weight: 600; color: var(--ink); white-space: nowrap; }
+.cover-field .v { flex: 1; border-bottom: 1px dotted #9AA3AE; padding-bottom: 2px; min-height: 19px; color: var(--ink); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.cover-field .v.empty { color: transparent; }
+.cover-match { background: var(--lime-tint); border: 1px solid #E4F0C8; border-radius: var(--radius-sm); padding: 9px 13px; font-size: 12px; color: var(--navy); margin-bottom: 16px; }
+.cover-match b { font-family: var(--font-num); font-size: 13px; }
+
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--line); border-radius: var(--radius-sm); overflow: hidden; margin-bottom: 22px; }
+.stat { padding: 13px 10px; text-align: center; border-left: 1px solid var(--line); }
+.stat:first-child { border-left: 0; }
+.stat .n { font-family: var(--font-num); font-size: 24px; font-weight: 700; line-height: 1.1; display: block; color: var(--navy); }
+.stat .l { font-size: 10.5px; color: var(--ink-soft); display: block; margin-top: 3px; line-height: 1.4; }
+
+.cover-note { font-size: 10.6px; line-height: 1.75; color: #3D4753; background: #FAFAF7; border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 12px 14px; margin-bottom: 18px; }
+.prebox { border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 12px 14px; }
+.prebox h3 { font-size: 12.5px; margin-bottom: 8px; color: var(--navy); }
+.prebox ul { margin: 0; padding-inline-start: 18px; font-size: 11.5px; line-height: 1.8; }
+
+/* صفحة القواعد */
+.rule-list { counter-reset: r; list-style: none; padding: 0; margin: 0 0 12px; display: grid; gap: 6px; }
+.rule-list li { counter-increment: r; position: relative; padding-inline-start: 26px; font-size: 10.4px; line-height: 1.7; }
+.rule-list li::before {
+  content: counter(r); position: absolute; inset-inline-start: 0; top: 1px; width: 18px; height: 18px;
+  background: #F1F3F6; color: var(--navy); border-radius: 50%; font-family: var(--font-num);
+  font-size: 10px; font-weight: 700; display: grid; place-items: center;
+}
+.doc h2.sec { font-size: 16px; margin: 0 0 3px; color: var(--navy); }
+.doc .lead { font-size: 11.5px; color: var(--ink-soft); margin-bottom: 14px; }
+.doc h3.sub { font-family: var(--font-head); font-size: 12.5px; margin: 16px 0 6px; color: var(--navy); }
+
+/* الجداول */
+table.t { width: 100%; border-collapse: collapse; font-size: 9.8px; }
+table.t th, table.t td { border: 1px solid var(--line); padding: 3px 5px; text-align: right; vertical-align: top; line-height: 1.55; }
+table.t th { background: #F7F8FA; font-weight: 600; font-size: 9.2px; color: var(--navy); }
+table.t td.num { font-family: var(--font-num); white-space: nowrap; }
+table.t.compact th, table.t.compact td { padding: 5px 6px; font-size: 10.5px; }
+
+.load-note { font-size: 9.8px; line-height: 1.7; color: #3D4753; margin-top: 6px; }
+.checks { margin: 9px 0 0; padding: 0; list-style: none; display: grid; gap: 3px; }
+.checks li { font-size: 9.6px; color: #2F4A3D; }
+.checks li b { color: var(--teal-dark); }
+
+.chart { margin-top: 12px; }
+.chart-cap { font-size: 9px; color: var(--ink-soft); margin-bottom: 4px; }
+.chart .bars { display: flex; align-items: flex-end; gap: 5px; height: 84px; border-bottom: 1px solid var(--line); padding-top: 12px; }
+.chart .bar { flex: 1; background: var(--teal); border-radius: 4px 4px 0 0; }
+.chart .bar.light { background: #D7DDE4; }
+.chart .xlab { display: flex; gap: 5px; margin-top: 4px; }
+.chart .xlab span { flex: 1; display: flex; flex-direction: column; align-items: center; line-height: 1.35; }
+.chart .xlab b { font-family: var(--font-num); font-size: 9px; color: var(--navy); }
+.chart .xlab i { font-family: var(--font-num); font-style: normal; font-size: 8px; color: var(--ink-soft); }
+
+/* صفحات الأسابيع */
+.wk-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; border-bottom: 2px solid var(--navy); padding-bottom: 5px; margin-bottom: 7px; }
+.wk-head .r { font-size: 11px; color: var(--ink-soft); }
+.wk-head h2 { font-size: 17px; margin: 1px 0 0; color: var(--navy); }
+.wk-head .l { text-align: left; font-size: 10.5px; color: var(--ink-soft); line-height: 1.7; }
+.wk-head .l b { display: block; font-family: var(--font-num); font-size: 14px; color: var(--navy); }
+.wk-goal { font-size: 10.4px; line-height: 1.6; background: #FAFAF7; border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 5px 8px; margin-bottom: 8px; }
+
+.sess { margin-bottom: 9px; break-inside: avoid; }
+.sess-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 3px; }
+.sess-head h3 { font-size: 12px; margin: 0; color: var(--navy); }
+.sess-head .tags { display: flex; gap: 5px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
+.sess-head .tag { font-size: 9.6px; font-weight: 600; color: var(--navy); background: #F1F3F6; border-radius: 999px; padding: 2px 9px; white-space: nowrap; }
+.sess-head .tag.alt { color: var(--ink-soft); background: #FAFAF7; border: 1px solid var(--line); }
+.warm, .cool { font-size: 9.6px; line-height: 1.65; color: #3D4753; background: #FAFAF7; border-radius: 5px; padding: 3px 7px; }
+.warm { margin-bottom: 3px; }
+.cool { margin-top: 3px; }
+.warm b, .cool b { color: var(--navy); }
+
+.afterbox { margin-top: 14px; border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 12px 14px; background: #FAFAF7; }
+.afterbox h3 { font-size: 12.5px; margin-bottom: 6px; color: var(--navy); }
+.afterbox ul { margin: 0; padding-inline-start: 18px; font-size: 11px; line-height: 1.8; }
+
+/* صفحة المدرب */
+.monitor { list-style: none; counter-reset: m; padding: 0; margin: 0 0 18px; display: grid; gap: 9px; }
+.monitor li { counter-increment: m; position: relative; padding-inline-start: 26px; font-size: 10.6px; line-height: 1.7; }
+.monitor li::before {
+  content: counter(m); position: absolute; inset-inline-start: 0; top: 1px; width: 18px; height: 18px;
+  border: 1px solid var(--teal); color: var(--teal-dark); border-radius: 50%; font-family: var(--font-num);
+  font-size: 10px; font-weight: 700; display: grid; place-items: center;
+}
+.lines { display: grid; gap: 15px; margin-bottom: 12px; }
+.lines div { border-bottom: 1px dotted #C4CAD2; height: 15px; }
+
+/* ---------- موبايل ---------- */
+@media screen and (max-width: 820px) {
+  .choices, .steps3, .catalog { grid-template-columns: 1fr; }
+  .details { grid-template-columns: repeat(2, 1fr); }
+  .sheet { width: auto; min-height: 0; padding: 20px 16px; margin-bottom: 12px; }
+  .docbar { position: static; }
+  .docbar .wrap { padding: 10px 14px; gap: 8px; }
+  .docbar .btn { height: 44px; font-size: 13px; padding: 0 15px; }
+  .brand span.sub, .brand .latin { display: none; }
+  .stats { grid-template-columns: repeat(2, 1fr); }
+  .stat:nth-child(2) { border-left: 0; }
+  .stat:nth-child(n+3) { border-top: 1px solid var(--line); }
+  .wk-head { flex-direction: column; gap: 6px; }
+  .wk-head .l { text-align: right; }
+}
+
+@media screen and (max-width: 560px) {
+  table.t.responsive thead { display: none; }
+  table.t.responsive tr { display: block; border: 1px solid var(--line); border-radius: var(--radius-sm); margin-bottom: 8px; background: #fff; }
+  table.t.responsive td { display: flex; gap: 10px; border: 0; border-bottom: 1px solid var(--line-soft); font-size: 11.5px; padding: 6px 9px; }
+  table.t.responsive td:last-child { border-bottom: 0; }
+  table.t.responsive td::before { content: attr(data-label); flex: none; width: 74px; color: var(--ink-soft); font-size: 10.5px; font-weight: 600; }
+  table.t.responsive td:first-child { background: #FAFAF7; font-weight: 600; }
+}
+
+/* ---------- الطباعة: أبيض وأسود نصي ---------- */
+@page { size: A4; margin: 12mm; }
+
+@media print {
+  .no-print, .topbar, .docbar, .site-footer { display: none !important; }
+  html, body { background: #fff; color: #000; }
+  body { font-size: 9.6pt; line-height: 1.6; font-family: 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, sans-serif; }
+  .doc { padding: 0; }
+  .sheet {
+    width: auto; min-height: 266mm; margin: 0; padding: 0; box-shadow: none; border-radius: 0;
+    break-after: page; page-break-after: always; display: flex; flex-direction: column; background: #fff;
+  }
+  .sheet:last-child { break-after: auto; page-break-after: auto; }
+  .sess { break-inside: avoid; page-break-inside: avoid; }
+  table.t { break-inside: auto; }
+  table.t tr { break-inside: avoid; }
+  thead { display: table-header-group; }
+  a { color: inherit; text-decoration: none; }
+
+  h1, h2, h3, .doc h2.sec, .doc h3.sub, .wk-head h2, .sess-head h3 { color: #000 !important; }
+  .sheet-head, .sheet-foot, .doc .lead, .load-note, .cover .sub { color: #444 !important; border-color: #ccc !important; }
+  table.t th { background: #F2F2F2 !important; color: #000 !important; border-color: #BBB !important; }
+  table.t th, table.t td { border-color: #BBB !important; }
+  .sess-head .tag, .sess-head .tag.alt { background: #F2F2F2 !important; color: #000 !important; border-color: #CCC !important; }
+  .warm, .cool, .wk-goal, .afterbox, .cover-note, .prebox, .cover-match { background: #FAFAFA !important; border-color: #CCC !important; color: #000 !important; }
+  .rule-list li::before, .monitor li::before { background: #F2F2F2 !important; color: #000 !important; border-color: #999 !important; }
+  .checks li, .checks li b { color: #000 !important; }
+  .chart .bar { background: #999 !important; }
+  .chart .bar.light { background: #DDD !important; }
+  .stat .n, .wk-head .l b, .cover-field .v, .chart .xlab b { color: #000 !important; }
+  .cover-field .v.empty { color: transparent !important; }
+  .wk-head { border-bottom-color: #000 !important; }
+  .lines div { border-bottom-color: #AAA !important; }
+}
+
+</style>
+</head>
+<body>
+<header class="topbar no-print">
+  <div class="wrap">
+    <a class="brand" href="#/">
+      <span>مِعيار</span>
+      <span class="latin">MI'YAR</span>
+      <span class="sub">برامج تدريبية جاهزة للطباعة</span>
+    </a>
+    <nav>
+      <a href="#/" data-nav="home">الرئيسية</a>
+      <a href="#/how" data-nav="how">إزاي بنبني البرنامج</a>
+    </nav>
+  </div>
+</header>
+
+<main id="app"></main>
+
+<footer class="site-footer no-print">
+  <div class="wrap">
+    <p>مِعيار — نسخة أولى. البرنامج مرجع للمدرب وبيتنفذ تحت إشرافه، ومش بديل عن الكشف الطبي لأي لاعب عنده ألم.</p>
+    <p>الطباعة على ورق A4، صفحة لكل أسبوع. لو الطابعة بتقص الهامش، اختار «Fit to page» أو «حجم فعلي 100%».</p>
+  </div>
+</footer>
+
+<script>
+/* ==========================================================================
+   مكتبة المحتوى — كرة القدم، مرحلة 10 إلى 13 سنة
+   المرجع: برنامج تدريبي — كرة القدم · 10 إلى 13 سنة · 8 أسابيع · 4 وحدات أسبوعيًا · 75 دقيقة للوحدة
+   كل وحدة: تسخين + بلوكات الجزء الرئيسي + تبريد.
+   كل بلوك: الجزء / المحتوى / الجرعة / الراحة / RPE / الدقايق
+   ========================================================================== */
+
+const WARM = {
+  A: 'جري خفيف 3 دقايق + حركة مفاصل (رقبة، كتف، ورق، ركبة، كاحل) 4 دقايق + سلم رشاقة: خطوة أمامية وجانبية 5 دقايق',
+  B: 'جري خفيف 3 دقايق + حركة مفاصل 4 دقايق + تنشيط: قفز خفيف في المكان 2 دقيقة + جري بخطوات قصيرة 3 دقايق',
+  C: 'جري خفيف 4 دقايق + حركة مفاصل 4 دقايق + جري متدرج: 3 × 20 متر 4 دقايق',
+  D: 'جري خفيف 3 دقايق + حركة مفاصل 4 دقايق + تمرير ثنائي سريع 5 دقايق',
+  E: 'مشي سريع 4 دقايق + حركة كاحل وورك 4 دقايق + تنفس عميق 4 دقايق',
+  As: 'جري خفيف 2 دقيقة + حركة مفاصل 3 دقايق + سلم رشاقة 5 دقايق',
+  Cs: 'جري خفيف 3 دقايق + حركة مفاصل 3 دقايق + جري متدرج 4 دقايق',
+  Ds: 'جري خفيف 2 دقيقة + حركة مفاصل 3 دقايق + تمرير ثنائي 5 دقايق',
+  Es: 'مشي سريع 3 دقايق + حركة كاحل وورك 3 دقايق + تنفس 4 دقايق'
+};
+
+const COOL = {
+  A: 'مشي 4 دقايق + 12 إطالة × 30 ثانية + كلام مع الفريق 2 دقيقة',
+  B: 'مشي 4 دقايق + إطالة أمامية وخلفية 6 دقايق + كلام 2 دقيقة',
+  C: 'مشي 5 دقايق + إطالة 5 دقايق + كلام 2 دقيقة',
+  D: 'مشي 4 دقايق + إطالة 6 دقايق + مراجعة القرارات 2 دقيقة',
+  E: 'إطالة طويلة 8 دقايق + تنفس 2 دقيقة + كلام 2 دقيقة',
+  As: 'مشي 3 دقايق + إطالة 5 دقايق + كلام 2 دقيقة',
+  Bs: 'مشي 4 دقايق + إطالة 4 دقايق + كلام 2 دقيقة',
+  Ds: 'مشي 3 دقايق + إطالة 5 دقايق + مراجعة 2 دقيقة',
+  Es: 'إطالة 6 دقايق + تنفس 2 دقيقة + كلام 2 دقيقة'
+};
+
+/* أنواع الوحدات */
+const TYPES = {
+  A: { code: 'A', name: 'تمهيدي حركي/تقني', content: 'تحكم بالكرة وتمرير ومهارة، بلا أثقال.' },
+  B: { code: 'B', name: 'قوة وسرعة', content: 'وزن الجسم وعدو قصير، 2 إلى 3 مجموعات.' },
+  C: { code: 'C', name: 'تحمل', content: 'جري متقطع وألعاب حركية، شدة متوسطة.' },
+  D: { code: 'D', name: 'تكتيك ومواقف لعب', content: 'لعب مصغر ومواقف تخصصية حسب الهدف.' },
+  E: { code: 'E', name: 'استشفاء ومرونة', content: 'مشي وإطالات ولعب حر، بلا حمل.' }
+};
+
+/* ==========================================================================
+   الأسابيع المرجعية الثمانية
+   ========================================================================== */
+
+const CANON_WEEKS = [
+  {
+    n: 1, phase: 'prep', phaseLabel: 'تمهيدي', minutes: 75,
+    goal: 'إعادة الحركة والتحكم بالكرة، وبناء عادة 4 وحدات في الأسبوع.',
+    sessions: [
+      {
+        day: 'السبت', type: 'A', title: 'تحكم بالكرة والتمرير القصير', warm: 'A', cool: 'A',
+        blocks: [
+          { part: 'تحكم بالكرة', content: 'لمسات داخل وخارج القدم في مساحة 20×20 م، كل لاعب بكرة', dose: '3 × 3 دقايق', rest: '90 ثانية', rpe: 5, min: 12 },
+          { part: 'تمرير ثنائي', content: 'تمريرة باطن القدم مسافة 10 م واستلام بالنصف البعيد، لكل رجل', dose: '3 × 4 دقايق', rest: '90 ثانية', rpe: 5, min: 15 },
+          { part: 'روندو 4 ضد 2', content: 'مربع 12×12 م، المدافعان يتبادلان مكانهما بعد كل قطع', dose: '3 × 4 دقايق', rest: '60 ثانية', rpe: 5, min: 14 },
+          { part: 'لعب مصغر 3 ضد 3', content: 'مساحة 20×25 م، هدفان صغيران بعرض 3 م', dose: '3 × 2 دقايق', rest: '120 ثانية', rpe: 5, min: 10 }
+        ]
+      },
+      {
+        day: 'الاتنين', type: 'B', title: 'قوة الجسم والسرعة القصيرة', warm: 'B', cool: 'B',
+        blocks: [
+          { part: 'قوة بوزن الجسم', content: 'قرفصاء 2×8، اندفاع مشي 2×8 لكل رجل، بلانك 2×20 ثانية، بطن 2×10', dose: '2 دوائر × 10 دقايق', rest: 'داخل الدايرة', rpe: 5, min: 20 },
+          { part: 'عدو مسافات قصيرة', content: 'عدو 15 م من الوقوف، 4 عدوات في المجموعة، تصحيح وضع البداية', dose: '3 × 5 دقايق', rest: '90 ثانية', rpe: 5.5, min: 18 },
+          { part: 'لعبة استجابة', content: 'أوامر: أصفر جري، أحمر توقف، أخضر قفز', dose: '3 × 3 دقايق', rest: '120 ثانية', rpe: 5, min: 13 }
+        ]
+      },
+      {
+        day: 'الأربعاء', type: 'E', title: 'استشفاء ومرونة', warm: 'E', cool: 'E',
+        blocks: [
+          { part: 'مرونة كاملة', content: '3 دورات: 8 إطالات × 45 ثانية مع 15 ثانية بينها (خلفية، أمامية، أربطة، كتف)، وبعدهم دقيقة تنفس', dose: '25 دقيقة', rest: '—', rpe: 3, min: 25 },
+          { part: 'لعب حر بالكرة', content: 'تنطيط وتمرير خفيف بلا سرعة', dose: '14 دقيقة', rest: '—', rpe: 3, min: 14 },
+          { part: 'لعب 5 ضد 5 بلا تسجيل', content: 'شرط لمسة واحدة قبل التمريرة', dose: '3 × 3 دقايق', rest: '90 ثانية', rpe: 4, min: 12 }
+        ]
+      },
+      {
+        day: 'الجمعة', type: 'A', title: 'التحكم والتغطية', warm: 'A', cool: 'A',
+        blocks: [
+          { part: 'تحكم بالكرة', content: 'سحب ودفع، ودوران داخلي وخارجي', dose: '3 × 4 دقايق', rest: '60 ثانية', rpe: 5, min: 14 },
+          { part: 'روندو 4 ضد 2', content: 'مربع 12×12 م، تمرير بلمستين كحد أقصى', dose: '3 × 6 دقايق', rest: '90 ثانية', rpe: 5.5, min: 21 },
+          { part: 'لعب 4 ضد 4', content: 'مساحة 25×30 م، شرط 3 تمريرات قبل التسديد', dose: '3 × 4 دقايق', rest: '120 ثانية', rpe: 5.5, min: 16 }
+        ]
+      }
+    ]
+  },
+  {
+    n: 2, phase: 'prep', phaseLabel: 'تمهيدي', minutes: 75,
+    goal: 'تثبيت التحكم والتمرير، وزيادة التكرارات بنفس زمن الوحدة.',
+    sessions: [
+      {
+        day: 'السبت', type: 'A', title: 'التمرير في الحركة', warm: 'A', cool: 'A',
+        blocks: [
+          { part: 'تحكم بالكرة تحت ضغط وقت', content: 'كل لاعب بكرة في 15×15 م، إشارة المدرب = تغيير الاتجاه', dose: '3 × 4 دقايق', rest: '60 ثانية', rpe: 5, min: 14 },
+          { part: 'تمرير في الحركة', content: 'ثلاثي: تمرير ثم متابعة ثم استلام أمامي على مسافة 15 م', dose: '3 × 4 دقايق', rest: '120 ثانية', rpe: 5, min: 16 },
+          { part: 'روندو 5 ضد 2', content: 'دائرة قطرها 14 م', dose: '3 × 6 دقايق', rest: '90 ثانية', rpe: 6, min: 21 }
+        ]
+      },
+      {
+        day: 'الاتنين', type: 'B', title: 'قوة الجسم والسرعة', warm: 'B', cool: 'B',
+        blocks: [
+          { part: 'قوة بوزن الجسم', content: 'قرفصاء 3×8، اندفاع مشي 3×8 لكل رجل، بلانك 3×20 ثانية، بطن 3×12', dose: '2 دوائر × 11 دقيقة', rest: 'داخل الدايرة', rpe: 5.5, min: 22 },
+          { part: 'عدو مسافات قصيرة', content: 'عدو 15 م من الوقوف، 5 عدوات في المجموعة، راحة كاملة بين كل عدو', dose: '3 × 4 دقايق', rest: '120 ثانية', rpe: 6, min: 16 },
+          { part: 'لعبة استجابة', content: 'أوامر لونية مع تغيير اتجاه', dose: '3 × 3 دقايق', rest: '120 ثانية', rpe: 5.5, min: 13 }
+        ]
+      },
+      {
+        day: 'الأربعاء', type: 'E', title: 'استشفاء ومرونة', warm: 'E', cool: 'E',
+        blocks: [
+          { part: 'مرونة كاملة', content: '3 دورات: 8 إطالات × 45 ثانية مع 15 ثانية بينها، وإطالة صدر وكتف في الآخر', dose: '25 دقيقة', rest: '—', rpe: 3, min: 25 },
+          { part: 'لعب حر بالكرة', content: 'تنطيط وتحديات خفيفة بلا سرعة', dose: '14 دقيقة', rest: '—', rpe: 3, min: 14 },
+          { part: 'لعب 5 ضد 5 بلا تسجيل', content: 'شرط لمسة واحدة', dose: '3 × 3 دقايق', rest: '90 ثانية', rpe: 4, min: 12 }
+        ]
+      },
+      {
+        day: 'الجمعة', type: 'A', title: 'التحكم والتغطية', warm: 'A', cool: 'A',
+        blocks: [
+          { part: 'تحكم بالكرة', content: 'سحب ودفع ودوران، بالرجلين', dose: '3 × 4 دقايق', rest: '60 ثانية', rpe: 5.5, min: 14 },
+          { part: 'روندو 4 ضد 2', content: 'مربع 12×12 م، المدافع يضغط 3 ثوان', dose: '3 × 6 دقايق', rest: '90 ثانية', rpe: 6, min: 21 },
+          { part: 'لعب 4 ضد 4', content: 'مساحة 25×30 م، شرط 3 تمريرات قبل التسديد', dose: '3 × 4 دقايق', rest: '120 ثانية', rpe: 6, min: 16 }
+        ]
+      }
+    ]
+  },
+  {
+    n: 3, phase: 'build', phaseLabel: 'إعداد', minutes: 75,
+    goal: 'أول وحدة تحمل، وبداية الزيادة في القوة، وأول مبدأ تكتيكي: الاستحواذ.',
+    sessions: [
+      {
+        day: 'السبت', type: 'A', title: 'الاستلام على نصف لف', warm: 'A', cool: 'A',
+        blocks: [
+          { part: 'استلام نصف لف', content: 'استلام والجسم مفتوح نحو الملعب، التمرير يأتي بزاوية', dose: '3 × 4 دقايق', rest: '120 ثانية', rpe: 5.5, min: 16 },
+          { part: 'تمرير بين خطين', content: 'لاعبان في الوسط بين 4 لاعبين على الخطوط، تمرير رأسي', dose: '3 × 6 دقايق', rest: '90 ثانية', rpe: 5.5, min: 21 },
+          { part: 'لعب 4 ضد 2 + 4', content: 'مساحة 25×30 م، اللاعبان الزائدان على الجانبين', dose: '3 × 4 دقايق', rest: '60 ثانية', rpe: 5.5, min: 14 }
+        ]
+      },
+      {
+        day: 'الاتنين', type: 'B', title: 'قوة وسرعة، بداية الزيادة', warm: 'B', cool: 'B',
+        blocks: [
+          { part: 'قوة بوزن الجسم', content: 'قرفصاء 3×9، اندفاع 3×9، بلانك 3×25 ثانية، بطن 3×12', dose: '2 دوائر × 11 دقيقة', rest: 'داخل الدايرة', rpe: 5.5, min: 22 },
+          { part: 'عدو 20 م', content: 'عدو 20 م ببداية متدرجة، 4 عدوات في المجموعة، تصحيح الوضع', dose: '3 × 4 دقايق', rest: '120 ثانية', rpe: 5.5, min: 16 },
+          { part: 'رشاقة وتغيير اتجاه', content: 'سلم رشاقة ثم تغيير اتجاه بأمر المدرب', dose: '3 × 3 دقايق', rest: '120 ثانية', rpe: 5.5, min: 13 }
+        ]
+      },
+      {
+        day: 'الأربعاء', type: 'C', title: 'أول وحدة تحمل', warm: 'C', cool: 'C',
+        blocks: [
+          { part: 'جري متقطع', content: '10 دورات: 1 دقيقة جري ثم 1 دقيقة مشي', dose: '20 دقيقة', rest: '—', rpe: 5.5, min: 20 },
+          { part: 'لعب 4 ضد 4', content: 'ملعب صغير 25×30 م', dose: '3 × 5 دقايق', rest: '90 ثانية', rpe: 5.5, min: 18 },
+          { part: 'تمرير تحت تعب', content: 'تمرير ثنائي 10 م بعد الجري مباشرة', dose: '3 × 3 دقايق', rest: '120 ثانية', rpe: 5, min: 13 }
+        ]
+      },
+      {
+        day: 'الجمعة', type: 'D', title: 'تكتيك: الاستحواذ', warm: 'D', cool: 'D',
+        blocks: [
+          { part: 'تمركز 4 ضد 2 + 4', content: 'مساحة 30×35 م، 6 تمريرات متتالية = نقطة', dose: '3 × 6 دقايق', rest: '120 ثانية', rpe: 5.5, min: 22 },
+          { part: 'بناء من الخلف', content: '3 ضد 2 في الثلث الدفاعي، الخروج بالكرة', dose: '3 × 4 دقايق', rest: '120 ثانية', rpe: 5.5, min: 16 },
+          { part: 'لعب حر 5 ضد 5', content: 'هدفان كبيران، بلا شروط', dose: '3 × 3 دقايق', rest: '120 ثانية', rpe: 5.5, min: 13 }
+        ]
+      }
+    ]
+  },
+  {
+    n: 4, phase: 'build', phaseLabel: 'إعداد', minutes: 75,
+    goal: 'الضغط بعد فقدان الكرة، وزيادة حجم القوة، وتمرير أطول.',
+    sessions: [
+      {
+        day: 'السبت', type: 'A', title: 'التحول السريع', warm: 'A', cool: 'A',
+        blocks: [
+          { part: 'استلام وتغيير اتجاه', content: 'استلام بظهر القدم والتفت نحو المساحة', dose: '3 × 4 دقايق', rest: '120 ثانية', rpe: 5.5, min: 16 },
+          { part: 'تمرير طولي', content: 'تمرير 20 إلى 25 م على لاعب متحرك مع متابعة', dose: '3 × 6 دقايق', rest: '90 ثانية', rpe: 5.5, min: 21 },
+          { part: 'لعب 4 ضد 4 بشرط', content: 'بعد كل تمريرة لازم حركة بدون كرة', dose: '3 × 4 دقايق', rest: '60 ثانية', rpe: 5.5, min: 14 }
+        ]
+      },
+      {
+        day: 'الاتنين', type: 'B', title: 'قوة وسرعة', warm: 'B', cool: 'B',
+        blocks: [
+          { part: 'قوة بوزن الجسم', content: 'قرفصاء 3×10، اندفاع 3×10، بلانك 3×30 ثانية، بطن 3×12', dose: '2 دوائر × 11 دقيقة', rest: 'داخل الدايرة', rpe: 5.5, min: 22 },
+          { part: 'عدو 20 م', content: 'عدو 20 م من وضع الانطلاق، 5 عدوات في المجموعة', dose: '3 × 4 دقايق', rest: '120 ثانية', rpe: 6, min: 16 },
+          { part: 'رشاقة وتغيير اتجاه', content: 'سلم رشاقة مع كرة', dose: '3 × 3 دقايق', rest: '120 ثانية', rpe: 5.5, min: 13 }
+        ]
+      },
+      {
+        day: 'الأربعاء', type: 'C', title: 'تحمل بشدة أعلى', warm: 'C', cool: 'C',
+        blocks: [
+          { part: 'جري متقطع', content: '10 دورات: 1 دقيقة جري ثم 1 دقيقة مشي', dose: '20 دقيقة', rest: '—', rpe: 5.5, min: 20 },
+          { part: 'لعب 4 ضد 4', content: 'ملعب 25×30 م', dose: '3 × 5 دقايق', rest: '90 ثانية', rpe: 5.5, min: 18 },
+          { part: 'تمرير تحت تعب', content: 'تمرير ثنائي 10 م بعد الجري مباشرة', dose: '3 × 3 دقايق', rest: '120 ثانية', rpe: 5.5, min: 13 }
+        ]
+      },
+      {
+        day: 'الجمعة', type: 'D', title: 'تكتيك: الضغط بعد الفقدان', warm: 'D', cool: 'D',
+        blocks: [
+          { part: 'لعب 5 ضد 5 بشرط الضغط', content: 'الضغط على حامل الكرة خلال 3 ثوان بعد الفقدان', dose: '3 × 6 دقايق', rest: '120 ثانية', rpe: 6, min: 22 },
+          { part: 'مواقف 2 ضد 2 دفاع', content: 'تأخير المهاجم ثم استعادة الكرة', dose: '3 × 4 دقايق', rest: '120 ثانية', rpe: 5.5, min: 16 },
+          { part: 'لعب حر 5 ضد 5', content: 'هدفان كبيران', dose: '3 × 3 دقايق', rest: '120 ثانية', rpe: 5.5, min: 13 }
+        ]
+      }
+    ]
+  },
+  {
+    n: 5, phase: 'build', phaseLabel: 'إعداد', minutes: 75,
+    goal: 'أعلى حمل في البرنامج، ومهارة 1 ضد 1، واللعب في الثلث الأخير.',
+    sessions: [
+      {
+        day: 'السبت', type: 'A', title: 'مهارة 1 ضد 1', warm: 'A', cool: 'A',
+        blocks: [
+          { part: 'خداع الجسم', content: 'خداع بلا كرة ثم بالكرة، 3×8 لكل اتجاه', dose: '3 × 4 دقايق', rest: '120 ثانية', rpe: 5.5, min: 16 },
+          { part: 'روندو 5 ضد 2 في مساحة ضيقة', content: 'مربع 10×10 م، لمسة واحدة', dose: '3 × 6 دقايق', rest: '90 ثانية', rpe: 6, min: 21 },
+          { part: 'لعب 3 ضد 3', content: 'كل هدف لازم يسبقه موقف 1 ضد 1', dose: '3 × 4 دقايق', rest: '60 ثانية', rpe: 6.5, min: 14 }
+        ]
+      },
+      {
+        day: 'الاتنين', type: 'B', title: 'قوة وسرعة، أعلى حجم', warm: 'B', cool: 'B',
+        blocks: [
+          { part: 'قوة بوزن الجسم', content: 'قرفصاء 3×11، اندفاع 3×11، بلانك 3×35 ثانية، بطن 3×12', dose: '2 دوائر × 11 دقيقة', rest: 'داخل الدايرة', rpe: 6, min: 22 },
+          { part: 'عدو 20 م', content: 'عدو 20 م بأقصى سرعة، 6 عدوات في المجموعة', dose: '3 × 4 دقايق', rest: '120 ثانية', rpe: 6.5, min: 16 },
+          { part: 'رشاقة وتغيير اتجاه', content: 'سلم رشاقة مع كرة وتغيير اتجاه', dose: '3 × 3 دقايق', rest: '120 ثانية', rpe: 6, min: 13 }
+        ]
+      },
+      {
+        day: 'الأربعاء', type: 'C', title: 'تحمل بمسافات أطول', warm: 'C', cool: 'C',
+        blocks: [
+          { part: 'جري متقطع', content: '6 دورات: 2 دقيقة جري ثم 1 دقيقة مشي، وبعدهم دقيقتين مشي هادي', dose: '20 دقيقة', rest: '—', rpe: 6, min: 20 },
+          { part: 'لعب 4 ضد 4', content: 'ملعب 30×35 م', dose: '3 × 5 دقايق', rest: '90 ثانية', rpe: 6, min: 18 },
+          { part: 'تمرير تحت تعب', content: 'تمرير ثنائي 12 م بعد الجري', dose: '3 × 3 دقايق', rest: '120 ثانية', rpe: 5.5, min: 13 }
+        ]
+      },
+      {
+        day: 'الجمعة', type: 'D', title: 'تكتيك: الثلث الأخير', warm: 'D', cool: 'D',
+        blocks: [
+          { part: 'لعب 6 ضد 6 بمنطقة تسجيل', content: '35×40 م، التسجيل من داخل المنطقة فقط', dose: '3 × 6 دقايق', rest: '120 ثانية', rpe: 6.5, min: 22 },
+          { part: 'مواقف 3 ضد 2 هجومية', content: 'اختيار التمريرة الأخيرة', dose: '3 × 4 دقايق', rest: '120 ثانية', rpe: 6, min: 16 },
+          { part: 'لعب حر 5 ضد 5', content: 'هدفان كبيران', dose: '3 × 3 دقايق', rest: '120 ثانية', rpe: 6, min: 13 }
+        ]
+      }
+    ]
+  },
+  {
+    n: 6, phase: 'deload', phaseLabel: 'تخفيف', minutes: 60,
+    goal: 'أسبوع تخفيف: زمن أقصر وشدة أقل بنسبة 30 في المية، والكرة مش بتغيب.',
+    sessions: [
+      {
+        day: 'السبت', type: 'A', title: 'تحكم خفيف', warm: 'As', cool: 'As',
+        blocks: [
+          { part: 'تحكم بالكرة', content: 'لمسات وتنطيط بلا سرعة', dose: '3 × 4 دقايق', rest: '60 ثانية', rpe: 5.5, min: 14 },
+          { part: 'تمرير ثنائي', content: 'تمرير 10 م باستلام بسيط', dose: '3 × 4 دقايق', rest: '60 ثانية', rpe: 5.5, min: 14 },
+          { part: 'لعب 4 ضد 4 خفيف', content: 'بلا ضغط على حامل الكرة', dose: '3 × 3 دقايق', rest: '90 ثانية', rpe: 5.5, min: 12 }
+        ]
+      },
+      {
+        day: 'الاتنين', type: 'C', title: 'تحمل خفيف', warm: 'Cs', cool: 'Bs',
+        blocks: [
+          { part: 'جري متقطع خفيف', content: '10 دورات: 1 دقيقة جري ثم 1 دقيقة مشي', dose: '20 دقيقة', rest: '—', rpe: 6, min: 20 },
+          { part: 'لعب 4 ضد 4 بلا ضغط', content: 'ملعب 25×30 م', dose: '3 × 2 دقايق', rest: '120 ثانية', rpe: 6, min: 10 },
+          { part: 'إطالة نشطة', content: 'إطالات مع حركة', dose: '10 دقيقة', rest: '—', rpe: 4.5, min: 10 }
+        ]
+      },
+      {
+        day: 'الأربعاء', type: 'E', title: 'استشفاء', warm: 'Es', cool: 'Es',
+        blocks: [
+          { part: 'مرونة كاملة', content: 'دورتين: 10 إطالات × 45 ثانية مع 15 ثانية بين الإطالة والتانية', dose: '20 دقيقة', rest: '—', rpe: 3.5, min: 20 },
+          { part: 'لعب حر بالكرة', content: 'تنطيط وتمرير بلا شروط', dose: '20 دقيقة', rest: '—', rpe: 4.5, min: 20 }
+        ]
+      },
+      {
+        day: 'الجمعة', type: 'A', title: 'مهارة خفيفة', warm: 'As', cool: 'As',
+        blocks: [
+          { part: '1 ضد 1 بلا مقاومة', content: 'خداع بطيء وتصحيح الوضع', dose: '3 × 4 دقايق', rest: '60 ثانية', rpe: 5.5, min: 14 },
+          { part: 'روندو 4 ضد 2', content: 'مربع 14×14 م، بلا ضغط', dose: '3 × 4 دقايق', rest: '60 ثانية', rpe: 6, min: 14 },
+          { part: 'لعب 4 ضد 4', content: 'هدفان صغيران', dose: '3 × 3 دقايق', rest: '90 ثانية', rpe: 6, min: 12 }
+        ]
+      }
+    ]
+  },
+  {
+    n: 7, phase: 'comp', phaseLabel: 'تنافسي', minutes: 75,
+    goal: 'مباريات مصغرة ومواقف مباراة، والمواقف الثابتة.',
+    sessions: [
+      {
+        day: 'السبت', type: 'D', title: 'مباراة تجريبية مصغرة', warm: 'D', cool: 'D',
+        blocks: [
+          { part: 'لعب 4 ضد 4 بمواقف مباراة', content: 'مساحة 30×40 م، تبديل كل 4 دقايق', dose: '3 × 7 دقايق', rest: '90 ثانية', rpe: 7, min: 24 },
+          { part: 'مواقف ثابتة', content: 'ركنيات ورميات تماس: من يقف فين ومين بيستلم', dose: '12 موقف، دقيقة للموقف', rest: '—', rpe: 6, min: 12 },
+          { part: 'لعب حر 5 ضد 5', content: 'هدفان كبيران، حكم من اللاعبين', dose: '3 × 4 دقايق', rest: '90 ثانية', rpe: 7, min: 15 }
+        ]
+      },
+      {
+        day: 'الاتنين', type: 'A', title: 'مراجعة المهارات تحت ضغط', warm: 'A', cool: 'A',
+        blocks: [
+          { part: 'مهارة 1 ضد 1', content: 'خداع وتسريع في 10×15 م', dose: '3 × 4 دقايق', rest: '120 ثانية', rpe: 6.5, min: 16 },
+          { part: 'روندو 5 ضد 2', content: 'مربع 12×12 م، لمسة واحدة', dose: '3 × 6 دقايق', rest: '90 ثانية', rpe: 7, min: 21 },
+          { part: 'لعب 3 ضد 3', content: 'هدفان صغيران', dose: '3 × 4 دقايق', rest: '60 ثانية', rpe: 7, min: 14 }
+        ]
+      },
+      {
+        day: 'الأربعاء', type: 'D', title: 'مباراة 5 ضد 5 بمواقف', warm: 'D', cool: 'D',
+        blocks: [
+          { part: 'لعب 5 ضد 5', content: 'مساحة 35×45 م، تبديل كل 5 دقايق', dose: '3 × 6 دقايق', rest: '120 ثانية', rpe: 7, min: 22 },
+          { part: 'مواقف هجومية', content: '3 ضد 2 ثم 4 ضد 3', dose: '3 × 4 دقايق', rest: '120 ثانية', rpe: 7, min: 16 },
+          { part: 'لعب حر', content: 'بلا شروط', dose: '13 دقيقة', rest: '—', rpe: 7, min: 13 }
+        ]
+      },
+      {
+        day: 'الجمعة', type: 'E', title: 'تفريغ قبل المباراة', warm: 'E', cool: 'E',
+        blocks: [
+          { part: 'مرونة كاملة', content: '3 دورات: 8 إطالات × 45 ثانية مع 15 ثانية بينها، وبعدهم دقيقة تنفس', dose: '25 دقيقة', rest: '—', rpe: 3, min: 25 },
+          { part: 'لعب حر بالكرة', content: 'تنطيط خفيف وتحديات', dose: '14 دقيقة', rest: '—', rpe: 3, min: 14 },
+          { part: 'كلام ومراجعة', content: 'خطة المباراة والقرارات', dose: '12 دقيقة', rest: '—', rpe: 2, min: 12 }
+        ]
+      }
+    ]
+  },
+  {
+    n: 8, phase: 'taper', phaseLabel: 'أسبوع الماتش', minutes: 60,
+    goal: 'تفريغ قبل المباراة: وحدتان خفيفتان، وبعدهم المباراة النهائية للتقييم.',
+    sessions: [
+      {
+        day: 'السبت', type: 'A', title: 'تنشيط خفيف', warm: 'As', cool: 'As',
+        blocks: [
+          { part: 'تحكم بالكرة', content: 'لمسات وتنطيط خفيف', dose: '3 × 3 دقايق', rest: '90 ثانية', rpe: 4, min: 12 },
+          { part: 'روندو 4 ضد 2', content: 'مربع 14×14 م، بلا ضغط', dose: '3 × 4 دقايق', rest: '60 ثانية', rpe: 5, min: 14 },
+          { part: 'لعب 4 ضد 4', content: 'هدفان صغيران، بلا شروط', dose: '3 × 4 دقايق', rest: '60 ثانية', rpe: 5, min: 14 }
+        ]
+      },
+      {
+        day: 'الاتنين', type: 'E', title: 'تفريغ', warm: 'Es', cool: 'Es',
+        blocks: [
+          { part: 'مرونة كاملة', content: 'دورتين: 10 إطالات × 45 ثانية مع 15 ثانية بين الإطالة والتانية', dose: '20 دقيقة', rest: '—', rpe: 3, min: 20 },
+          { part: 'لعب حر بالكرة', content: 'تنطيط وتحديات خفيفة', dose: '20 دقيقة', rest: '—', rpe: 3, min: 20 }
+        ]
+      },
+      {
+        day: 'الأربعاء', type: 'D', title: 'المباراة الأخيرة', warm: 'Ds', cool: 'Ds',
+        blocks: [
+          { part: 'مباراة', content: 'ملعب كامل مصغر، تبديل كل 10 دقايق', dose: '3 × 9 دقايق', rest: '90 ثانية', rpe: 7, min: 30 },
+          { part: 'مراجعة فنية', content: 'قرار واحد لكل لاعب: إيه اللي هيتحسن', dose: '10 دقيقة', rest: '—', rpe: 3, min: 10 }
+        ]
+      }
+    ]
+  }
+];
+
+/* أنماط الوحدات لكل مرحلة (حروف الأنواع بالترتيب) */
+const PATTERNS = {
+  prep: [['A', 'E', 'B', 'A']],
+  build: [['D', 'C', 'B', 'A']],
+  deload: [['A', 'E', 'C', 'A']],
+  comp: [['E', 'D', 'A', 'D'], ['D', 'A', 'D', 'E']],
+  taper: [['A', 'E', 'D']]
+};
+
+const DAYS4 = ['السبت', 'الاتنين', 'الأربعاء', 'الجمعة'];
+const DAYS3 = ['السبت', 'الاتنين', 'الأربعاء'];
+
+</script>
+<script>
+/* ==========================================================================
+   محرك التوليد — يحسب الحمل والشدة من البلوكات نفسها، ويبني برنامج 4 إلى 12 أسبوع
+   ========================================================================== */
+
+const WARM_MIN = { A: 12, B: 12, C: 12, D: 12, E: 12, As: 10, Cs: 10, Ds: 10, Es: 10 };
+const COOL_MIN = { A: 12, B: 12, C: 12, D: 12, E: 12, As: 10, Cs: 10, Ds: 10, Es: 10 };
+const WARM_RPE = 4;
+const COOL_RPE = 2;
+
+const DAY_NAMES = ['الأحد', 'الاتنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+
+function sessionMain(s) {
+  return s.blocks.reduce((a, b) => a + b.min, 0);
+}
+function sessionAvg(s) {
+  const total = sessionMain(s);
+  if (!total) return 0;
+  return s.blocks.reduce((a, b) => a + b.min * b.rpe, 0) / total;
+}
+function sessionTotal(s) {
+  return (WARM_MIN[s.warm] || 12) + sessionMain(s) + (COOL_MIN[s.cool] || 12);
+}
+function round2(x) { return Math.round(x * 100) / 100; }
+
+/* حمل الوحدة = مجموع (دقايق كل بلوك × شدته) لكل البلوكات، بما فيهم التسخين والتبريد */
+function sessionLoad(s) {
+  const warm = (WARM_MIN[s.warm] || 12) * WARM_RPE;
+  const cool = (COOL_MIN[s.cool] || 12) * COOL_RPE;
+  const main = s.blocks.reduce((a, b) => a + b.min * b.rpe, 0);
+  return warm + main + cool;
+}
+
+/* حمل الأسبوع = مجموع أحمال وحداته */
+function weekStats(w) {
+  const avg = w.sessions.reduce((a, s) => a + sessionAvg(s), 0) / w.sessions.length;
+  const hard = w.sessions.filter(s => ['B', 'C', 'D'].includes(s.type));
+  const hardAvg = hard.length ? hard.reduce((a, s) => a + sessionAvg(s), 0) / hard.length : 0;
+  const load = w.sessions.reduce((a, s) => a + sessionLoad(s), 0);
+  return { avg: round2(avg), hardAvg: round2(hardAvg), load: Math.round(load) };
+}
+
+function changeLabel(cur, prev) {
+  if (prev == null) return '—';
+  const pct = Math.round((cur / prev - 1) * 100);
+  if (pct === 0) return 'ثابت';
+  if (pct > 0) return 'زيادة ' + pct + ' في المية';
+  return 'نزول ' + Math.abs(pct) + ' في المية';
+}
+
+/* ---------- خطة المراحل لعدد أسابيع غير 8 ---------- */
+
+function planPhases(n) {
+  const taperWeek = n;
+  let deloadWeek = Math.round(n * 0.75);
+  if (deloadWeek >= n) deloadWeek = n - 1;
+  if (deloadWeek < 2) deloadWeek = 0;
+
+  const body = n - 1;
+  let prep = Math.max(1, Math.round(body * 0.28));
+  let comp = Math.max(1, Math.round(body * 0.28));
+  let build = body - prep - comp;
+  while (build < 1) {
+    if (prep > 1) prep -= 1;
+    else if (comp > 1) comp -= 1;
+    build = body - prep - comp;
+  }
+
+  const out = [];
+  let i = 1;
+  for (let k = 0; k < prep; k++) out.push({ week: i++, phase: 'prep' });
+  for (let k = 0; k < build; k++) out.push({ week: i++, phase: 'build' });
+  for (let k = 0; k < comp; k++) out.push({ week: i++, phase: 'comp' });
+  out.push({ week: n, phase: 'taper' });
+  out.forEach(p => { if (p.week === deloadWeek && p.phase !== 'taper') p.deload = true; });
+  return out;
+}
+
+const PHASE_LABEL = { prep: 'تمهيدي', build: 'إعداد', comp: 'تنافسي', taper: 'أسبوع الماتش' };
+const POOL = { prep: [1, 2], build: [3, 4, 5], comp: [7], deload: [6], taper: [8] };
+
+function scaleRpe(rpe, factor, type) {
+  let v = Math.round(rpe * factor * 2) / 2;
+  const cap = 7;
+  if (v > cap) v = cap;
+  if (type === 'E') { if (v > 4) v = 4; if (v < 2) v = 2; }
+  if (v < 2) v = 2;
+  return v;
+}
+
+function cloneSession(s, factor) {
+  return {
+    day: s.day, type: s.type, title: s.title, warm: s.warm, cool: s.cool,
+    blocks: s.blocks.map(b => Object.assign({}, b, { rpe: factor === 1 ? b.rpe : scaleRpe(b.rpe, factor, s.type) }))
+  };
+}
+
+/* يبني أسبوعًا من قالب مرجعي بمُعامل شدة، مع تصحيح تلقائي لو الزيادة عدّت 10% */
+function buildWeek(weekNo, phaseInfo, factor, prevLoad) {
+  const base = phaseInfo.deload ? 'deload' : phaseInfo.phase;
+  const pool = POOL[base];
+  const idx = phaseInfo.idxInPhase % pool.length;
+  const template = CANON_WEEKS.find(w => w.n === pool[idx]);
+  const minutes = (base === 'deload' || base === 'taper') ? 60 : 75;
+  if (base === 'deload') factor = 0.95;
+  if (base === 'taper') factor = 1;
+
+  let f = factor, tries = 0, week;
+  do {
+    const sessions = template.sessions.map(s => cloneSession(s, f));
+    week = {
+      n: weekNo, phase: base, minutes,
+      phaseLabel: phaseInfo.deload ? 'تخفيف' : PHASE_LABEL[base],
+      goal: template.goal,
+      sessions
+    };
+    const st = weekStats(week);
+    if (base === 'deload' || base === 'taper') break;
+    if (prevLoad == null || st.load <= prevLoad * 1.1) break;
+    f -= 0.03; tries++;
+  } while (tries < 12);
+
+  return week;
+}
+
+/* البرنامج الكامل */
+function buildProgram(opts) {
+  const weeks = Math.min(12, Math.max(4, opts.weeks || 8));
+
+  let out;
+  if (weeks === 8) {
+    out = CANON_WEEKS.map(w => ({
+      n: w.n, phase: w.phase, phaseLabel: w.phaseLabel, minutes: w.minutes, goal: w.goal,
+      sessions: w.sessions.map(s => cloneSession(s, 1))
+    }));
+  } else {
+    const plan = planPhases(weeks);
+    const counters = {};
+    out = [];
+    let prevLoad = null;
+    plan.forEach(p => {
+      const key = p.deload ? 'deload' : p.phase;
+      counters[key] = counters[key] || 0;
+      const idxInPhase = counters[key]++;
+      const t = (p.week - 1) / Math.max(1, weeks - 2);
+      const factor = 0.95 + Math.min(1, Math.max(0, t)) * 0.12;
+      const w = buildWeek(p.week, { phase: p.phase, deload: p.deload, idxInPhase }, factor, prevLoad);
+      out.push(w);
+      if (w.phase !== 'deload' && w.phase !== 'taper') prevLoad = weekStats(w).load;
+    });
+  }
+
+  let baseline = null, prevLight = false;
+  const stats = out.map((w, i) => {
+    const st = weekStats(w);
+    const light = (w.phase === 'deload' || w.phase === 'taper');
+    let change = '—';
+    if (baseline != null) {
+      change = changeLabel(st.load, baseline);
+      if (!light && prevLight) change = 'رجوع بعد التخفيف — ' + change;
+    }
+    if (!light) { baseline = st.load; }
+    prevLight = light;
+    return {
+      n: w.n, phaseLabel: w.phaseLabel, sessions: w.sessions.length, minutes: w.minutes,
+      avg: st.avg, hardAvg: st.hardAvg, load: st.load, light: light,
+      phase: w.phase, change: change
+    };
+  });
+
+  if (opts.matchDate) {
+    const m = new Date(opts.matchDate + 'T00:00:00');
+    if (!isNaN(m.getTime())) {
+      const last = out[out.length - 1];
+      const md = m.getDay();
+      const idx = [md - 4, md - 2, md].map(d => (d + 7) % 7);
+      last.sessions.forEach((s, i) => { if (i < idx.length) s.day = DAY_NAMES[idx[i]]; });
+      last.matchDay = DAY_NAMES[md];
+    }
+  }
+
+  const totalSessions = out.reduce((a, w) => a + w.sessions.length, 0);
+  const phases = [];
+  out.forEach(w => { if (!phases.includes(w.phaseLabel)) phases.push(w.phaseLabel); });
+
+  return {
+    weeks: out, stats,
+    meta: {
+      weeks: out.length, sessions: totalSessions, minutes: out[0].minutes,
+      phases: phases.length, phaseNames: phases,
+      sport: 'كرة القدم', range: '10 إلى 13 سنة'
+    }
+  };
+}
+
+/* فحوص القواعد — تُعرض للمدرب كضمان */
+const WEEKDAY = { 'السبت': 6, 'الأحد': 0, 'الاتنين': 1, 'الثلاثاء': 2, 'الأربعاء': 3, 'الخميس': 4, 'الجمعة': 5 };
+
+function ruleChecks(program) {
+  const checks = [];
+  const st = program.stats;
+  let maxJump = 0, jumpWeek = null, baseline = null;
+  for (let i = 0; i < st.length; i++) {
+    const light = st[i].light;
+    if (light) continue;
+    if (baseline != null) {
+      const pct = (st[i].load / baseline - 1) * 100;
+      if (pct > maxJump) { maxJump = pct; jumpWeek = st[i].n; }
+    }
+    baseline = st[i].load;
+  }
+  checks.push({
+    ok: maxJump <= 10.0001,
+    text: 'أكبر زيادة أسبوعية في الحمل ' + Math.round(maxJump) + ' في المية' + (jumpWeek ? ' (الأسبوع ' + jumpWeek + ')' : '') + ' — السقف 10 في المية'
+  });
+  const maxRpe = Math.max.apply(null, program.weeks.map(w => Math.max.apply(null, w.sessions.map(s => Math.max.apply(null, s.blocks.map(b => b.rpe))))));
+  checks.push({ ok: maxRpe <= 7, text: 'أعلى شدة في أي بلوك ' + maxRpe + ' من 10 — السقف 7' });
+  let adjacent = false;
+  program.weeks.forEach(w => {
+    const bc = w.sessions.filter(s => s.type === 'B' || s.type === 'C')
+      .map(s => WEEKDAY[s.day]).sort((a, b) => a - b);
+    for (let i = 1; i < bc.length; i++) {
+      if (bc[i] - bc[i - 1] === 1 || (bc[0] === 0 && bc[bc.length - 1] === 6)) adjacent = true;
+    }
+  });
+  checks.push({ ok: !adjacent, text: adjacent ? 'فيه يوم B ويوم C في يومين متتاليين' : 'مفيش يوم B ويوم C في يومين متتاليين في التقويم' });
+  const mainOk = program.weeks.every(w => w.sessions.every(s => sessionMain(s) === (w.minutes === 75 ? 51 : 40)));
+  checks.push({ ok: mainOk, text: 'زمن الجزء الرئيسي مطابق لزمن الوحدة ناقص التسخين والتبريد (51 أو 40 دقيقة)' });
+  const dlIdx = program.stats.findIndex(s => s.phase === 'deload');
+  if (dlIdx > 0) {
+    const drop = (1 - program.stats[dlIdx].load / program.stats[dlIdx - 1].load) * 100;
+    const r = Math.round(drop);
+    let tail;
+    if (drop < 25) tail = 'أقل من المدى المستهدف (25 إلى 35) — التخفيف أهون من اللازم';
+    else if (drop > 35) tail = 'أعمق من المدى المستهدف (25 إلى 35) — التخفيف قاسي زيادة';
+    else tail = 'جوه المدى المستهدف (25 إلى 35)';
+    checks.push({
+      ok: drop >= 25 && drop <= 35,
+      text: 'أسبوع التخفيف نازل ' + r + ' في المية عن اللي قبله — ' + tail
+    });
+  }
+  return checks;
+}
+
+if (typeof module !== 'undefined') { module.exports = { buildProgram, weekStats, sessionAvg, sessionMain, ruleChecks }; }
+
+</script>
+<script>
+/* ==========================================================================
+   برنامجي — واجهة التطبيق
+   ========================================================================== */
+
+var SPORTS = [
+  { id: 'football', name: 'كرة القدم', desc: 'برنامج كامل: أحمال، وحدات، تقدم أسبوعي', ready: true },
+  { id: 'basket', name: 'كرة السلة', desc: 'قيد الإعداد', ready: false },
+  { id: 'athletics', name: 'ألعاب القوى', desc: 'قيد الإعداد', ready: false }
+];
+
+var PHASES = [
+  { id: '10-13', name: '10 إلى 13 سنة', desc: 'المرحلة المتاحة', ready: true },
+  { id: '6-9', name: '6 إلى 9 سنة', desc: 'قيد الإعداد', ready: false },
+  { id: '13-16', name: '13 إلى 16 سنة', desc: 'قيد الإعداد', ready: false }
+];
+
+var state = {
+  sport: 'football', phase: '10-13', weeks: 8,
+  team: '', coach: '', club: '', start: '',
+  match: '', matchUnknown: true
+};
+
+var program = null;
+
+function esc(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+  });
+}
+function el(id) { return document.getElementById(id); }
+function nf(n) { return String(n); }
+
+/* ---------------- الصفحة الرئيسية ---------------- */
+
+function viewHome() {
+  var sports = SPORTS.map(function (s) {
+    return '<button class="choice' + (state.sport === s.id ? ' on' : '') + '" data-sport="' + s.id + '"' +
+      (s.ready ? '' : ' disabled') + '>' +
+      '<span class="t">' + esc(s.name) + '</span>' +
+      '<span class="d">' + esc(s.desc) + '</span>' +
+      (s.ready ? '' : '<span class="soon">قريبًا</span>') +
+      '</button>';
+  }).join('');
+
+  var phases = PHASES.map(function (p) {
+    return '<button class="choice' + (state.phase === p.id ? ' on' : '') + '" data-phase="' + p.id + '"' +
+      (p.ready ? '' : ' disabled') + '>' +
+      '<span class="t">' + esc(p.name) + '</span>' +
+      '<span class="d">' + esc(p.desc) + '</span>' +
+      (p.ready ? '' : '<span class="soon">قريبًا</span>') +
+      '</button>';
+  }).join('');
+
+  var weeks = '';
+  for (var w = 4; w <= 12; w++) {
+    weeks += '<button class="wk' + (state.weeks === w ? ' on' : '') + '" data-weeks="' + w + '">' + nf(w) + '</button>';
+  }
+
+  var html =
+    '<section class="hero"><div class="wrap">' +
+      '<span class="eyebrow">نسخة أولى — كرة القدم</span>' +
+      '<h1>برنامج تدريبي كامل، جاهز للطباعة في دقيقة.</h1>' +
+      '<p class="lead">اختار الرياضة والمرحلة السنية وعدد الأسابيع، والموقع يطلّعلك برنامج فيه غلاف لبيانات الفريق، قواعد البرنامج، جدول الحمل والتقدم، جدول عام للأسابيع، صفحة لكل أسبوع بوحداتها، وصفحة ملاحظات للمدرب. المكتبة فيها خمسة أنواع وحدات، وكل أسبوع بياخد أربعة منهم. كل رقم محسوب من البلوكات نفسها، مش مكتوب بالإيد.</p>' +
+    '</div></section>' +
+    '<div class="wrap"><div class="builder">' +
+      '<div class="step"><div class="step-head"><span class="step-num">1</span><h2>الرياضة</h2></div>' +
+        '<div class="choices" id="sports">' + sports + '</div></div>' +
+      '<div class="step"><div class="step-head"><span class="step-num">2</span><h2>المرحلة السنية</h2></div>' +
+        '<div class="choices" id="phases">' + phases + '</div></div>' +
+      '<div class="step"><div class="step-head"><span class="step-num">3</span><h2>عدد الأسابيع</h2>' +
+        '<span class="hint">من ٤ إلى ١٢ أسبوع</span></div>' +
+        '<div class="weeks" id="weeks">' + weeks + '</div>' +
+        '<div class="matchrow">' +
+          '<label class="match-label" for="f-match">إمتى أول ماتش رسمي؟</label>' +
+          '<input id="f-match" type="date" value="' + esc(state.match) + '"' + (state.matchUnknown ? ' disabled' : '') + '>' +
+          '<label class="match-unknown"><input type="checkbox" id="f-match-unknown"' + (state.matchUnknown ? ' checked' : '') + '> مش عارف لسه</label>' +
+        '</div>' +
+        '<p class="wk-note" id="wkNote"></p></div>' +
+      '<div class="step"><div class="step-head"><span class="step-num">4</span><h2>بيانات الغلاف</h2>' +
+        '<span class="hint">اختيارية — لو سيبتها فاضية، هتطبع كسطر للتعبئة بالقلم</span></div>' +
+        '<div class="details">' +
+          '<div class="field"><label for="f-team">الفريق</label><input id="f-team" value="' + esc(state.team) + '" placeholder="مثال: فريق 2013"></div>' +
+          '<div class="field"><label for="f-coach">المدرب</label><input id="f-coach" value="' + esc(state.coach) + '" placeholder="اسم المدرب"></div>' +
+          '<div class="field"><label for="f-club">النادي أو المركز</label><input id="f-club" value="' + esc(state.club) + '" placeholder="اسم النادي"></div>' +
+          '<div class="field"><label for="f-start">تاريخ بداية البرنامج</label><input id="f-start" type="date" value="' + esc(state.start) + '"></div>' +
+        '</div></div>' +
+      '<div class="actions">' +
+        '<button class="btn btn-primary" id="go">ولّد البرنامج</button>' +
+        '<span class="note">مفيش تسجيل ومفيش دفع. البرنامج بيتولّد في متصفحك.</span>' +
+      '</div>' +
+    '</div></div>' +
+    '<div class="wrap">' +
+      '<div class="section-title"><h2>إزاي بيشتغل</h2><span>تلات خطوات</span></div>' +
+      '<div class="steps3">' +
+        '<div class="box"><span class="n">1</span><h3>بتختار</h3><p>الرياضة والمرحلة السنية وعدد الأسابيع من ٤ إلى ١٢.</p></div>' +
+        '<div class="box"><span class="n">2</span><h3>الموقع بيحسب</h3><p>تقسيم المراحل بنسب، أنواع الوحدات، والجرعة والراحة والشدة لكل بلوك، مع سقف ١٠ في المية زيادة في الحمل الأسبوعي.</p></div>' +
+        '<div class="box"><span class="n">3</span><h3>بتطبع</h3><p>البرنامج كامل على A4، صفحة لكل أسبوع، ومعاه صفحة ملاحظات تكتب فيها اللي بيحصل فعلًا.</p></div>' +
+      '</div>' +
+      '<div class="section-title"><h2>الرياضات والمراحل</h2><span>اللي متاح دلوقتي واللي جاي</span></div>' +
+      '<div class="catalog">' +
+        '<div class="cat"><h3>الرياضات</h3><ul>' +
+          SPORTS.map(function (s) {
+            return '<li><span>' + esc(s.name) + '</span>' + (s.ready ? '<span class="ready">متاح</span>' : '<span class="later">قريبًا</span>') + '</li>';
+          }).join('') +
+        '</ul></div>' +
+        '<div class="cat"><h3>المراحل السنية</h3><ul>' +
+          PHASES.map(function (p) {
+            return '<li><span>' + esc(p.name) + '</span>' + (p.ready ? '<span class="ready">متاح</span>' : '<span class="later">قريبًا</span>') + '</li>';
+          }).join('') +
+        '</ul></div>' +
+      '</div>' +
+    '</div>';
+
+  el('app').innerHTML = html;
+
+  document.querySelectorAll('[data-sport]').forEach(function (b) {
+    b.addEventListener('click', function () { state.sport = b.getAttribute('data-sport'); viewHome(); });
+  });
+  document.querySelectorAll('[data-phase]').forEach(function (b) {
+    b.addEventListener('click', function () { state.phase = b.getAttribute('data-phase'); viewHome(); });
+  });
+  document.querySelectorAll('[data-weeks]').forEach(function (b) {
+    b.addEventListener('click', function () { state.weeks = parseInt(b.getAttribute('data-weeks'), 10); viewHome(); });
+  });
+  ['team', 'coach', 'club', 'start'].forEach(function (k) {
+    var f = el('f-' + k);
+    if (f) f.addEventListener('input', function () { state[k] = f.value; });
+  });
+  var mf = el('f-match');
+  if (mf) mf.addEventListener('change', function () {
+    state.match = mf.value;
+    state.matchUnknown = !mf.value;
+    var sug = suggestWeeks(state.match, state.start);
+    if (sug) state.weeks = sug;
+    viewHome();
+  });
+  var mu = el('f-match-unknown');
+  if (mu) mu.addEventListener('change', function () {
+    state.matchUnknown = mu.checked;
+    if (mu.checked) state.match = '';
+    viewHome();
+  });
+
+  el('go').addEventListener('click', generate);
+
+  var note = el('wkNote');
+  if (note) note.textContent = state.match ? matchNote() : weekPlanNote(state.weeks);
+}
+
+function todayISO() {
+  var d = new Date();
+  var m = String(d.getMonth() + 1).padStart(2, '0');
+  var day = String(d.getDate()).padStart(2, '0');
+  return d.getFullYear() + '-' + m + '-' + day;
+}
+
+function suggestWeeks(matchISO, startISO) {
+  if (!matchISO) return null;
+  var a = new Date((startISO || todayISO()) + 'T00:00:00');
+  var b = new Date(matchISO + 'T00:00:00');
+  if (isNaN(a.getTime()) || isNaN(b.getTime())) return null;
+  var days = Math.round((b - a) / 86400000);
+  if (days < 0) return null;
+  return Math.min(12, Math.max(4, Math.ceil(days / 7)));
+}
+
+function programEndDate(startISO, weeks, matchISO) {
+  if (!startISO || !matchISO) return null;
+  var s = new Date(startISO + 'T00:00:00');
+  var m = new Date(matchISO + 'T00:00:00');
+  if (isNaN(s.getTime()) || isNaN(m.getTime())) return null;
+  var lastWeekStart = new Date(s.getTime() + 7 * (weeks - 1) * 86400000);
+  var offset = (m.getDay() - lastWeekStart.getDay() + 7) % 7;
+  return new Date(lastWeekStart.getTime() + offset * 86400000);
+}
+
+/* فرق الأيام بين آخر وحدة في البرنامج ويوم الماتش: موجب = البرنامج بيخلص قبل الماتش */
+function matchGapDays(startISO, weeks, matchISO) {
+  var end = programEndDate(startISO, weeks, matchISO);
+  if (!end) return null;
+  var m = new Date(matchISO + 'T00:00:00');
+  if (isNaN(m.getTime())) return null;
+  return Math.round((m.getTime() - end.getTime()) / 86400000);
+}
+
+function daysWord(n) {
+  return (n >= 3 && n <= 10) ? 'أيام' : 'يوم';
+}
+
+function matchGapText(gap) {
+  if (gap === 0) return 'البرنامج بيخلص يوم الماتش نفسه';
+  if (gap > 0) return 'البرنامج بيخلص قبل الماتش بـ ' + nf(gap) + ' ' + daysWord(gap);
+  return 'البرنامج بيخلص بعد الماتش بـ ' + nf(-gap) + ' ' + daysWord(-gap);
+}
+
+function matchCoverLine() {
+  if (!state.match || state.matchUnknown) return '';
+  var md = formatDate(state.match);
+  var gap = state.start ? matchGapDays(state.start, state.weeks, state.match) : null;
+  if (gap === null) {
+    return '<div class="cover-match">أول ماتش رسمي: <b>' + esc(md) + '</b> — البرنامج ' +
+      nf(state.weeks) + ' أسابيع من تاريخ البداية</div>';
+  }
+  if (gap === 0) {
+    return '<div class="cover-match">البرنامج بيخلص يوم الماتش: <b>' + esc(md) + '</b></div>';
+  }
+  return '<div class="cover-match">' + esc(matchGapText(gap)) + ' — الماتش <b>' + esc(md) + '</b></div>';
+}
+
+function matchNote() {
+  if (!state.match) return '';
+  var sug = suggestWeeks(state.match, state.start);
+  if (sug == null) return 'التاريخ ده قبل تاريخ البداية. راجع التاريخين.';
+  var start = state.start || todayISO();
+  var base = 'من ' + formatDate(start) + ' للماتش ' + formatDate(state.match) + ' = ' + sug + ' أسابيع.';
+  if (state.weeks === sug) return base + ' حطيناها لك، وتقدر تغيّرها.';
+  var gap = matchGapDays(start, state.weeks, state.match);
+  var tail = gap === null ? '' :
+    (gap === 0 ? '، فبيخلص يوم الماتش.' :
+      (gap > 0 ? '، فبيخلص قبل الماتش بـ ' + nf(gap) + ' ' + daysWord(gap) + '.' : '، فبيخلص بعد الماتش بـ ' + nf(-gap) + ' ' + daysWord(-gap) + '.'));
+  return base + ' انت اخترت ' + nf(state.weeks) + tail;
+}
+
+function weekPlanNote(n) {
+  var p = buildProgram({ weeks: n });
+  var cnt = {};
+  p.weeks.forEach(function (w) { cnt[w.phaseLabel] = (cnt[w.phaseLabel] || 0) + 1; });
+  var parts = Object.keys(cnt).map(function (k) { return k + ' ' + nf(cnt[k]) + (cnt[k] > 1 ? ' أسابيع' : ' أسبوع'); });
+  return parts.join(' · ');
+}
+
+/* ---------------- المستند ---------------- */
+
+function generate() {
+  program = buildProgram({ weeks: state.weeks, matchDate: state.matchUnknown ? null : (state.match || null) });
+  program.checks = ruleChecks(program);
+  try { sessionStorage.setItem('barnamegy', JSON.stringify(state)); } catch (e) {}
+  location.hash = '#/program';
+}
+
+function docMeta() {
+  var p = program;
+  return {
+    title: 'برنامج تدريبي — كرة القدم',
+    sub: 'مرحلة 10 إلى 13 سنة · ' + nf(p.meta.weeks) + ' أسابيع · ' + nf(p.weeks[0].sessions.length) + ' وحدات أسبوعيًا · ' + nf(p.weeks[0].minutes) + ' دقيقة للوحدة'
+  };
+}
+
+function basePhaseCount() {
+  var set = {};
+  program.weeks.forEach(function (w) {
+    var p = w.phase;
+    if (p === 'deload') p = 'build';
+    if (p === 'taper') p = 'comp';
+    set[p] = 1;
+  });
+  return Object.keys(set).length;
+}
+
+function sheetCover() {
+  var m = program.meta, meta = docMeta();
+  var fields = [
+    ['الفريق', state.team],
+    ['المدرب', state.coach],
+    ['النادي أو المركز', state.club],
+    ['تاريخ بداية البرنامج', state.start ? formatDate(state.start) : '']
+  ];
+  return sheet(
+    '<div class="cover">' +
+      '<div class="cover-top">برنامج تدريبي — كرة القدم</div>' +
+      '<h1>برنامج تدريبي — كرة القدم</h1>' +
+      '<p class="sub">' + esc(meta.sub) + '</p>' +
+      '<div class="cover-fields">' + fields.map(function (f) {
+        return '<div class="cover-field"><span class="k">' + esc(f[0]) + ':</span>' +
+          '<span class="v' + (f[1] ? '' : ' empty') + '">' + (f[1] ? esc(f[1]) : '................................') + '</span></div>';
+      }).join('') + '</div>' +
+      matchCoverLine() +
+      '<div class="stats">' +
+        '<div class="stat"><span class="n">' + nf(basePhaseCount()) + '</span><span class="l">مراحل: تمهيدي، إعداد، تنافسي</span></div>' +
+        '<div class="stat"><span class="n">' + nf(program.weeks[0].minutes) + '</span><span class="l">دقيقة للوحدة</span></div>' +
+        '<div class="stat"><span class="n">' + nf(m.sessions) + '</span><span class="l">وحدة تدريبية</span></div>' +
+        '<div class="stat"><span class="n">' + nf(m.weeks) + '</span><span class="l">أسابيع</span></div>' +
+      '</div>' +
+      '<p class="cover-note">البرنامج مبني على قواعد التوليد: تقسيم المراحل بنسب، ومعامل حمل بحد أقصى 10 في المية زيادة أسبوعيًا. المكتبة فيها خمسة أنواع وحدات (A إلى E)، وكل أسبوع بيستخدم أربعة منهم بس، والتوزيع بيتغير حسب المرحلة. وسقوف للمجموعات والتكرارات والشدة لمرحلة 10 إلى 13. كل وحدة فيها المحتوى والجرعة والراحة والشدة والزمن. مفيش كلام عام.<br>البرنامج مرجع للمدرب، وبيتنفذ تحت إشرافه، ومش بديل عن الكشف الطبي لأي لاعب عنده ألم.</p>' +
+      '<div class="prebox"><h3>قبل أول وحدة</h3><ul>' +
+        '<li>اكتب أسماء الفريق، وقسّمهم لمجموعتين متساويتين للعب المصغر.</li>' +
+        '<li>جهّز: 12 كورة، 8 أقماع، 6 أعالم، ساعة إيقاف، وسلم رشاقة أو 6 أقماع بداله.</li>' +
+        '<li>اتأكد إن كل لاعب عنده كشف طبي سليم، واسأل عن أي ألم قديم في الركبة أو الظهر.</li>' +
+      '</ul></div>' +
+    '</div>',
+    'غلاف', 'نسخة أولى للطباعة على ورق A4. صفحة لكل أسبوع.'
+  );
+}
+
+var MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+
+function formatDate(v) {
+  if (!v) return '';
+  var d = new Date(v + 'T00:00:00');
+  if (isNaN(d.getTime())) return v;
+  return nf(d.getDate()) + ' ' + MONTHS[d.getMonth()] + ' ' + nf(d.getFullYear());
+}
+
+function sheetRules() {
+  var w0 = program.weeks[0];
+  var main = w0.minutes - 24;
+  var deload = program.weeks.filter(function (w) { return w.phase === 'deload'; })[0];
+  var taper = program.weeks[program.weeks.length - 1];
+  var days = w0.sessions.map(function (s) { return s.day; }).join(' و');
+
+  var rules = [
+    '<b>' + nf(w0.sessions.length) + ' وحدات في الأسبوع</b>، أيام ' + esc(days) + '. الأيام متباعدة عشان مفيش يومين تدريب ورا بعض في التقويم، والأخف هي وحدة E ومكانها وسط الأسبوع.' +
+      (deload ? ' وفي أسبوع التخفيف بتفضل 4 وحدات بزمن أقصر.' : ''),
+    '<b>التسخين والتبريد</b> كل واحد 16 في المية من مدة الوحدة: ' + nf(w0.minutes) + ' دقيقة يبقى ' + nf(Math.round(w0.minutes * 0.16)) + ' و' + nf(Math.round(w0.minutes * 0.16)) + '، والباقي ' + nf(main) + ' دقيقة هو الجزء الرئيسي.',
+    '<b>زمن البلوك لازم يساوي جرعته</b>: مجموعات × دقايق + الراحة بينها. مجموع بلوكات الجزء الرئيسي ' + nf(main) + ' دقيقة في الوحدة ' + nf(w0.minutes) + '.',
+    '<b>حمل الأسبوع</b> = مجموع (دقايق كل بلوك × شدته) لكل بلوكات الوحدات، بما فيهم التسخين (شدة 4) والتبريد (شدة 2). الزيادة الأسبوعية لا تزيد عن 10 في المية، والمقارنة دايمًا مع آخر أسبوع تحميل مش مع أسبوع التخفيف.',
+    '<b>سقف الشدة 7 من 10</b> في كل بلوك. الحد الأدنى 5 مش على وحدات E: E من 2 إلى 4، لأنها استشفاء مش تدريب.',
+    '<b>ممنوع يوم B ويوم C في يومين متتاليين</b> في التقويم. الأيام المتباعدة بتضمن إن B و C مش ورا بعض.',
+    '<b>سقوف مرحلة 10 إلى 13:</b> 3 مجموعات كحد أقصى، 8 إلى 12 تكرار، راحة 60 إلى 90 ثانية بين المجموعات، وراحة العدو 90 إلى 120 ثانية.',
+    deload
+      ? '<b>أسبوع التخفيف (الأسبوع ' + nf(deload.n) + ')</b> بنزول حوالي 30 في المية في الحمل: 4 وحدات × 60 دقيقة، ونمطه ' + esc(deload.sessions.map(function (s) { return s.type; }).join(' · ')) + '.'
+      : '',
+    '<b>الأسبوع الأخير (الأسبوع ' + nf(taper.n) + ')</b>: 3 وحدات × 60 دقيقة، ونمطه ' + esc(taper.sessions.map(function (s) { return s.type; }).join(' · ')) + '، والمباراة آخر وحدة في البرنامج.',
+    '<b>يوم راحة كامل واحد على الأقل في الأسبوع</b>، وممنوع أكتر من 3 أيام تدريب متتالية.'
+  ].filter(Boolean);
+
+  var types = ['A', 'B', 'C', 'D', 'E'].map(function (k) {
+    return '<tr><td class="num">' + k + '</td><td>' + esc(TYPES[k].name) + '</td><td>' + esc(TYPES[k].content) + '</td></tr>';
+  }).join('');
+
+  var s1 = program.stats[0];
+  var w0s = program.weeks[0].sessions;
+  var warmPart = Math.round(w0s.length * 12 * WARM_RPE);
+  var coolPart = Math.round(w0s.length * 12 * COOL_RPE);
+  var mainPart = Math.round(s1.load - warmPart - coolPart);
+  return sheet(
+    '<h2 class="sec">قواعد البرنامج قبل ما تبدأ</h2>' +
+    '<p class="lead">اقرأ الصفحة دي مرة واحدة قبل أول وحدة. كل رقم فيها متكرر في مكانه جوه البرنامج، فمش محتاج تحفظها.</p>' +
+    '<ol class="rule-list">' + rules.map(function (r) { return '<li>' + r + '</li>'; }).join('') + '</ol>' +
+    '<h3 class="sub">أنواع الوحدات</h3>' +
+    '<table class="t compact"><thead><tr><th style="width:42px">الرمز</th><th style="width:120px">النوع</th><th>المحتوى</th></tr></thead><tbody>' + types + '</tbody></table>' +
+    '<h3 class="sub">إزاي تقرأ الأرقام دي</h3>' +
+    '<p class="load-note"><b>حمل الأسبوع</b> = مجموع (دقايق كل بلوك × شدته) لكل بلوكات الوحدات، بما فيهم التسخين والتبريد. مثال الأسبوع الأول: التسخين ' +
+      nf(program.weeks[0].sessions.length) + ' وحدات × 12 دقيقة × شدة 4 = ' + nf(warmPart) + '، والتبريد ' +
+      nf(program.weeks[0].sessions.length) + ' × 12 × 2 = ' + nf(coolPart) + '، والجزء الرئيسي ' + nf(mainPart) +
+      '، يبقى الحمل ' + nf(s1.load) + '. الرقم بيكبر لما تزيد الدقايق أو الشدة، والمقارنة بين الأسابيع هي اللي تهمك.</p>' +
+    '<p class="load-note"><b>RPE من 1 إلى 10:</b> 5 يعني اللاعب يقدر يكمل، 7 صعب بس الكلام ماشي، 9 مش قادر يكمل. اسألهم بعد الوحدة وخد المتوسط.</p>' +
+    '<p class="load-note"><b>قاعدة الـ 10 في المية:</b> أي أسبوع بيزيد عن اللي قبله بأكتر من 10 في المية، ارجعه. الجسم بيكسب من التدرج مش من القفزات.</p>' +
+    '<div class="prebox" style="margin-top:14px"><h3>إزاي تستخدم البرنامج كل أسبوع</h3><ul>' +
+      '<li>اطبع صفحة الأسبوع اللي جاي، وخدها معاك الملعب. صفحة واحدة فيها الوحدات الأربعة.</li>' +
+      '<li>اكتب الحضور و RPE بعد كل وحدة، في صفحة المدرب اللي في آخر البرنامج.</li>' +
+      '<li>قبل ما تبدأ الأسبوع اللي بعده، بص على جدول الحمل: لو الأسبوع كان صعب فوق اللازم، نزّل الشدة درجة واحدة.</li>' +
+      '<li>لو لاعب غاب عن وحدة، مش لازم يعوّضها في نفس الأسبوع. رجّعه في مكانه الأسبوع اللي بعده.</li>' +
+    '</ul></div>',
+    'قواعد البرنامج'
+  );
+}
+
+function sheetLoad() {
+  var rows = program.stats.map(function (s) {
+    return '<tr>' +
+      '<td class="num">' + nf(s.n) + '</td>' +
+      '<td>' + esc(s.phaseLabel) + '</td>' +
+      '<td class="num">' + nf(s.sessions) + '</td>' +
+      '<td class="num">' + nf(s.minutes) + '</td>' +
+      '<td class="num">' + esc(String(s.avg)) + '</td>' +
+      '<td class="num">' + esc(String(s.hardAvg || '—')) + '</td>' +
+      '<td class="num">' + nf(s.load) + '</td>' +
+      '<td>' + esc(s.change) + '</td>' +
+      '</tr>';
+  }).join('');
+
+  var quick = program.weeks.map(function (w) {
+    return '<tr>' +
+      '<td class="num">' + nf(w.n) + '</td>' +
+      '<td>' + esc(w.phaseLabel) + '</td>' +
+      '<td class="num">' + esc(w.sessions.map(function (s) { return s.type; }).join('·')) + '</td>' +
+      '<td>' + esc(w.sessions.map(function (s) { return s.day; }).join(' · ')) + '</td>' +
+      '</tr>';
+  }).join('');
+
+  var peak = program.stats.slice().sort(function (a, b) { return b.load - a.load; })[0];
+  var maxLoad = peak.load;
+  var bars = program.stats.map(function (s) {
+    var h = Math.max(6, Math.round(s.load / maxLoad * 100));
+    return '<div class="bar' + (s.light ? ' light' : '') + '" style="height:' + h + '%"></div>';
+  }).join('');
+  var xlab = program.stats.map(function (s) {
+    return '<span><b>' + s.n + '</b><i>' + s.load + '</i></span>';
+  }).join('');
+  var checks = program.checks.map(function (c) {
+    return '<li><b>' + (c.ok ? '✓' : '×') + '</b> ' + esc(c.text) + '</li>';
+  }).join('');
+
+  var main = sheet(
+    '<h2 class="sec">الحمل والتقدم</h2>' +
+    '<p class="lead">حمل الأسبوع = مجموع (دقايق كل بلوك × شدته) لكل بلوكات وحداته، بما فيهم التسخين (شدة 4) والتبريد (شدة 2). كل رقم في الجدول محسوب من جداول الوحدات نفسها، مفيش رقم مكتوب بالإيد.</p>' +
+    '<table class="t"><thead><tr>' +
+      '<th>الأسبوع</th><th>المرحلة</th><th>وحدات</th><th>دقيقة للوحدة</th><th>متوسط شدة الرئيسي</th><th>شدة الوحدات الصعبة</th><th>حمل الأسبوع</th><th>التغيير</th>' +
+    '</tr></thead><tbody>' + rows + '</tbody></table>' +
+    '<p class="load-note">عمود «متوسط شدة الرئيسي» بيتحسب على الجزء الرئيسي بس بالوزن بالدقايق، عشان تقارن شدة التدريب نفسها من غير التسخين والتبريد. وعمود «شدة الصعبة» متوسط وحدات B و C و D بس، وهو اللي بيتقارن بسقف 7. أعلى حمل في البرنامج في الأسبوع ' + nf(peak.n) + ' (' + nf(peak.load) + '). كل الزيادات الأسبوعية تحت 10 في المية، والمقارنة بعد أسبوع التخفيف بترجع لآخر أسبوع تحميل مش ليه.</p>' +
+    '<ul class="checks">' + checks + '</ul>' +
+    '<div class="chart"><div class="chart-cap">شكل الحمل عبر الأسابيع — العمود الرمادي أسبوع تخفيف أو أسبوع الماتش</div><div class="bars">' + bars + '</div><div class="xlab">' + xlab + '</div></div>' +
+    (program.weeks.length <= 9 ?
+      '<h3 class="sub" style="margin-top:16px">نظرة سريعة على الأسابيع</h3>' +
+      '<table class="t compact"><thead><tr><th>الأسبوع</th><th>المرحلة</th><th>أنواع الوحدات</th><th>الأيام</th></tr></thead><tbody>' + quick + '</tbody></table>'
+      : ''),
+    'الحمل والتقدم'
+  );
+  if (program.weeks.length <= 9) return [main];
+  var quickSheet = sheet(
+    '<h2 class="sec">نظرة سريعة على الأسابيع</h2>' +
+    '<p class="lead">جدول واحد لكل البرنامج: المرحلة، أنواع الوحدات، وأيام التدريب في كل أسبوع.</p>' +
+    '<table class="t"><thead><tr><th>الأسبوع</th><th>المرحلة</th><th>أنواع الوحدات</th><th>الأيام</th></tr></thead><tbody>' + quick + '</tbody></table>',
+    'نظرة سريعة على الأسابيع'
+  );
+  return [main, quickSheet];
+}
+
+function sheetWeek(w, idx, total) {
+  var st = program.stats[idx];
+  var sessions = w.sessions.map(function (s) {
+    var blocks = s.blocks.map(function (b) {
+      return '<tr>' +
+        '<td data-label="الجزء">' + esc(b.part) + '</td>' +
+        '<td data-label="المحتوى">' + esc(b.content) + '</td>' +
+        '<td data-label="الجرعة" class="num">' + esc(b.dose) + '</td>' +
+        '<td data-label="الراحة" class="num">' + esc(b.rest) + '</td>' +
+        '<td data-label="RPE" class="num">' + esc(String(b.rpe)) + '</td>' +
+        '<td data-label="دقيقة" class="num">' + nf(b.min) + '</td>' +
+        '</tr>';
+    }).join('');
+
+    return '<div class="sess">' +
+      '<div class="sess-head"><h3>' + esc(s.title) + '</h3><span class="tags">' +
+        '<span class="tag"><bdi>' + esc(s.day) + '</bdi></span>' +
+        '<span class="tag alt"><bdi>' + s.type + '</bdi> · ' + esc(TYPES[s.type].name) + '</span></span></div>' +
+      '<div class="warm"><b>تسخين ' + nf(WARM_MIN[s.warm]) + ' دقيقة:</b> ' + esc(WARM[s.warm]) + '</div>' +
+      '<table class="t responsive"><thead><tr><th style="width:88px">الجزء</th><th>المحتوى</th><th style="width:86px">الجرعة</th><th style="width:62px">الراحة</th><th style="width:38px">RPE</th><th style="width:44px">دقيقة</th></tr></thead><tbody>' + blocks + '</tbody></table>' +
+      '<div class="cool"><b>تبريد ' + nf(COOL_MIN[s.cool]) + ' دقيقة:</b> ' + esc(COOL[s.cool]) + '</div>' +
+      '</div>';
+  }).join('');
+
+  var matchLine = (idx === total - 1 && state.match && !state.matchUnknown) ?
+    '<p class="load-note" style="margin-bottom:6px"><b>الماتش الرسمي:</b> ' + esc(formatDate(state.match)) + '</p>' : '';
+  var after = (idx === total - 1) ?
+    '<div class="afterbox"><h3>بعد المباراة الأخيرة</h3>' + matchLine + '<ul>' +
+      '<li>قيّم كل لاعب على اللي اشتغلت عليه: التحكم، القرار، الالتزام. جملة واحدة لكل لاعب، مكتوبة.</li>' +
+      '<li>راحة 3 أيام كاملة بعد المباراة، وبعدها أسبوع خفيف قبل أي برنامج جديد.</li>' +
+      '<li>احتفظ بالنسخة دي: الأسبوع اللي جاي تقارن بيه لما تعيد البرنامج.</li>' +
+    '</ul></div>' : '';
+
+  return sheet(
+    '<div class="wk-head">' +
+      '<div class="r"><div>المرحلة · ' + esc(w.phaseLabel) + '</div><h2>الأسبوع ' + nf(w.n) + '</h2></div>' +
+      '<div class="l"><b>حمل الأسبوع · ' + nf(st.load) + '</b>متوسط شدة الرئيسي ' + esc(String(st.avg)) + '<br>' +
+        nf(w.sessions.length) + ' وحدات × ' + nf(w.minutes) + ' دقيقة</div>' +
+    '</div>' +
+    '<div class="wk-goal"><b>هدف الأسبوع:</b> ' + esc(w.goal) + '</div>' +
+    sessions + after,
+    'الأسبوع ' + nf(w.n) + ' من ' + nf(total)
+  );
+}
+
+function sheetCoach() {
+  return sheet(
+    '<h2 class="sec">صفحة المدرب</h2>' +
+    '<p class="lead">اتطبع مع البرنامج وتبقى في نفس الكشكول.</p>' +
+    '<h3 class="sub">خمس حاجات تراقبها كل أسبوع</h3>' +
+    '<ol class="monitor">' +
+      '<li>قِس الحضور كل وحدة: العدد واسم الغايب. لو الحضور أقل من 70 في المية أسبوعين، البرنامج مش شغال.</li>' +
+      '<li>اسأل كل لاعب بعد كل وحدة سؤال واحد: «إيه أصعب حاجة عملتها النهارده؟» الجواب هو تقييمك الحقيقي.</li>' +
+      '<li>RPE: اسأل اللاعبين بعد الوحدة عن الشدة من 1 إلى 10. لو المتوسط فوق 8، الأسبوع اللي بعده نزّل 10 في المية.</li>' +
+      '<li>أي لاعب عنده ألم في الركبة أو الظهر: يخرج من وحدة القوة والسرعة (B) لحد ما يكشف.</li>' +
+      '<li>الوحدة اللي فيها مطر أو ملعب مش جاهز: استبدل الجزء الرئيسي بلعب مصغر في صالة، وحافظ على التسخين والتبريد.</li>' +
+    '</ol>' +
+    '<h3 class="sub">ملاحظاتي على الفريق</h3>' +
+    '<div class="lines">' + new Array(13).join('<div></div>') + '</div>' +
+    '<h3 class="sub">قبل ما تطبع النسخة الجديدة</h3>' +
+    '<ul class="load-note" style="padding-inline-start:18px">' +
+      '<li>لو الحضور أقل من 70 في المية أسبوعين متتاليين: المشكلة في المواعيد مش في البرنامج.</li>' +
+      '<li>لو متوسط RPE فوق 8 أسبوع كامل: نزّل الوحدة 10 في المية في الأسبوع اللي بعده.</li>' +
+      '<li>لو لاعبين كتير بيغيبوا يوم B: بدّل النوع مكانه مع يوم A في نفس الأسبوع.</li>' +
+    '</ul>',
+    'صفحة المدرب'
+  );
+}
+
+function sheet(inner, label, footNote) {
+  var meta = docMeta();
+  return '<section class="sheet">' +
+    '<div class="sheet-head"><span>' + esc(label) + '</span><span>' + esc(meta.title) + ' · ' + esc(meta.sub.split('·')[0].trim()) + '</span></div>' +
+    inner +
+    '<div class="sheet-foot"><span>' + esc(meta.title) + ' · ' + esc(meta.sub.split('·')[0].trim()) + '</span><span>' + esc(footNote || '') + '</span></div>' +
+  '</section>';
+}
+
+function viewProgram() {
+  if (!program) {
+    program = buildProgram({ weeks: state.weeks, matchDate: state.matchUnknown ? null : (state.match || null) });
+    program.checks = ruleChecks(program);
+  }
+  var meta = docMeta();
+  var sheets = [sheetCover(), sheetRules()].concat(sheetLoad());
+  program.weeks.forEach(function (w, i) { sheets.push(sheetWeek(w, i, program.weeks.length)); });
+  sheets.push(sheetCoach());
+
+  el('app').innerHTML =
+    '<div class="docbar no-print"><div class="wrap">' +
+      '<span class="title">' + esc(meta.title) + '</span>' +
+      '<span class="meta">' + esc(meta.sub) + '</span>' +
+      '<span class="spacer"></span>' +
+      '<button class="btn btn-ghost" id="back">تعديل الاختيارات</button>' +
+      '<button class="btn btn-primary" id="print">طباعة أو حفظ PDF</button>' +
+    '</div></div>' +
+    '<div class="doc">' + sheets.join('') + '</div>';
+
+  el('back').addEventListener('click', function () { location.hash = '#/'; });
+  el('print').addEventListener('click', function () { window.print(); });
+}
+
+/* ---------------- صفحة إزاي بنبني ---------------- */
+
+function viewHow() {
+  el('app').innerHTML =
+    '<div class="wrap prose">' +
+      '<h1>إزاي بنبني البرنامج</h1>' +
+      '<p>البرنامج مش نصوص جاهزة بتتنسخ. الموقع بيحسب كل رقم من البلوكات نفسها، وبيمشي على قواعد ثابتة عشان أي عدد أسابيع من ٤ إلى ١٢ يطلع منطقي.</p>' +
+      '<h2>١. تقسيم المراحل</h2>' +
+      '<p>البرنامج بيتقسم تلات مراحل بنسب: <b>تمهيدي</b> (إعادة الحركة والتحكم)، <b>إعداد</b> (زيادة الحمل والقوة)، <b>تنافسي</b> (مباريات ومواقف). آخر أسبوع دايمًا أسبوع الماتش: ٣ وحدات × ٦٠ دقيقة، والمباراة آخر وحدة فيه. وفي نص البرنامج أسبوع تخفيف بنزول حوالي ٣٠ في المية في الحمل.</p>' +
+      '<h2>٢. أنواع الوحدات</h2>' +
+      '<table><thead><tr><th>الرمز</th><th>النوع</th><th>المحتوى</th></tr></thead><tbody>' +
+        ['A', 'B', 'C', 'D', 'E'].map(function (k) {
+          return '<tr><td>' + k + '</td><td>' + esc(TYPES[k].name) + '</td><td>' + esc(TYPES[k].content) + '</td></tr>';
+        }).join('') +
+      '</tbody></table>' +
+      '<p>المكتبة فيها خمسة أنواع وحدات (A إلى E)، لكن الأسبوع بيستخدم أربعة منهم بس. التوزيع بيتغير حسب المرحلة: التمهيدي بيبدأ بوحدتين تقنيتين واستشفاء، والإعداد بيدخل التكتيك والتحمل والقوة، والتنافسي بيغلب عليه اللعب والمواقف. والنمط مظبوط عشان مفيش يوم B ويوم C في يومين ورا بعض.</p>' +
+      '<h2>٣. الشدة والحمل</h2>' +
+      '<p>كل بلوك عنده شدة من ١ إلى ١٠ (RPE). حمل الأسبوع = مجموع (دقايق كل بلوك × شدته) لكل بلوكات الوحدات، بما فيهم التسخين (شدة ٤) والتبريد (شدة ٢). الموقع بيرفض أي أسبوع بيزيد عن اللي قبله بأكتر من ١٠ في المية، وبيقيس بعد أسبوع التخفيف مقابل آخر أسبوع تحميل. سقف الشدة ٧ في أي بلوك، ووحدات الاستشفاء E من ٢ إلى ٤.</p>' +
+      '<div class="callout">كل برنامج بيتطبع معاه فحص آلي للقواعد في صفحة «الحمل والتقدم»: أكبر زيادة أسبوعية، أعلى شدة، وترتيب الأيام. لو رقم طلع بره القاعدة، بيبان للمدرب قبل ما يطبع.</div>' +
+      '<h2>٤. الزمن</h2>' +
+      '<p>التسخين والتبريد كل واحد ١٦ في المية من مدة الوحدة. في الوحدة ٧٥ دقيقة: ١٢ تسخين + ٥١ جزء رئيسي + ١٢ تبريد. في الوحدة ٦٠ دقيقة: ١٠ + ٤٠ + ١٠. ومجموع زمن البلوكات لازم يساوي زمن الجزء الرئيسي بالظبط.</p>' +
+      '<h2>٥. المرحلة السنية</h2>' +
+      '<p>النسخة الحالية لمرحلة ١٠ إلى ١٣ سنة: ٣ مجموعات كحد أقصى، ٨ إلى ١٢ تكرار، راحة ٦٠ إلى ٩٠ ثانية بين المجموعات، وراحة العدو ٩٠ إلى ١٢٠ ثانية. مرحلتي ٦–٩ و١٣–١٦ لسه قيد الإعداد، وكذلك كرة السلة وألعاب القوى.</p>' +
+      '<p style="margin-top:26px"><a class="btn btn-primary" href="#/">ابدأ برنامج</a></p>' +
+    '</div>';
+}
+
+/* ---------------- التوجيه ---------------- */
+
+function route() {
+  var h = location.hash || '#/';
+  document.querySelectorAll('[data-nav]').forEach(function (a) {
+    var target = a.getAttribute('data-nav');
+    var on = (target === 'how' && h.indexOf('how') > -1) || (target === 'home' && h.indexOf('how') === -1);
+    a.className = on ? 'on' : '';
+  });
+  if (h.indexOf('program') > -1) viewProgram();
+  else if (h.indexOf('how') > -1) viewHow();
+  else viewHome();
+  window.scrollTo(0, 0);
+}
+
+window.addEventListener('hashchange', route);
+window.addEventListener('DOMContentLoaded', function () {
+  try {
+    var q = new URLSearchParams(location.search);
+    if (q.get('weeks')) {
+      var wq = parseInt(q.get('weeks'), 10);
+      if (wq >= 4 && wq <= 12) state.weeks = wq;
+    }
+    if (q.get('start')) state.start = q.get('start');
+    if (q.get('match')) {
+      state.match = q.get('match');
+      state.matchUnknown = false;
+      if (!q.get('weeks')) {
+        var sq = suggestWeeks(state.match, state.start);
+        if (sq) state.weeks = sq;
+      }
+    }
+  } catch (e) {}
+  try {
+    var saved = sessionStorage.getItem('barnamegy');
+    if (saved) {
+      var s = JSON.parse(saved);
+      ['sport', 'phase', 'weeks', 'team', 'coach', 'club', 'start', 'match', 'matchUnknown'].forEach(function (k) {
+        if (s[k] != null) state[k] = s[k];
+      });
+    }
+  } catch (e) {}
+  route();
+});
+
+</script>
+</body>
+</html>
