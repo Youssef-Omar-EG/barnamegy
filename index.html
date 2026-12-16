@@ -271,6 +271,20 @@ table.t.compact th, table.t.compact td { padding: 5px 6px; font-size: 10.5px; }
 .checks { margin: 9px 0 0; padding: 0; list-style: none; display: grid; gap: 3px; }
 .checks li { font-size: 9.6px; color: #2F4A3D; }
 .checks li b { color: var(--teal-dark); font-size: 11px; font-weight: 800; }
+
+/* الوسم المرجعي */
+.ref { display: block; font-size: 6.5pt; line-height: 1.35; color: #64748B; margin-top: 1px; }
+.legend { font-size: 6.5pt; color: #64748B; margin-top: 7px; }
+.legend b { color: #101B2B; }
+.coachnote { margin-top: 5px; padding: 5px 8px; background: #F7F8F6; border-right: 2px solid #C7F36B; font-size: 8.5pt; color: #101B2B; }
+.coachnote b { color: #101B2B; }
+.srcs { display: grid; gap: 8px; margin-top: 8px; }
+.src { display: grid; grid-template-columns: 20px 1fr; gap: 8px; align-items: start; border: 1px solid #E3E6EA; border-radius: 8px; padding: 7px 9px; }
+.src-n { width: 20px; height: 20px; border-radius: 50%; background: #101B2B; color: #fff; font-size: 8pt; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+.src-t { font-weight: 700; font-size: 9pt; color: #101B2B; }
+.src-c { font-size: 7.5pt; color: #2E8F80; margin-top: 1px; }
+.src-u { font-size: 7.5pt; color: #64748B; word-break: break-all; margin-top: 1px; }
+.src-note { font-size: 8pt; color: #64748B; margin-top: 2px; }
 .checks li.fail b { color: var(--navy); }
 .checks li.fail { color: var(--navy); font-weight: 600; }
 
@@ -370,6 +384,13 @@ table.t.compact th, table.t.compact td { padding: 5px 6px; font-size: 10.5px; }
   .warm, .cool, .wk-goal, .afterbox, .cover-note, .prebox, .cover-match { background: #FAFAFA !important; border-color: #CCC !important; color: #000 !important; }
   .rule-list li::before, .monitor li::before { background: #F2F2F2 !important; color: #000 !important; border-color: #999 !important; }
   .checks li, .checks li b { color: #000 !important; }
+  /* الوسم المرجعي في الطباعة: يفضل جوه الخلية من غير ما يزوّد صفحة */
+  table.t th, table.t td { padding: 2px 5px; line-height: 1.4; }
+  .ref { font-size: 6.5pt; line-height: 1.15; margin-top: 0; color: #555 !important; }
+  .legend { margin-top: 4px; font-size: 6.5pt; color: #555 !important; }
+  .sess { margin-bottom: 6px; }
+  .warm, .cool { margin: 2px 0; padding: 3px 7px; }
+  .coachnote { font-size: 8pt; padding: 4px 7px; margin-top: 4px; }
   .chart .bar { background: #999 !important; }
   .chart .bar.light { background: #DDD !important; }
   .stat .n, .wk-head .l b, .cover-field .v, .chart .xlab b { color: #000 !important; }
@@ -445,6 +466,19 @@ const TYPES = {
   E: { code: 'E', name: 'استشفاء ومرونة', content: 'مشي وإطالات ولعب حر، بلا حمل.' }
 };
 
+
+/* ==========================================================================
+   المصادر — مرجع الوسم في البرنامج المطبوع
+   F### = رقم خطة FIFA Training Centre (مكتبة Grassroots) · ~ = مصدر قريب
+   ========================================================================== */
+
+const SOURCES = [
+  { n: 1, code: 'F001–F139', title: 'FIFA Training Centre — مكتبة خطط Grassroots (109 خطة)', note: 'أرقام الوسم F هي أرقام الخطط نفسها في المكتبة: كل خطة فيها إحماء وتطوير مهارة وتطبيق في اللعب.', url: 'https://www.fifatrainingcentre.com/en/practice/grassroots/grassroots-and-youth-football-essentials/grassroots-coaching-essentials/' },
+  { n: 2, code: '~11K', title: 'FIFA 11+ Kids — برنامج إحماء وقائي لـ7 إلى 13 سنة', note: 'قوة وتوازن وقفز وهبوط، مستخدم كأصل لبلوكات القوة بوزن الجسم.', url: 'https://www.f-marc.com/11plus/' },
+  { n: 3, code: '~GM', title: 'FIFA Grassroots manual (2011) — صفحة 53: الإحماء والتبريد كألعاب', note: 'نسخة PDF على ميرور (البوابة الرسمية grassroots.fifa.com).', url: 'https://cdn1.sportngin.com/attachments/document/8546-2348967/FIFA_grassroots_en.pdf' },
+  { n: 4, code: '~E1', title: 'FIFA Training Centre — Elite: Counter-pressing (Spain U-23)', note: 'مرجع الفكرة بس، وهو أعلى من السن، فمتوسم بـ~.', url: 'https://www.fifatrainingcentre.com/en/practice/elite.php' }
+];
+
 /* ==========================================================================
    الأسابيع المرجعية الثمانية
    ========================================================================== */
@@ -457,34 +491,34 @@ const CANON_WEEKS = [
       {
         day: 'السبت', type: 'A', title: 'تحكم بالكرة والتمرير القصير', warm: 'A', cool: 'A',
         blocks: [
-          { part: 'تحكم بالكرة', content: 'لمسات داخل وخارج القدم في مساحة 20×20 م، كل لاعب بكرة', dose: '3 × 3 دقايق', rest: '90 ثانية', rpe: 5, min: 12 },
-          { part: 'تمرير ثنائي', content: 'تمريرة باطن القدم مسافة 10 م واستلام بالنصف البعيد، لكل رجل', dose: '3 × 4 دقايق', rest: '90 ثانية', rpe: 5, min: 15 },
-          { part: 'روندو 4 ضد 2', content: 'مربع 12×12 م، المدافعان يتبادلان مكانهما بعد كل قطع', dose: '3 × 4 دقايق', rest: '60 ثانية', rpe: 5, min: 14 },
-          { part: 'لعب مصغر 3 ضد 3', content: 'مساحة 20×25 م، هدفان صغيران بعرض 3 م', dose: '3 × 2 دقايق', rest: '120 ثانية', rpe: 5, min: 10 }
+          { part: 'تحكم بالكرة', content: 'لمسات داخل وخارج القدم في مساحة 20×20 م، كل لاعب بكرة', dose: '3 × 3 دقايق', rest: '90 ثانية', rpe: 5, min: 12, ref: 'F051' },
+          { part: 'تمرير ثنائي', content: 'تمريرة باطن القدم مسافة 10 م واستلام بالنصف البعيد، لكل رجل', dose: '3 × 4 دقايق', rest: '90 ثانية', rpe: 5, min: 15, ref: 'F002' },
+          { part: 'روندو 4 ضد 2', content: 'مربع 12×12 م، المدافعان يتبادلان مكانهما بعد كل قطع', dose: '3 × 4 دقايق', rest: '60 ثانية', rpe: 5, min: 14, ref: 'F066' },
+          { part: 'لعب مصغر 3 ضد 3', content: 'مساحة 20×25 م، هدفان صغيران بعرض 3 م', dose: '3 × 2 دقايق', rest: '120 ثانية', rpe: 5, min: 10, ref: 'F008' }
         ]
       },
       {
         day: 'الاتنين', type: 'B', title: 'قوة الجسم والسرعة القصيرة', warm: 'B', cool: 'B',
         blocks: [
-          { part: 'قوة بوزن الجسم', content: 'قرفصاء 2×8، اندفاع مشي 2×8 لكل رجل، بلانك 2×20 ثانية، بطن 2×10', dose: '2 دوائر × 10 دقايق', rest: 'داخل الدايرة', rpe: 5, min: 20 },
-          { part: 'عدو مسافات قصيرة', content: 'عدو 15 م من الوقوف، 4 عدوات في المجموعة، تصحيح وضع البداية', dose: '3 × 5 دقايق', rest: '90 ثانية', rpe: 5.5, min: 18 },
-          { part: 'لعبة استجابة', content: 'أوامر: أصفر جري، أحمر توقف، أخضر قفز', dose: '3 × 3 دقايق', rest: '120 ثانية', rpe: 5, min: 13 }
+          { part: 'قوة بوزن الجسم', content: 'قرفصاء 2×8، اندفاع مشي 2×8 لكل رجل، بلانك 2×20 ثانية، بطن 2×10', dose: '2 دوائر × 10 دقايق', rest: 'داخل الدايرة', rpe: 5, min: 20, ref: '~11K' },
+          { part: 'عدو مسافات قصيرة', content: 'عدو 15 م من الوقوف، 4 عدوات في المجموعة، تصحيح وضع البداية', dose: '3 × 5 دقايق', rest: '90 ثانية', rpe: 5.5, min: 18, ref: '~F093' },
+          { part: 'لعبة استجابة', content: 'أوامر: أصفر جري، أحمر توقف، أخضر قفز', dose: '3 × 3 دقايق', rest: '120 ثانية', rpe: 5, min: 13, ref: 'F007' }
         ]
       },
       {
         day: 'الأربعاء', type: 'E', title: 'استشفاء ومرونة', warm: 'E', cool: 'E',
         blocks: [
-          { part: 'مرونة كاملة', content: '3 دورات: 8 إطالات × 45 ثانية مع 15 ثانية بينها (خلفية، أمامية، أربطة، كتف)، وبعدهم دقيقة تنفس', dose: '25 دقيقة', rest: '—', rpe: 3, min: 25 },
-          { part: 'لعب حر بالكرة', content: 'تنطيط وتمرير خفيف بلا سرعة', dose: '14 دقيقة', rest: '—', rpe: 3, min: 14 },
-          { part: 'لعب 5 ضد 5 بلا تسجيل', content: 'شرط لمسة واحدة قبل التمريرة', dose: '3 × 3 دقايق', rest: '90 ثانية', rpe: 4, min: 12 }
+          { part: 'مرونة كاملة', content: '3 دورات: 8 إطالات × 45 ثانية مع 15 ثانية بينها (خلفية، أمامية، أربطة، كتف)، وبعدهم دقيقة تنفس', dose: '25 دقيقة', rest: '—', rpe: 3, min: 25, ref: '~GM' },
+          { part: 'لعب حر بالكرة', content: 'تنطيط وتمرير خفيف بلا سرعة', dose: '14 دقيقة', rest: '—', rpe: 3, min: 14, ref: 'F001' },
+          { part: 'لعب 5 ضد 5 بلا تسجيل', content: 'شرط لمسة واحدة قبل التمريرة', dose: '3 × 3 دقايق', rest: '90 ثانية', rpe: 4, min: 12, ref: 'F105' }
         ]
       },
       {
         day: 'الجمعة', type: 'A', title: 'التحكم والتغطية', warm: 'A', cool: 'A',
         blocks: [
-          { part: 'تحكم بالكرة', content: 'سحب ودفع، ودوران داخلي وخارجي', dose: '3 × 4 دقايق', rest: '60 ثانية', rpe: 5, min: 14 },
-          { part: 'روندو 4 ضد 2', content: 'مربع 12×12 م، تمرير بلمستين كحد أقصى', dose: '3 × 6 دقايق', rest: '90 ثانية', rpe: 5.5, min: 21 },
-          { part: 'لعب 4 ضد 4', content: 'مساحة 25×30 م، شرط 3 تمريرات قبل التسديد', dose: '3 × 4 دقايق', rest: '120 ثانية', rpe: 5.5, min: 16 }
+          { part: 'تحكم بالكرة', content: 'سحب ودفع، ودوران داخلي وخارجي', dose: '3 × 4 دقايق', rest: '60 ثانية', rpe: 5, min: 14, ref: 'F051' },
+          { part: 'روندو 4 ضد 2', content: 'مربع 12×12 م، تمرير بلمستين كحد أقصى', dose: '3 × 6 دقايق', rest: '90 ثانية', rpe: 5.5, min: 21, ref: 'F066' },
+          { part: 'لعب 4 ضد 4', content: 'مساحة 25×30 م، شرط 3 تمريرات قبل التسديد', dose: '3 × 4 دقايق', rest: '120 ثانية', rpe: 5.5, min: 16, ref: 'F012' }
         ]
       }
     ]
@@ -496,33 +530,33 @@ const CANON_WEEKS = [
       {
         day: 'السبت', type: 'A', title: 'التمرير في الحركة', warm: 'A', cool: 'A',
         blocks: [
-          { part: 'تحكم بالكرة تحت ضغط وقت', content: 'كل لاعب بكرة في 15×15 م، إشارة المدرب = تغيير الاتجاه', dose: '3 × 4 دقايق', rest: '60 ثانية', rpe: 5, min: 14 },
-          { part: 'تمرير في الحركة', content: 'ثلاثي: تمرير ثم متابعة ثم استلام أمامي على مسافة 15 م', dose: '3 × 4 دقايق', rest: '120 ثانية', rpe: 5, min: 16 },
-          { part: 'روندو 5 ضد 2', content: 'دائرة قطرها 14 م', dose: '3 × 6 دقايق', rest: '90 ثانية', rpe: 6, min: 21 }
+          { part: 'تحكم بالكرة تحت ضغط وقت', content: 'كل لاعب بكرة في 15×15 م، إشارة المدرب = تغيير الاتجاه', dose: '3 × 4 دقايق', rest: '60 ثانية', rpe: 5, min: 14, ref: 'F081' },
+          { part: 'تمرير في الحركة', content: 'ثلاثي: تمرير ثم متابعة ثم استلام أمامي على مسافة 15 م', dose: '3 × 4 دقايق', rest: '120 ثانية', rpe: 5, min: 16, ref: 'F094' },
+          { part: 'روندو 5 ضد 2', content: 'دائرة قطرها 14 م', dose: '3 × 6 دقايق', rest: '90 ثانية', rpe: 6, min: 21, ref: '~F122' }
         ]
       },
       {
         day: 'الاتنين', type: 'B', title: 'قوة الجسم والسرعة', warm: 'B', cool: 'B',
         blocks: [
-          { part: 'قوة بوزن الجسم', content: 'قرفصاء 3×8، اندفاع مشي 3×8 لكل رجل، بلانك 3×20 ثانية، بطن 3×12', dose: '2 دوائر × 11 دقيقة', rest: 'داخل الدايرة', rpe: 5.5, min: 22 },
-          { part: 'عدو مسافات قصيرة', content: 'عدو 15 م من الوقوف، 5 عدوات في المجموعة، راحة كاملة بين كل عدو', dose: '3 × 4 دقايق', rest: '120 ثانية', rpe: 6, min: 16 },
-          { part: 'لعبة استجابة', content: 'أوامر لونية مع تغيير اتجاه', dose: '3 × 3 دقايق', rest: '120 ثانية', rpe: 5.5, min: 13 }
+          { part: 'قوة بوزن الجسم', content: 'قرفصاء 3×8، اندفاع مشي 3×8 لكل رجل، بلانك 3×20 ثانية، بطن 3×12', dose: '2 دوائر × 11 دقيقة', rest: 'داخل الدايرة', rpe: 5.5, min: 22, ref: '~11K' },
+          { part: 'عدو مسافات قصيرة', content: 'عدو 15 م من الوقوف، 5 عدوات في المجموعة، راحة كاملة بين كل عدو', dose: '3 × 4 دقايق', rest: '120 ثانية', rpe: 6, min: 16, ref: '~F093' },
+          { part: 'لعبة استجابة', content: 'أوامر لونية مع تغيير اتجاه', dose: '3 × 3 دقايق', rest: '120 ثانية', rpe: 5.5, min: 13, ref: 'F006' }
         ]
       },
       {
         day: 'الأربعاء', type: 'E', title: 'استشفاء ومرونة', warm: 'E', cool: 'E',
         blocks: [
-          { part: 'مرونة كاملة', content: '3 دورات: 8 إطالات × 45 ثانية مع 15 ثانية بينها، وإطالة صدر وكتف في الآخر', dose: '25 دقيقة', rest: '—', rpe: 3, min: 25 },
-          { part: 'لعب حر بالكرة', content: 'تنطيط وتحديات خفيفة بلا سرعة', dose: '14 دقيقة', rest: '—', rpe: 3, min: 14 },
-          { part: 'لعب 5 ضد 5 بلا تسجيل', content: 'شرط لمسة واحدة', dose: '3 × 3 دقايق', rest: '90 ثانية', rpe: 4, min: 12 }
+          { part: 'مرونة كاملة', content: '3 دورات: 8 إطالات × 45 ثانية مع 15 ثانية بينها، وإطالة صدر وكتف في الآخر', dose: '25 دقيقة', rest: '—', rpe: 3, min: 25, ref: '~GM' },
+          { part: 'لعب حر بالكرة', content: 'تنطيط وتحديات خفيفة بلا سرعة', dose: '14 دقيقة', rest: '—', rpe: 3, min: 14, ref: 'F058' },
+          { part: 'لعب 5 ضد 5 بلا تسجيل', content: 'شرط لمسة واحدة', dose: '3 × 3 دقايق', rest: '90 ثانية', rpe: 4, min: 12, ref: 'F105' }
         ]
       },
       {
         day: 'الجمعة', type: 'A', title: 'التحكم والتغطية', warm: 'A', cool: 'A',
         blocks: [
-          { part: 'تحكم بالكرة', content: 'سحب ودفع ودوران، بالرجلين', dose: '3 × 4 دقايق', rest: '60 ثانية', rpe: 5.5, min: 14 },
-          { part: 'روندو 4 ضد 2', content: 'مربع 12×12 م، المدافع يضغط 3 ثوان', dose: '3 × 6 دقايق', rest: '90 ثانية', rpe: 6, min: 21 },
-          { part: 'لعب 4 ضد 4', content: 'مساحة 25×30 م، شرط 3 تمريرات قبل التسديد', dose: '3 × 4 دقايق', rest: '120 ثانية', rpe: 6, min: 16 }
+          { part: 'تحكم بالكرة', content: 'سحب ودفع ودوران، بالرجلين', dose: '3 × 4 دقايق', rest: '60 ثانية', rpe: 5.5, min: 14, ref: 'F051' },
+          { part: 'روندو 4 ضد 2', content: 'مربع 12×12 م، المدافع يضغط 3 ثوان', dose: '3 × 6 دقايق', rest: '90 ثانية', rpe: 6, min: 21, ref: 'F066' },
+          { part: 'لعب 4 ضد 4', content: 'مساحة 25×30 م، شرط 3 تمريرات قبل التسديد', dose: '3 × 4 دقايق', rest: '120 ثانية', rpe: 6, min: 16, ref: 'F012' }
         ]
       }
     ]
@@ -534,33 +568,33 @@ const CANON_WEEKS = [
       {
         day: 'السبت', type: 'A', title: 'الاستلام على نصف لف', warm: 'A', cool: 'A',
         blocks: [
-          { part: 'استلام نصف لف', content: 'استلام والجسم مفتوح نحو الملعب، التمرير يأتي بزاوية', dose: '3 × 4 دقايق', rest: '120 ثانية', rpe: 5.5, min: 16 },
-          { part: 'تمرير بين خطين', content: 'لاعبان في الوسط بين 4 لاعبين على الخطوط، تمرير رأسي', dose: '3 × 6 دقايق', rest: '90 ثانية', rpe: 5.5, min: 21 },
-          { part: 'لعب 4 ضد 2 + 4', content: 'مساحة 25×30 م، اللاعبان الزائدان على الجانبين', dose: '3 × 4 دقايق', rest: '60 ثانية', rpe: 5.5, min: 14 }
+          { part: 'استلام نصف لف', content: 'استلام والجسم مفتوح نحو الملعب، التمرير يأتي بزاوية', dose: '3 × 4 دقايق', rest: '120 ثانية', rpe: 5.5, min: 16, ref: '~F077' },
+          { part: 'تمرير بين خطين', content: 'لاعبان في الوسط بين 4 لاعبين على الخطوط، تمرير رأسي', dose: '3 × 6 دقايق', rest: '90 ثانية', rpe: 5.5, min: 21, ref: 'F111' },
+          { part: 'لعب 4 ضد 2 + 4', content: 'مساحة 25×30 م، اللاعبان الزائدان على الجانبين', dose: '3 × 4 دقايق', rest: '60 ثانية', rpe: 5.5, min: 14, ref: '~F070' }
         ]
       },
       {
         day: 'الاتنين', type: 'B', title: 'قوة وسرعة، بداية الزيادة', warm: 'B', cool: 'B',
         blocks: [
-          { part: 'قوة بوزن الجسم', content: 'قرفصاء 3×9، اندفاع 3×9، بلانك 3×25 ثانية، بطن 3×12', dose: '2 دوائر × 11 دقيقة', rest: 'داخل الدايرة', rpe: 5.5, min: 22 },
-          { part: 'عدو 20 م', content: 'عدو 20 م ببداية متدرجة، 4 عدوات في المجموعة، تصحيح الوضع', dose: '3 × 4 دقايق', rest: '120 ثانية', rpe: 5.5, min: 16 },
-          { part: 'رشاقة وتغيير اتجاه', content: 'سلم رشاقة ثم تغيير اتجاه بأمر المدرب', dose: '3 × 3 دقايق', rest: '120 ثانية', rpe: 5.5, min: 13 }
+          { part: 'قوة بوزن الجسم', content: 'قرفصاء 3×9، اندفاع 3×9، بلانك 3×25 ثانية، بطن 3×12', dose: '2 دوائر × 11 دقيقة', rest: 'داخل الدايرة', rpe: 5.5, min: 22, ref: '~11K' },
+          { part: 'عدو 20 م', content: 'عدو 20 م ببداية متدرجة، 4 عدوات في المجموعة، تصحيح الوضع', dose: '3 × 4 دقايق', rest: '120 ثانية', rpe: 5.5, min: 16, ref: '~F030' },
+          { part: 'رشاقة وتغيير اتجاه', content: 'سلم رشاقة ثم تغيير اتجاه بأمر المدرب', dose: '3 × 3 دقايق', rest: '120 ثانية', rpe: 5.5, min: 13, ref: 'F046' }
         ]
       },
       {
         day: 'الأربعاء', type: 'C', title: 'أول وحدة تحمل', warm: 'C', cool: 'C',
         blocks: [
-          { part: 'جري متقطع', content: '10 دورات: 1 دقيقة جري ثم 1 دقيقة مشي', dose: '20 دقيقة', rest: '—', rpe: 5.5, min: 20 },
-          { part: 'لعب 4 ضد 4', content: 'ملعب صغير 25×30 م', dose: '3 × 5 دقايق', rest: '90 ثانية', rpe: 5.5, min: 18 },
-          { part: 'تمرير تحت تعب', content: 'تمرير ثنائي 10 م بعد الجري مباشرة', dose: '3 × 3 دقايق', rest: '120 ثانية', rpe: 5, min: 13 }
+          { part: 'لعب مساحة 3 ضد 3', content: 'ملعبين متجاورين 20×15 م: 1 دقيقة لعب ثم 1 دقيقة راحة، 10 دورات', dose: '10 دورات', rest: '60 ثانية بين الملاعب', rpe: 5.5, min: 20, ref: 'F008' },
+          { part: 'لعب 4 ضد 4', content: 'ملعب صغير 25×30 م', dose: '3 × 5 دقايق', rest: '90 ثانية', rpe: 5.5, min: 18, ref: 'F068' },
+          { part: 'تمرير تحت ضغط', content: 'تمرير في ثلاثي مع مدافع يضغط: القرار في أقل من ثانيتين، مسافة 15 م', dose: '3 × 3 دقايق', rest: '120 ثانية', rpe: 5, min: 13, ref: 'F111' }
         ]
       },
       {
         day: 'الجمعة', type: 'D', title: 'تكتيك: الاستحواذ', warm: 'D', cool: 'D',
         blocks: [
-          { part: 'تمركز 4 ضد 2 + 4', content: 'مساحة 30×35 م، 6 تمريرات متتالية = نقطة', dose: '3 × 6 دقايق', rest: '120 ثانية', rpe: 5.5, min: 22 },
-          { part: 'بناء من الخلف', content: '3 ضد 2 في الثلث الدفاعي، الخروج بالكرة', dose: '3 × 4 دقايق', rest: '120 ثانية', rpe: 5.5, min: 16 },
-          { part: 'لعب حر 5 ضد 5', content: 'هدفان كبيران، بلا شروط', dose: '3 × 3 دقايق', rest: '120 ثانية', rpe: 5.5, min: 13 }
+          { part: 'تمركز 4 ضد 2 + 4', content: 'مساحة 30×35 م، 6 تمريرات متتالية = نقطة', dose: '3 × 6 دقايق', rest: '120 ثانية', rpe: 5.5, min: 22, ref: 'F066' },
+          { part: 'بناء من الخلف', content: '3 ضد 2 في الثلث الدفاعي، الخروج بالكرة', dose: '3 × 4 دقايق', rest: '120 ثانية', rpe: 5.5, min: 16, ref: 'F060' },
+          { part: 'لعب حر 5 ضد 5', content: 'هدفان كبيران، بلا شروط', dose: '3 × 3 دقايق', rest: '120 ثانية', rpe: 5.5, min: 13, ref: 'F001' }
         ]
       }
     ]
@@ -572,33 +606,33 @@ const CANON_WEEKS = [
       {
         day: 'السبت', type: 'A', title: 'التحول السريع', warm: 'A', cool: 'A',
         blocks: [
-          { part: 'استلام وتغيير اتجاه', content: 'استلام بظهر القدم والتفت نحو المساحة', dose: '3 × 4 دقايق', rest: '120 ثانية', rpe: 5.5, min: 16 },
-          { part: 'تمرير طولي', content: 'تمرير 20 إلى 25 م على لاعب متحرك مع متابعة', dose: '3 × 6 دقايق', rest: '90 ثانية', rpe: 5.5, min: 21 },
-          { part: 'لعب 4 ضد 4 بشرط', content: 'بعد كل تمريرة لازم حركة بدون كرة', dose: '3 × 4 دقايق', rest: '60 ثانية', rpe: 5.5, min: 14 }
+          { part: 'استلام وتغيير اتجاه', content: 'استلام بظهر القدم والتفت نحو المساحة', dose: '3 × 4 دقايق', rest: '120 ثانية', rpe: 5.5, min: 16, ref: '~F077' },
+          { part: 'تمرير طولي', content: 'تمرير 20 إلى 25 م على لاعب متحرك مع متابعة', dose: '3 × 6 دقايق', rest: '90 ثانية', rpe: 5.5, min: 21, ref: 'F111' },
+          { part: 'لعب 4 ضد 4 بشرط', content: 'بعد كل تمريرة لازم حركة بدون كرة', dose: '3 × 4 دقايق', rest: '60 ثانية', rpe: 5.5, min: 14, ref: 'F012' }
         ]
       },
       {
         day: 'الاتنين', type: 'B', title: 'قوة وسرعة', warm: 'B', cool: 'B',
         blocks: [
-          { part: 'قوة بوزن الجسم', content: 'قرفصاء 3×10، اندفاع 3×10، بلانك 3×30 ثانية، بطن 3×12', dose: '2 دوائر × 11 دقيقة', rest: 'داخل الدايرة', rpe: 5.5, min: 22 },
-          { part: 'عدو 20 م', content: 'عدو 20 م من وضع الانطلاق، 5 عدوات في المجموعة', dose: '3 × 4 دقايق', rest: '120 ثانية', rpe: 6, min: 16 },
-          { part: 'رشاقة وتغيير اتجاه', content: 'سلم رشاقة مع كرة', dose: '3 × 3 دقايق', rest: '120 ثانية', rpe: 5.5, min: 13 }
+          { part: 'قوة بوزن الجسم', content: 'قرفصاء 3×10، اندفاع 3×10، بلانك 3×30 ثانية، بطن 3×12', dose: '2 دوائر × 11 دقيقة', rest: 'داخل الدايرة', rpe: 5.5, min: 22, ref: '~11K' },
+          { part: 'عدو 20 م', content: 'عدو 20 م من وضع الانطلاق، 5 عدوات في المجموعة', dose: '3 × 4 دقايق', rest: '120 ثانية', rpe: 6, min: 16, ref: '~F093' },
+          { part: 'رشاقة وتغيير اتجاه', content: 'سلم رشاقة مع كرة', dose: '3 × 3 دقايق', rest: '120 ثانية', rpe: 5.5, min: 13, ref: 'F046' }
         ]
       },
       {
         day: 'الأربعاء', type: 'C', title: 'تحمل بشدة أعلى', warm: 'C', cool: 'C',
         blocks: [
-          { part: 'جري متقطع', content: '10 دورات: 1 دقيقة جري ثم 1 دقيقة مشي', dose: '20 دقيقة', rest: '—', rpe: 5.5, min: 20 },
-          { part: 'لعب 4 ضد 4', content: 'ملعب 25×30 م', dose: '3 × 5 دقايق', rest: '90 ثانية', rpe: 5.5, min: 18 },
-          { part: 'تمرير تحت تعب', content: 'تمرير ثنائي 10 م بعد الجري مباشرة', dose: '3 × 3 دقايق', rest: '120 ثانية', rpe: 5.5, min: 13 }
+          { part: 'لعب مساحة 4 ضد 4', content: 'ملعبين متجاورين 25×20 م بمناطق نهاية: 1 دقيقة لعب ثم 1 دقيقة راحة، 10 دورات', dose: '10 دورات', rest: '60 ثانية بين الملاعب', rpe: 5.5, min: 20, ref: 'F068' },
+          { part: 'لعب 4 ضد 4', content: 'ملعب 25×30 م', dose: '3 × 5 دقايق', rest: '90 ثانية', rpe: 5.5, min: 18, ref: 'F068' },
+          { part: 'تمرير تحت ضغط', content: 'تمرير قطري مع مدافع متحرك: استلام والجسم مفتوح ثم تمريرة', dose: '3 × 3 دقايق', rest: '120 ثانية', rpe: 5.5, min: 13, ref: 'F111' }
         ]
       },
       {
         day: 'الجمعة', type: 'D', title: 'تكتيك: الضغط بعد الفقدان', warm: 'D', cool: 'D',
         blocks: [
-          { part: 'لعب 5 ضد 5 بشرط الضغط', content: 'الضغط على حامل الكرة خلال 3 ثوان بعد الفقدان', dose: '3 × 6 دقايق', rest: '120 ثانية', rpe: 6, min: 22 },
-          { part: 'مواقف 2 ضد 2 دفاع', content: 'تأخير المهاجم ثم استعادة الكرة', dose: '3 × 4 دقايق', rest: '120 ثانية', rpe: 5.5, min: 16 },
-          { part: 'لعب حر 5 ضد 5', content: 'هدفان كبيران', dose: '3 × 3 دقايق', rest: '120 ثانية', rpe: 5.5, min: 13 }
+          { part: 'لعب 5 ضد 5 بشرط الضغط', content: 'الضغط على حامل الكرة خلال 3 ثوان بعد الفقدان', dose: '3 × 6 دقايق', rest: '120 ثانية', rpe: 6, min: 22, ref: '~E1' },
+          { part: 'مواقف 2 ضد 2 دفاع', content: 'تأخير المهاجم ثم استعادة الكرة', dose: '3 × 4 دقايق', rest: '120 ثانية', rpe: 5.5, min: 16, ref: '~F038' },
+          { part: 'لعب حر 5 ضد 5', content: 'هدفان كبيران', dose: '3 × 3 دقايق', rest: '120 ثانية', rpe: 5.5, min: 13, ref: 'F001' }
         ]
       }
     ]
@@ -610,33 +644,33 @@ const CANON_WEEKS = [
       {
         day: 'السبت', type: 'A', title: 'مهارة 1 ضد 1', warm: 'A', cool: 'A',
         blocks: [
-          { part: 'خداع الجسم', content: 'خداع بلا كرة ثم بالكرة، 3×8 لكل اتجاه', dose: '3 × 4 دقايق', rest: '120 ثانية', rpe: 5.5, min: 16 },
-          { part: 'روندو 5 ضد 2 في مساحة ضيقة', content: 'مربع 10×10 م، لمسة واحدة', dose: '3 × 6 دقايق', rest: '90 ثانية', rpe: 6, min: 21 },
-          { part: 'لعب 3 ضد 3', content: 'كل هدف لازم يسبقه موقف 1 ضد 1', dose: '3 × 4 دقايق', rest: '60 ثانية', rpe: 6.5, min: 14 }
+          { part: 'خداع الجسم', content: 'خداع بلا كرة ثم بالكرة، 3×8 لكل اتجاه', dose: '3 × 4 دقايق', rest: '120 ثانية', rpe: 5.5, min: 16, ref: 'F019' },
+          { part: 'روندو 5 ضد 2 في مساحة ضيقة', content: 'مربع 10×10 م، لمسة واحدة', dose: '3 × 6 دقايق', rest: '90 ثانية', rpe: 6, min: 21, ref: '~F122' },
+          { part: 'لعب 3 ضد 3', content: 'كل هدف لازم يسبقه موقف 1 ضد 1', dose: '3 × 4 دقايق', rest: '60 ثانية', rpe: 6.5, min: 14, ref: 'F139' }
         ]
       },
       {
         day: 'الاتنين', type: 'B', title: 'قوة وسرعة، أعلى حجم', warm: 'B', cool: 'B',
         blocks: [
-          { part: 'قوة بوزن الجسم', content: 'قرفصاء 3×11، اندفاع 3×11، بلانك 3×35 ثانية، بطن 3×12', dose: '2 دوائر × 11 دقيقة', rest: 'داخل الدايرة', rpe: 6, min: 22 },
-          { part: 'عدو 20 م', content: 'عدو 20 م بأقصى سرعة، 6 عدوات في المجموعة', dose: '3 × 4 دقايق', rest: '120 ثانية', rpe: 6.5, min: 16 },
-          { part: 'رشاقة وتغيير اتجاه', content: 'سلم رشاقة مع كرة وتغيير اتجاه', dose: '3 × 3 دقايق', rest: '120 ثانية', rpe: 6, min: 13 }
+          { part: 'قوة بوزن الجسم', content: 'قرفصاء 3×11، اندفاع 3×11، بلانك 3×35 ثانية، بطن 3×12', dose: '2 دوائر × 11 دقيقة', rest: 'داخل الدايرة', rpe: 6, min: 22, ref: '~11K' },
+          { part: 'عدو 20 م', content: 'عدو 20 م بأقصى سرعة، 6 عدوات في المجموعة', dose: '3 × 4 دقايق', rest: '120 ثانية', rpe: 6.5, min: 16, ref: '~F093' },
+          { part: 'رشاقة وتغيير اتجاه', content: 'سلم رشاقة مع كرة وتغيير اتجاه', dose: '3 × 3 دقايق', rest: '120 ثانية', rpe: 6, min: 13, ref: 'F046' }
         ]
       },
       {
         day: 'الأربعاء', type: 'C', title: 'تحمل بمسافات أطول', warm: 'C', cool: 'C',
         blocks: [
-          { part: 'جري متقطع', content: '6 دورات: 2 دقيقة جري ثم 1 دقيقة مشي، وبعدهم دقيقتين مشي هادي', dose: '20 دقيقة', rest: '—', rpe: 6, min: 20 },
-          { part: 'لعب 4 ضد 4', content: 'ملعب 30×35 م', dose: '3 × 5 دقايق', rest: '90 ثانية', rpe: 6, min: 18 },
-          { part: 'تمرير تحت تعب', content: 'تمرير ثنائي 12 م بعد الجري', dose: '3 × 3 دقايق', rest: '120 ثانية', rpe: 5.5, min: 13 }
+          { part: 'لعب مساحة 5 ضد 5', content: 'ملعبين متجاورين 30×20 م: 2 دقيقة لعب ثم 1 دقيقة راحة، 6 دورات', dose: '6 دورات', rest: '60 ثانية بين الملاعب', rpe: 6, min: 20, ref: 'F105' },
+          { part: 'لعب 4 ضد 4', content: 'ملعب 30×35 م', dose: '3 × 5 دقايق', rest: '90 ثانية', rpe: 6, min: 18, ref: 'F068' },
+          { part: 'تمرير تحت ضغط', content: 'تمرير بين خطين مع مقاومة: مين يفتح خط التمرير', dose: '3 × 3 دقايق', rest: '120 ثانية', rpe: 5.5, min: 13, ref: 'F111' }
         ]
       },
       {
         day: 'الجمعة', type: 'D', title: 'تكتيك: الثلث الأخير', warm: 'D', cool: 'D',
         blocks: [
-          { part: 'لعب 6 ضد 6 بمنطقة تسجيل', content: '35×40 م، التسجيل من داخل المنطقة فقط', dose: '3 × 6 دقايق', rest: '120 ثانية', rpe: 6.5, min: 22 },
-          { part: 'مواقف 3 ضد 2 هجومية', content: 'اختيار التمريرة الأخيرة', dose: '3 × 4 دقايق', rest: '120 ثانية', rpe: 6, min: 16 },
-          { part: 'لعب حر 5 ضد 5', content: 'هدفان كبيران', dose: '3 × 3 دقايق', rest: '120 ثانية', rpe: 6, min: 13 }
+          { part: 'لعب 6 ضد 6 بمنطقة تسجيل', content: '35×40 م، التسجيل من داخل المنطقة فقط', dose: '3 × 6 دقايق', rest: '120 ثانية', rpe: 6.5, min: 22, ref: 'F105' },
+          { part: 'مواقف 3 ضد 2 هجومية', content: 'اختيار التمريرة الأخيرة', dose: '3 × 4 دقايق', rest: '120 ثانية', rpe: 6, min: 16, ref: '~F064' },
+          { part: 'لعب حر 5 ضد 5', content: 'هدفان كبيران', dose: '3 × 3 دقايق', rest: '120 ثانية', rpe: 6, min: 13, ref: 'F001' }
         ]
       }
     ]
@@ -648,32 +682,32 @@ const CANON_WEEKS = [
       {
         day: 'السبت', type: 'A', title: 'تحكم خفيف', warm: 'As', cool: 'As',
         blocks: [
-          { part: 'تحكم بالكرة', content: 'لمسات وتنطيط بلا سرعة', dose: '3 × 4 دقايق', rest: '60 ثانية', rpe: 5.5, min: 14 },
-          { part: 'تمرير ثنائي', content: 'تمرير 10 م باستلام بسيط', dose: '3 × 4 دقايق', rest: '60 ثانية', rpe: 5.5, min: 14 },
-          { part: 'لعب 4 ضد 4 خفيف', content: 'بلا ضغط على حامل الكرة', dose: '3 × 3 دقايق', rest: '90 ثانية', rpe: 5.5, min: 12 }
+          { part: 'تحكم بالكرة', content: 'لمسات وتنطيط بلا سرعة', dose: '3 × 4 دقايق', rest: '60 ثانية', rpe: 5.5, min: 14, ref: 'F081' },
+          { part: 'تمرير ثنائي', content: 'تمرير 10 م باستلام بسيط', dose: '3 × 4 دقايق', rest: '60 ثانية', rpe: 5.5, min: 14, ref: 'F002' },
+          { part: 'لعب 4 ضد 4 خفيف', content: 'بلا ضغط على حامل الكرة', dose: '3 × 3 دقايق', rest: '90 ثانية', rpe: 5.5, min: 12, ref: 'F012' }
         ]
       },
       {
         day: 'الاتنين', type: 'C', title: 'تحمل خفيف', warm: 'Cs', cool: 'Bs',
         blocks: [
-          { part: 'جري متقطع خفيف', content: '10 دورات: 1 دقيقة جري ثم 1 دقيقة مشي', dose: '20 دقيقة', rest: '—', rpe: 6, min: 20 },
-          { part: 'لعب 4 ضد 4 بلا ضغط', content: 'ملعب 25×30 م', dose: '3 × 2 دقايق', rest: '120 ثانية', rpe: 6, min: 10 },
-          { part: 'إطالة نشطة', content: 'إطالات مع حركة', dose: '10 دقيقة', rest: '—', rpe: 4.5, min: 10 }
+          { part: 'لعب مساحة 3 ضد 3 خفيف', content: 'ملعبين متجاورين 20×15 م: 1 دقيقة لعب ثم 1 دقيقة راحة، 10 دورات', dose: '10 دورات', rest: '60 ثانية بين الملاعب', rpe: 6, min: 20, ref: 'F008' },
+          { part: 'لعب 4 ضد 4 بلا ضغط', content: 'ملعب 25×30 م', dose: '3 × 2 دقايق', rest: '120 ثانية', rpe: 6, min: 10, ref: 'F012' },
+          { part: 'إطالة نشطة', content: 'إطالات مع حركة', dose: '10 دقيقة', rest: '—', rpe: 4.5, min: 10, ref: '~GM' }
         ]
       },
       {
         day: 'الأربعاء', type: 'E', title: 'استشفاء', warm: 'Es', cool: 'Es',
         blocks: [
-          { part: 'مرونة كاملة', content: 'دورتين: 10 إطالات × 45 ثانية مع 15 ثانية بين الإطالة والتانية', dose: '20 دقيقة', rest: '—', rpe: 3.5, min: 20 },
-          { part: 'لعب حر بالكرة', content: 'تنطيط وتمرير بلا شروط', dose: '20 دقيقة', rest: '—', rpe: 4.5, min: 20 }
+          { part: 'مرونة كاملة', content: 'دورتين: 10 إطالات × 45 ثانية مع 15 ثانية بين الإطالة والتانية', dose: '20 دقيقة', rest: '—', rpe: 3.5, min: 20, ref: '~GM' },
+          { part: 'لعب حر بالكرة', content: 'تنطيط وتمرير بلا شروط', dose: '20 دقيقة', rest: '—', rpe: 4.5, min: 20, ref: 'F058' }
         ]
       },
       {
         day: 'الجمعة', type: 'A', title: 'مهارة خفيفة', warm: 'As', cool: 'As',
         blocks: [
-          { part: '1 ضد 1 بلا مقاومة', content: 'خداع بطيء وتصحيح الوضع', dose: '3 × 4 دقايق', rest: '60 ثانية', rpe: 5.5, min: 14 },
-          { part: 'روندو 4 ضد 2', content: 'مربع 14×14 م، بلا ضغط', dose: '3 × 4 دقايق', rest: '60 ثانية', rpe: 6, min: 14 },
-          { part: 'لعب 4 ضد 4', content: 'هدفان صغيران', dose: '3 × 3 دقايق', rest: '90 ثانية', rpe: 6, min: 12 }
+          { part: '1 ضد 1 بلا مقاومة', content: 'خداع بطيء وتصحيح الوضع', dose: '3 × 4 دقايق', rest: '60 ثانية', rpe: 5.5, min: 14, ref: 'F055' },
+          { part: 'روندو 4 ضد 2', content: 'مربع 14×14 م، بلا ضغط', dose: '3 × 4 دقايق', rest: '60 ثانية', rpe: 6, min: 14, ref: 'F066' },
+          { part: 'لعب 4 ضد 4', content: 'هدفان صغيران', dose: '3 × 3 دقايق', rest: '90 ثانية', rpe: 6, min: 12, ref: 'F012' }
         ]
       }
     ]
@@ -685,33 +719,33 @@ const CANON_WEEKS = [
       {
         day: 'السبت', type: 'D', title: 'مباراة تجريبية مصغرة', warm: 'D', cool: 'D',
         blocks: [
-          { part: 'لعب 4 ضد 4 بمواقف مباراة', content: 'مساحة 30×40 م، تبديل كل 4 دقايق', dose: '3 × 7 دقايق', rest: '90 ثانية', rpe: 7, min: 24 },
-          { part: 'مواقف ثابتة', content: 'ركنيات ورميات تماس: من يقف فين ومين بيستلم', dose: '12 موقف، دقيقة للموقف', rest: '—', rpe: 6, min: 12 },
-          { part: 'لعب حر 5 ضد 5', content: 'هدفان كبيران، حكم من اللاعبين', dose: '3 × 4 دقايق', rest: '90 ثانية', rpe: 7, min: 15 }
+          { part: 'لعب 4 ضد 4 بمواقف مباراة', content: 'مساحة 30×40 م، تبديل كل 4 دقايق', dose: '3 × 7 دقايق', rest: '90 ثانية', rpe: 7, min: 24, ref: 'F012' },
+          { part: 'إعادة تشغيل اللعب', content: 'رمية تماس أو ركنية بتتاخد في ثانيتين واللعب مستمر جوه لعب مصغر 4 ضد 4', dose: '12 تكرار', rest: '—', rpe: 6, min: 12, ref: 'F105' },
+          { part: 'لعب حر 5 ضد 5', content: 'هدفان كبيران، حكم من اللاعبين', dose: '3 × 4 دقايق', rest: '90 ثانية', rpe: 7, min: 15, ref: 'F133' }
         ]
       },
       {
         day: 'الاتنين', type: 'A', title: 'مراجعة المهارات تحت ضغط', warm: 'A', cool: 'A',
         blocks: [
-          { part: 'مهارة 1 ضد 1', content: 'خداع وتسريع في 10×15 م', dose: '3 × 4 دقايق', rest: '120 ثانية', rpe: 6.5, min: 16 },
-          { part: 'روندو 5 ضد 2', content: 'مربع 12×12 م، لمسة واحدة', dose: '3 × 6 دقايق', rest: '90 ثانية', rpe: 7, min: 21 },
-          { part: 'لعب 3 ضد 3', content: 'هدفان صغيران', dose: '3 × 4 دقايق', rest: '60 ثانية', rpe: 7, min: 14 }
+          { part: 'مهارة 1 ضد 1', content: 'خداع وتسريع في 10×15 م', dose: '3 × 4 دقايق', rest: '120 ثانية', rpe: 6.5, min: 16, ref: 'F139' },
+          { part: 'روندو 5 ضد 2', content: 'مربع 12×12 م، لمسة واحدة', dose: '3 × 6 دقايق', rest: '90 ثانية', rpe: 7, min: 21, ref: '~F122' },
+          { part: 'لعب 3 ضد 3', content: 'هدفان صغيران', dose: '3 × 4 دقايق', rest: '60 ثانية', rpe: 7, min: 14, ref: 'F115' }
         ]
       },
       {
         day: 'الأربعاء', type: 'D', title: 'مباراة 5 ضد 5 بمواقف', warm: 'D', cool: 'D',
         blocks: [
-          { part: 'لعب 5 ضد 5', content: 'مساحة 35×45 م، تبديل كل 5 دقايق', dose: '3 × 6 دقايق', rest: '120 ثانية', rpe: 7, min: 22 },
-          { part: 'مواقف هجومية', content: '3 ضد 2 ثم 4 ضد 3', dose: '3 × 4 دقايق', rest: '120 ثانية', rpe: 7, min: 16 },
-          { part: 'لعب حر', content: 'بلا شروط', dose: '13 دقيقة', rest: '—', rpe: 7, min: 13 }
+          { part: 'لعب 5 ضد 5', content: 'مساحة 35×45 م، تبديل كل 5 دقايق', dose: '3 × 6 دقايق', rest: '120 ثانية', rpe: 7, min: 22, ref: 'F068' },
+          { part: 'مواقف هجومية', content: '3 ضد 2 ثم 4 ضد 3', dose: '3 × 4 دقايق', rest: '120 ثانية', rpe: 7, min: 16, ref: '~F064' },
+          { part: 'لعب حر', content: 'بلا شروط', dose: '13 دقيقة', rest: '—', rpe: 7, min: 13, ref: 'F133' }
         ]
       },
       {
         day: 'الجمعة', type: 'E', title: 'تفريغ قبل المباراة', warm: 'E', cool: 'E',
+        coachNote: 'خطة المباراة والقرارات: 12 دقيقة كلام مع الفريق قبل الوحدة أو بعدها، مش بلوك بجرعة وشدة. اسأل: إيه أهم قرار في الماتش، ومين المسؤول عنه.',
         blocks: [
-          { part: 'مرونة كاملة', content: '3 دورات: 8 إطالات × 45 ثانية مع 15 ثانية بينها، وبعدهم دقيقة تنفس', dose: '25 دقيقة', rest: '—', rpe: 3, min: 25 },
-          { part: 'لعب حر بالكرة', content: 'تنطيط خفيف وتحديات', dose: '14 دقيقة', rest: '—', rpe: 3, min: 14 },
-          { part: 'كلام ومراجعة', content: 'خطة المباراة والقرارات', dose: '12 دقيقة', rest: '—', rpe: 2, min: 12 }
+          { part: 'مرونة كاملة', content: '3 دورات: 8 إطالات × 45 ثانية مع 15 ثانية بينها، وبعدهم دقيقة تنفس', dose: '25 دقيقة', rest: '—', rpe: 3, min: 25, ref: '~GM' },
+          { part: 'لعب حر بالكرة', content: 'تنطيط خفيف وتحديات', dose: '26 دقيقة', rest: '—', rpe: 3, min: 26, ref: 'F058' },
         ]
       }
     ]
@@ -723,23 +757,23 @@ const CANON_WEEKS = [
       {
         day: 'السبت', type: 'A', title: 'تنشيط خفيف', warm: 'As', cool: 'As',
         blocks: [
-          { part: 'تحكم بالكرة', content: 'لمسات وتنطيط خفيف', dose: '3 × 3 دقايق', rest: '90 ثانية', rpe: 4, min: 12 },
-          { part: 'روندو 4 ضد 2', content: 'مربع 14×14 م، بلا ضغط', dose: '3 × 4 دقايق', rest: '60 ثانية', rpe: 5, min: 14 },
-          { part: 'لعب 4 ضد 4', content: 'هدفان صغيران، بلا شروط', dose: '3 × 4 دقايق', rest: '60 ثانية', rpe: 5, min: 14 }
+          { part: 'تحكم بالكرة', content: 'لمسات وتنطيط خفيف', dose: '3 × 3 دقايق', rest: '90 ثانية', rpe: 4, min: 12, ref: 'F081' },
+          { part: 'روندو 4 ضد 2', content: 'مربع 14×14 م، بلا ضغط', dose: '3 × 4 دقايق', rest: '60 ثانية', rpe: 5, min: 14, ref: 'F066' },
+          { part: 'لعب 4 ضد 4', content: 'هدفان صغيران، بلا شروط', dose: '3 × 4 دقايق', rest: '60 ثانية', rpe: 5, min: 14, ref: 'F012' }
         ]
       },
       {
         day: 'الاتنين', type: 'E', title: 'تفريغ', warm: 'Es', cool: 'Es',
         blocks: [
-          { part: 'مرونة كاملة', content: 'دورتين: 10 إطالات × 45 ثانية مع 15 ثانية بين الإطالة والتانية', dose: '20 دقيقة', rest: '—', rpe: 3, min: 20 },
-          { part: 'لعب حر بالكرة', content: 'تنطيط وتحديات خفيفة', dose: '20 دقيقة', rest: '—', rpe: 3, min: 20 }
+          { part: 'مرونة كاملة', content: 'دورتين: 10 إطالات × 45 ثانية مع 15 ثانية بين الإطالة والتانية', dose: '20 دقيقة', rest: '—', rpe: 3, min: 20, ref: '~GM' },
+          { part: 'لعب حر بالكرة', content: 'تنطيط وتحديات خفيفة', dose: '20 دقيقة', rest: '—', rpe: 3, min: 20, ref: 'F058' }
         ]
       },
       {
         day: 'الأربعاء', type: 'D', title: 'المباراة الأخيرة', warm: 'Ds', cool: 'Ds',
+        coachNote: 'مراجعة فنية: قرار واحد لكل لاعب تكتبه بعد الماتش، 10 دقايق كلام مع الفريق بعد الوحدة، مش بلوك جوه الـ60 دقيقة.',
         blocks: [
-          { part: 'مباراة', content: 'ملعب كامل مصغر، تبديل كل 10 دقايق', dose: '3 × 9 دقايق', rest: '90 ثانية', rpe: 7, min: 30 },
-          { part: 'مراجعة فنية', content: 'قرار واحد لكل لاعب: إيه اللي هيتحسن', dose: '10 دقيقة', rest: '—', rpe: 3, min: 10 }
+          { part: 'مباراة', content: 'ملعب كامل مصغر، تبديل كل 10 دقايق', dose: '40 دقيقة', rest: '—', rpe: 7, min: 40, ref: 'F133' },
         ]
       }
     ]
@@ -1267,6 +1301,26 @@ function weekPlanNote(n) {
   return parts.join(' · ');
 }
 
+function sheetSources() {
+  var rows = SOURCES.map(function (src) {
+    return '<div class="src">' +
+      '<div class="src-n">' + nf(src.n) + '</div>' +
+      '<div class="src-b">' +
+        '<div class="src-t">' + esc(src.title) + '</div>' +
+        '<div class="src-c">الكود في الوسم: <bdi>' + esc(src.code) + '</bdi></div>' +
+        '<div class="src-u" dir="ltr">' + esc(src.url) + '</div>' +
+        '<div class="src-note">' + esc(src.note) + '</div>' +
+      '</div></div>';
+  }).join('');
+  return sheet(
+    '<h2 class="sec">المصادر</h2>' +
+    '<p class="lead">كل بلوك في البرنامج متوسم بمصدره، والكود اللي جنبه بيرجع للقائمة دي. الوسم بيتقرا كده: <b>F</b> خطة FIFA Training Centre برقمها، <b>~</b> مصدر قريب (الفكرة موجودة بصيغة مختلفة)، <b>—</b> بدون مصدر.</p>' +
+    '<div class="srcs">' + rows + '</div>' +
+    '<p class="legend">المراجعة على وثائق FIFA الإنجليزية المنشورة، 15 ديسمبر 2026. الأرقام في الوسم هي أرقام الخطط نفسها في المكتبة.</p>',
+    'المصادر'
+  );
+}
+
 /* ---------------- المستند ---------------- */
 
 function generate() {
@@ -1462,7 +1516,8 @@ function sheetWeek(w, idx, total) {
     var blocks = s.blocks.map(function (b) {
       return '<tr>' +
         '<td data-label="الجزء">' + esc(b.part) + '</td>' +
-        '<td data-label="المحتوى">' + esc(b.content) + '</td>' +
+        '<td data-label="المحتوى">' + esc(b.content) +
+          '<span class="ref">المرجع: <bdi>' + esc(b.ref || '—') + '</bdi></span></td>' +
         '<td data-label="الجرعة" class="num">' + esc(b.dose) + '</td>' +
         '<td data-label="الراحة" class="num">' + esc(b.rest) + '</td>' +
         '<td data-label="RPE" class="num">' + esc(String(b.rpe)) + '</td>' +
@@ -1477,6 +1532,7 @@ function sheetWeek(w, idx, total) {
       '<div class="warm"><b>تسخين ' + nf(WARM_MIN[s.warm]) + ' دقيقة:</b> ' + esc(WARM[s.warm]) + '</div>' +
       '<table class="t responsive"><thead><tr><th style="width:88px">الجزء</th><th>المحتوى</th><th style="width:86px">الجرعة</th><th style="width:62px">الراحة</th><th style="width:38px">RPE</th><th style="width:44px">دقيقة</th></tr></thead><tbody>' + blocks + '</tbody></table>' +
       '<div class="cool"><b>تبريد ' + nf(COOL_MIN[s.cool]) + ' دقيقة:</b> ' + esc(COOL[s.cool]) + '</div>' +
+      (s.coachNote ? '<div class="coachnote"><b>ملاحظة للمدرب:</b> ' + esc(s.coachNote) + '</div>' : '') +
       '</div>';
   }).join('');
 
@@ -1496,7 +1552,8 @@ function sheetWeek(w, idx, total) {
         nf(w.sessions.length) + ' وحدات × ' + nf(w.minutes) + ' دقيقة</div>' +
     '</div>' +
     '<div class="wk-goal"><b>هدف الأسبوع:</b> ' + esc(w.goal) + '</div>' +
-    sessions + after,
+    sessions + after +
+    '<p class="legend"><b>F</b> = خطة FIFA Training Centre برقمها · <b>~</b> = مصدر قريب · <b>—</b> = بدون مصدر · القائمة الكاملة في آخر البرنامج</p>',
     'الأسبوع ' + nf(w.n) + ' من ' + nf(total)
   );
 }
@@ -1543,6 +1600,7 @@ function viewProgram() {
   var sheets = [sheetCover(), sheetRules()].concat(sheetLoad());
   program.weeks.forEach(function (w, i) { sheets.push(sheetWeek(w, i, program.weeks.length)); });
   sheets.push(sheetCoach());
+  sheets.push(sheetSources());
 
   el('app').innerHTML =
     '<div class="docbar no-print"><div class="wrap">' +
