@@ -1843,15 +1843,14 @@ function sheetLoad() {
 }
 
 function weekLoadHtml(w, st, log) {
-  var done = 0, any = false;
+  var done = 0, doneCount = 0;
   w.sessions.forEach(function (s, si) {
     var e = log[execKey(w.n, si)];
-    if (e) any = true;
-    if (e && e.st === 'done') done += sessionLoad(s);
+    if (e && e.st === 'done') { done += sessionLoad(s); doneCount++; }
   });
   done = Math.round(done);
   return 'الحمل المخطط ' + nf(st.load) +
-    ((any && done !== st.load) ? '<span class="load-act no-print"> · الفعلي ' + nf(done) + '</span>' : '');
+    ((doneCount > 0 && done !== st.load) ? '<span class="load-act no-print"> · الفعلي ' + nf(done) + '</span>' : '');
 }
 
 function refreshWeekLoad(wn) {
