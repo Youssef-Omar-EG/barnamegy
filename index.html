@@ -401,6 +401,54 @@ table.t.compact th, table.t.compact td { padding: 5px 6px; font-size: 10.5px; }
   .lines div { border-bottom-color: #AAA !important; }
 }
 
+
+/* ==========================================================================
+   الحفظ المحلي وسجل التنفيذ والتقارير
+   ========================================================================== */
+
+.notice { background: #F5FBE4; border: 1px solid #D9EEB0; color: #101B2B; border-radius: 12px; padding: 10px 14px; font-size: 13px; line-height: 1.7; margin: 10px 0 16px; }
+.tools-row { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0 18px; }
+.tools-row .btn { height: 42px; display: inline-flex; align-items: center; }
+.empty { color: #64748B; font-size: 14px; }
+
+.saved-list { display: grid; gap: 10px; }
+.saved-card { display: flex; align-items: center; justify-content: space-between; gap: 12px; background: #fff; border: 1px solid #E3E6EA; border-radius: 14px; padding: 14px 16px; }
+.saved-name { font-family: var(--font-head); font-weight: 700; font-size: 15px; color: #101B2B; }
+.saved-meta { font-size: 12px; color: #64748B; margin-top: 2px; }
+.saved-prog { font-size: 12px; color: #42B7A5; margin-top: 4px; }
+.saved-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+.saved-actions .btn { height: 34px; padding: 0 12px; font-size: 12px; }
+.btn.danger { color: #B42318; border-color: #F2C9C4; }
+
+/* سجل التنفيذ */
+.exec { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 7px; padding-top: 7px; border-top: 1px dashed #E3E6EA; }
+.exec-lbl { font-size: 11px; color: #64748B; }
+.exbtn { border: 1px solid #E3E6EA; background: #fff; color: #101B2B; border-radius: 999px; font-size: 11.5px; padding: 4px 11px; cursor: pointer; font-family: inherit; }
+.exbtn:hover { border-color: #C7F36B; }
+.exbtn.on { background: #C7F36B; border-color: #C7F36B; color: #101B2B; font-weight: 700; }
+.exnote { border: 1px solid #E3E6EA; border-radius: 8px; height: 30px; padding: 0 9px; font-size: 11.5px; font-family: inherit; min-width: 190px; }
+.sess-state { font-size: 10.5px; font-weight: 700; color: #64748B; margin-inline-start: 6px; }
+.sess-state.done { color: #2E8F80; }
+.sess-state.delayed { color: #B42318; }
+.sess-state.changed { color: #101B2B; }
+
+/* التقرير */
+.kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 14px 0; }
+.kpi { background: #fff; border: 1px solid #E3E6EA; border-radius: 14px; padding: 14px; text-align: center; }
+.kpi .k { display: block; font-family: var(--font-num); font-weight: 700; font-size: 22px; color: #101B2B; }
+.kpi .l { display: block; font-size: 11.5px; color: #64748B; margin-top: 4px; }
+.advice { background: #F5F4EF; border-radius: 12px; padding: 12px 14px; font-size: 13.5px; color: #101B2B; margin-bottom: 8px; }
+.prose table.t { width: 100%; border-collapse: collapse; margin: 8px 0 18px; font-size: 12.5px; }
+
+@media (max-width: 720px) {
+  .kpis { grid-template-columns: repeat(2, 1fr); }
+  .saved-card { flex-direction: column; align-items: stretch; }
+}
+
+/* ---- الحمل المخطط / الفعلي في رأس الأسبوع ---- */
+.load-act { color: #64748B; font-weight: 600; }
+.wk-head .l .avg-line { display: block; }
+
 </style>
 </head>
 <body>
@@ -413,6 +461,8 @@ table.t.compact th, table.t.compact td { padding: 5px 6px; font-size: 10.5px; }
     </a>
     <nav>
       <a href="#/" data-nav="home">الرئيسية</a>
+      <a href="#/saved" data-nav="saved">برامجي</a>
+      <a href="#/report" data-nav="report">التقرير</a>
       <a href="#/how" data-nav="how">إزاي بنبني البرنامج</a>
     </nav>
   </div>
@@ -1608,6 +1658,7 @@ function generate() {
   program = buildProgram({ weeks: state.weeks, matchDate: state.matchUnknown ? null : (state.match || null) });
   program.checks = ruleChecks(program);
   try { sessionStorage.setItem('barnamegy', JSON.stringify(state)); } catch (e) {}
+  createRecord();
   location.hash = '#/program';
 }
 
@@ -1793,7 +1844,16 @@ function sheetLoad() {
 
 function sheetWeek(w, idx, total) {
   var st = program.stats[idx];
-  var sessions = w.sessions.map(function (s) {
+  var wkLog = getLog(), wkDone = 0, wkAny = false;
+  w.sessions.forEach(function (s, si) {
+    var e = wkLog[execKey(w.n, si)];
+    if (e) wkAny = true;
+    if (e && e.st === 'done') wkDone += sessionLoad(s);
+  });
+  wkDone = Math.round(wkDone);
+  var loadHtml = '<b>الحمل المخطط ' + nf(st.load) +
+    ((wkAny && wkDone !== st.load) ? '<span class="load-act no-print"> · الفعلي ' + nf(wkDone) + '</span>' : '') + '</b>';
+  var sessions = w.sessions.map(function (s, si) {
     var blocks = s.blocks.map(function (b) {
       return '<tr>' +
         '<td data-label="الجزء">' + esc(b.part) + '</td>' +
@@ -1806,14 +1866,22 @@ function sheetWeek(w, idx, total) {
         '</tr>';
     }).join('');
 
+    var key = 'w' + w.n + '-s' + si;
     return '<div class="sess">' +
-      '<div class="sess-head"><h3>' + esc(s.title) + '</h3><span class="tags">' +
+      '<div class="sess-head"><h3>' + esc(s.title) + '</h3><span class="sess-state no-print" data-state="' + key + '"></span><span class="tags">' +
         '<span class="tag"><bdi>' + esc(s.day) + '</bdi></span>' +
         '<span class="tag alt"><bdi>' + s.type + '</bdi> · ' + esc(TYPES[s.type].name) + '</span></span></div>' +
       '<div class="warm"><b>تسخين ' + nf(WARM_MIN[s.warm]) + ' دقيقة:</b> ' + esc(WARM[s.warm]) + '</div>' +
       '<table class="t responsive"><thead><tr><th style="width:88px">الجزء</th><th>المحتوى</th><th style="width:86px">الجرعة</th><th style="width:62px">الراحة</th><th style="width:38px">RPE</th><th style="width:44px">دقيقة</th></tr></thead><tbody>' + blocks + '</tbody></table>' +
       '<div class="cool"><b>تبريد ' + nf(COOL_MIN[s.cool]) + ' دقيقة:</b> ' + esc(COOL[s.cool]) + '</div>' +
       (s.coachNote ? '<div class="coachnote"><b>ملاحظة للمدرب:</b> ' + esc(s.coachNote) + '</div>' : '') +
+      '<div class="exec no-print" data-key="' + key + '">' +
+        '<span class="exec-lbl">حالة الوحدة:</span>' +
+        '<button class="exbtn" data-st="done">✓ اتعملت</button>' +
+        '<button class="exbtn" data-st="delayed">⏱ اتأجلت</button>' +
+        '<button class="exbtn" data-st="changed">✎ اتغيرت</button>' +
+        '<input class="exnote" type="text" maxlength="120" placeholder="ملاحظة (اختياري)">' +
+      '</div>' +
       '</div>';
   }).join('');
 
@@ -1829,8 +1897,8 @@ function sheetWeek(w, idx, total) {
   return sheet(
     '<div class="wk-head">' +
       '<div class="r"><div>المرحلة · ' + esc(w.phaseLabel) + '</div><h2>الأسبوع ' + nf(w.n) + '</h2></div>' +
-      '<div class="l"><b>حمل الأسبوع · ' + nf(st.load) + '</b>متوسط شدة الرئيسي ' + esc(String(st.avg)) + '<br>' +
-        nf(w.sessions.length) + ' وحدات × ' + nf(w.minutes) + ' دقيقة</div>' +
+      '<div class="l">' + loadHtml + '<div class="avg-line">متوسط شدة الرئيسي ' + esc(String(st.avg)) + '</div>' +
+        '<div class="avg-line">' + nf(w.sessions.length) + ' وحدات × ' + nf(w.minutes) + ' دقيقة</div></div>' +
     '</div>' +
     '<div class="wk-goal"><b>هدف الأسبوع:</b> ' + esc(w.goal) + '</div>' +
     sessions + after +
@@ -1873,6 +1941,7 @@ function sheet(inner, label, footNote) {
 }
 
 function viewProgram() {
+  if (!currentId) { try { createRecord(); } catch (e) {} }
   if (!program) {
     program = buildProgram({ weeks: state.weeks, matchDate: state.matchUnknown ? null : (state.match || null) });
     program.checks = ruleChecks(program);
@@ -1889,12 +1958,49 @@ function viewProgram() {
       '<span class="meta">' + esc(meta.sub) + '</span>' +
       '<span class="spacer"></span>' +
       '<button class="btn btn-ghost" id="back">تعديل الاختيارات</button>' +
+      '<a class="btn btn-ghost" href="#/saved">برامجي</a>' +
+      '<a class="btn btn-ghost" href="#/report">التقرير</a>' +
       '<button class="btn btn-primary" id="print">طباعة أو حفظ PDF</button>' +
     '</div></div>' +
     '<div class="doc">' + sheets.join('') + '</div>';
 
   el('back').addEventListener('click', function () { location.hash = '#/'; });
   el('print').addEventListener('click', function () { window.print(); });
+  wireExec();
+}
+
+/* ربط أزرار سجل التنفيذ في صفحة البرنامج */
+function wireExec() {
+  var log = getLog();
+  document.querySelectorAll('.exec').forEach(function (box) {
+    var key = box.getAttribute('data-key');
+    var entry = log[key] || {};
+    var note = box.querySelector('.exnote');
+    var badge = document.querySelector('.sess-state[data-state="' + key + '"]');
+    var paint = function (st) {
+      box.querySelectorAll('.exbtn').forEach(function (b) {
+        b.className = 'exbtn' + (b.getAttribute('data-st') === st ? ' on' : '');
+      });
+      if (badge) {
+        badge.textContent = st ? (EXEC_MARK[st] + ' ' + EXEC_LABEL[st]) : '';
+        badge.className = 'sess-state no-print' + (st ? ' ' + st : '');
+      }
+    };
+    paint(entry.st || '');
+    if (entry.note) note.value = entry.note;
+    box.querySelectorAll('.exbtn').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var st = b.getAttribute('data-st');
+        var cur = (getLog()[key] || {}).st;
+        var next = (cur === st) ? '' : st;
+        setExec(key, next, note.value.trim());
+        paint(next);
+      });
+    });
+    note.addEventListener('change', function () {
+      setExec(key, (getLog()[key] || {}).st || '', note.value.trim());
+    });
+  });
 }
 
 /* ---------------- صفحة إزاي بنبني ---------------- */
@@ -1924,6 +2030,311 @@ function viewHow() {
     '</div>';
 }
 
+
+/* ==========================================================================
+   الحفظ المحلي + سجل التنفيذ + التقارير — كله في المتصفح، بلا سيرفر
+   ========================================================================== */
+
+var STORE_KEY = 'miyar_store_v1';
+var currentId = null;
+
+function readStore() {
+  try {
+    var raw = localStorage.getItem(STORE_KEY);
+    if (!raw) return { v: 1, programs: [] };
+    var d = JSON.parse(raw);
+    if (!d || !Array.isArray(d.programs)) return { v: 1, programs: [] };
+    return d;
+  } catch (e) { return { v: 1, programs: [] }; }
+}
+
+function writeStore(d) {
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(d)); return true; }
+  catch (e) { return false; }
+}
+
+function newId() { return 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+
+function programName() {
+  return (state.team || state.coach || '').trim() || ('برنامج كرة القدم — ' + state.weeks + ' أسابيع');
+}
+
+function createRecord() {
+  var d = readStore();
+  var rec = {
+    id: newId(),
+    name: programName(),
+    sport: state.sport, phase: state.phase, weeks: state.weeks,
+    createdAt: new Date().toISOString(), updatedAt: new Date().toISOString(),
+    state: { weeks: state.weeks, start: state.start, match: state.match, matchUnknown: state.matchUnknown, team: state.team, coach: state.coach, club: state.club },
+    log: {}
+  };
+  d.programs.unshift(rec);
+  writeStore(d);
+  currentId = rec.id;
+  return rec;
+}
+
+function currentRecord() {
+  var d = readStore();
+  for (var i = 0; i < d.programs.length; i++) if (d.programs[i].id === currentId) return d.programs[i];
+  return null;
+}
+
+function updateRecord(fn) {
+  var d = readStore();
+  for (var i = 0; i < d.programs.length; i++) {
+    if (d.programs[i].id === currentId) { fn(d.programs[i]); d.programs[i].updatedAt = new Date().toISOString(); writeStore(d); return d.programs[i]; }
+  }
+  return null;
+}
+
+
+var EXEC_LABEL = { done: 'اتعملت', delayed: 'اتأجلت', changed: 'اتغيرت' };
+var EXEC_MARK = { done: '✓', delayed: '⏱', changed: '✎' };
+
+function execKey(w, i) { return 'w' + w + '-s' + i; }
+
+function getLog() {
+  var rec = currentRecord();
+  return (rec && rec.log) ? rec.log : {};
+}
+
+function setExec(key, st, note) {
+  updateRecord(function (rec) {
+    rec.log = rec.log || {};
+    if (!st && !note) { delete rec.log[key]; return; }
+    rec.log[key] = { st: st || (rec.log[key] && rec.log[key].st) || '', note: note || '', at: new Date().toISOString() };
+  });
+}
+
+/* ---------- شاشة البرامج المحفوظة ---------- */
+
+function fmtDate(iso) {
+  if (!iso) return '';
+  var d = new Date(iso);
+  if (isNaN(d.getTime())) return '';
+  return nf(d.getDate()) + ' ' + MONTHS[d.getMonth()] + ' ' + nf(d.getFullYear());
+}
+
+function viewSaved() {
+  var d = readStore();
+  var rows = d.programs.map(function (p) {
+    var planned = 0, done = 0;
+    try {
+      var pr = buildProgram({ weeks: p.state.weeks, matchDate: p.state.matchUnknown ? null : (p.state.match || null) });
+      pr.weeks.forEach(function (w) {
+        planned += w.sessions.length;
+        w.sessions.forEach(function (s, si) { var e = p.log && p.log[execKey(w.n, si)]; if (e && e.st === 'done') done++; });
+      });
+    } catch (e) {}
+    return '<div class="saved-card">' +
+      '<div class="saved-main">' +
+        '<div class="saved-name">' + esc(p.name) + '</div>' +
+        '<div class="saved-meta">كرة القدم · ' + esc(p.phase === '10-13' ? '10 إلى 13 سنة' : p.phase) + ' · ' + nf(p.weeks) + ' أسابيع · اتحفظ ' + esc(fmtDate(p.createdAt)) + '</div>' +
+        '<div class="saved-prog"><b>' + nf(done) + '</b> من ' + nf(planned) + ' وحدة اتعملت</div>' +
+      '</div>' +
+      '<div class="saved-actions">' +
+        '<button class="btn btn-ghost" data-open="' + p.id + '">افتح</button>' +
+        '<button class="btn btn-ghost" data-dup="' + p.id + '">كرر</button>' +
+        '<button class="btn btn-ghost danger" data-del="' + p.id + '">امسح</button>' +
+      '</div></div>';
+  }).join('');
+
+  el('app').innerHTML =
+    '<div class="wrap prose" style="max-width:920px">' +
+      '<h1>برامجي المحفوظة</h1>' +
+      '<div class="notice">كل البرامج وسجلات التنفيذ محفوظة على الجهاز ده بس (في المتصفح). مفيش حاجة بتتبعت لأي سيرفر، ومفيش حسابات. لو غيّرت الجهاز أو مسحت بيانات المتصفح، استخدم «تصدير» قبلها و«استيراد» على الجهاز التاني.</div>' +
+      '<div class="tools-row">' +
+        '<button class="btn btn-primary" id="new-prog">برنامج جديد</button>' +
+        '<button class="btn btn-ghost" id="export-btn">تصدير ملف</button>' +
+        '<label class="btn btn-ghost" for="import-file">استيراد ملف</label>' +
+        '<input type="file" id="import-file" accept="application/json,.json" style="display:none">' +
+        '<a class="btn btn-ghost" href="#/report">التقرير</a>' +
+      '</div>' +
+      (d.programs.length ? '<div class="saved-list">' + rows + '</div>' : '<p class="empty">مفيش برامج محفوظة لسه. اعمل برنامج من الرئيسية وهو هيتحفظ لوحده.</p>') +
+    '</div>';
+
+  el('new-prog').addEventListener('click', function () { location.hash = '#/'; });
+  el('export-btn').addEventListener('click', exportData);
+  el('import-file').addEventListener('change', importData);
+  document.querySelectorAll('[data-open]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var id = b.getAttribute('data-open');
+      var rec = null, dd = readStore();
+      dd.programs.forEach(function (p) { if (p.id === id) rec = p; });
+      if (!rec) return;
+      currentId = id;
+      state.weeks = rec.state.weeks; state.start = rec.state.start || '';
+      state.match = rec.state.match || ''; state.matchUnknown = !!rec.state.matchUnknown;
+      state.team = rec.state.team || ''; state.coach = rec.state.coach || ''; state.club = rec.state.club || '';
+      program = null;
+      location.hash = '#/program';
+    });
+  });
+  document.querySelectorAll('[data-dup]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var id = b.getAttribute('data-dup');
+      var dd = readStore(), rec = null;
+      dd.programs.forEach(function (p) { if (p.id === id) rec = p; });
+      if (!rec) return;
+      var copy = JSON.parse(JSON.stringify(rec));
+      copy.id = newId(); copy.name = rec.name + ' (نسخة)'; copy.createdAt = new Date().toISOString(); copy.log = {};
+      dd.programs.unshift(copy); writeStore(dd); viewSaved();
+    });
+  });
+  document.querySelectorAll('[data-del]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var id = b.getAttribute('data-del');
+      if (!window.confirm('تمسح البرنامج ده من الجهاز؟')) return;
+      var dd = readStore();
+      dd.programs = dd.programs.filter(function (p) { return p.id !== id; });
+      writeStore(dd);
+      if (currentId === id) currentId = null;
+      viewSaved();
+    });
+  });
+}
+
+function exportData() {
+  var d = readStore();
+  var payload = { app: 'miyar', v: 1, exportedAt: new Date().toISOString(), programs: d.programs };
+  var blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'miyar-' + new Date().toISOString().slice(0, 10) + '.json';
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+}
+
+function importData(ev) {
+  var f = ev.target.files && ev.target.files[0];
+  if (!f) return;
+  var r = new FileReader();
+  r.onload = function () {
+    try {
+      var d = JSON.parse(r.result);
+      if (!d || !Array.isArray(d.programs)) throw new Error('bad file');
+      var cur = readStore();
+      var added = 0;
+      d.programs.forEach(function (p) {
+        if (!p || !p.state) return;
+        var exists = cur.programs.some(function (q) { return q.id === p.id; });
+        if (exists) p.id = newId();
+        cur.programs.push(p); added++;
+      });
+      writeStore(cur);
+      window.alert('اتضاف ' + added + ' برنامج.');
+      viewSaved();
+    } catch (e) {
+      window.alert('الملف مش مقروء. اختار ملف JSON اتطلع من الموقع ده.');
+    }
+  };
+  r.readAsText(f);
+}
+
+/* ---------- صفحة التقرير ---------- */
+
+function reportData() {
+  var rec = currentRecord();
+  if (!rec) return null;
+  var p = buildProgram({ weeks: rec.state.weeks, matchDate: rec.state.matchUnknown ? null : (rec.state.match || null) });
+  var log = rec.log || {};
+  var weeks = p.weeks.map(function (w, wi) {
+    var planned = w.sessions.length, done = 0, delayed = 0, changed = 0, actual = 0;
+    w.sessions.forEach(function (s, si) {
+      var e = log[execKey(w.n, si)];
+      if (!e) return;
+      if (e.st === 'done') { done++; actual += sessionLoad(s); }
+      else if (e.st === 'delayed') delayed++;
+      else if (e.st === 'changed') changed++;
+    });
+    return {
+      n: w.n, planned: planned, done: done, delayed: delayed, changed: changed,
+      plannedLoad: p.stats[wi].load, actualLoad: Math.round(actual),
+      adherence: planned ? Math.round(done / planned * 100) : 0
+    };
+  });
+  var months = [];
+  for (var i = 0; i < weeks.length; i += 4) {
+    var chunk = weeks.slice(i, i + 4);
+    var pl = chunk.reduce(function (a, x) { return a + x.planned; }, 0);
+    var dn = chunk.reduce(function (a, x) { return a + x.done; }, 0);
+    var dly = chunk.reduce(function (a, x) { return a + x.delayed; }, 0);
+    var chg = chunk.reduce(function (a, x) { return a + x.changed; }, 0);
+    var plLoad = chunk.reduce(function (a, x) { return a + x.plannedLoad; }, 0);
+    var acLoad = chunk.reduce(function (a, x) { return a + x.actualLoad; }, 0);
+    months.push({ label: 'الشهر ' + nf(months.length + 1) + ' (أسابيع ' + chunk[0].n + ' إلى ' + chunk[chunk.length - 1].n + ')', planned: pl, done: dn, delayed: dly, changed: chg, plannedLoad: plLoad, actualLoad: acLoad, adherence: pl ? Math.round(dn / pl * 100) : 0 });
+  }
+  var delayedParts = {};
+  p.weeks.forEach(function (w) {
+    w.sessions.forEach(function (s, si) {
+      var e = log[execKey(w.n, si)];
+      if (e && e.st === 'delayed') {
+        var k = s.title;
+        delayedParts[k] = (delayedParts[k] || 0) + 1;
+      }
+    });
+  });
+  var delayedTop = Object.keys(delayedParts).sort(function (a, b) { return delayedParts[b] - delayedParts[a]; })
+    .slice(0, 3).map(function (k) { return { name: k, count: delayedParts[k] }; });
+  var topDelayed = delayedTop.length ? delayedTop[0].name : null;
+  var tot = weeks.reduce(function (a, x) { return { planned: a.planned + x.planned, done: a.done + x.done, delayed: a.delayed + x.delayed, changed: a.changed + x.changed, plannedLoad: a.plannedLoad + x.plannedLoad, actualLoad: a.actualLoad + x.actualLoad }; }, { planned: 0, done: 0, delayed: 0, changed: 0, plannedLoad: 0, actualLoad: 0 });
+  tot.adherence = tot.planned ? Math.round(tot.done / tot.planned * 100) : 0;
+  return { rec: rec, weeks: weeks, months: months, tot: tot, topDelayed: topDelayed, topCount: topDelayed ? delayedParts[topDelayed] : 0, delayedTop: delayedTop };
+}
+
+function adviceFor(r) {
+  if (!r) return '';
+  var t = r.tot;
+  if (t.done === 0) return 'لسه مفيش وحدات متعلّمة كـ«اتعملت». علّم كل وحدة بعد التمرين عشان التقرير يبان.';
+  if (t.adherence < 60) return 'الالتزام ' + t.adherence + ' في المية بس. قلل عدد الوحدات في الأسبوع أو ثبّت أيام التمرين، لأن الاستمرار أهم من الحمل.';
+  if (t.actualLoad < t.plannedLoad * 0.7) return 'الحمل الفعلي أقل من المخطط بـ ' + Math.round((1 - t.actualLoad / t.plannedLoad) * 100) + ' في المية. لو التأجيل بسبب التعب، خفف وحدة واحدة في الأسبوع بدل ما تسيبها.';
+  if (r.topDelayed && r.topCount >= 3) return 'أكتر حاجة اتأجلت: ' + r.topDelayed + '. حطها في أول الوحدة أو بدّلها بنوع تاني.';
+  if (t.adherence >= 85) return 'الالتزام ' + t.adherence + ' في المية. كمّل بنفس النمط، وراجع الحمل كل أسبوع.';
+  return 'الالتزام ' + t.adherence + ' في المية. راجع الوحدات اللي اتأجلت وحدد سبب واحد لكل واحدة.';
+}
+
+function viewReport() {
+  var r = reportData();
+  if (!r) {
+    el('app').innerHTML = '<div class="wrap prose"><h1>التقرير</h1><p class="empty">مفيش برنامج مفتوح. افتح برنامج من «برامجي» أو اعمل واحد من الرئيسية.</p><p><a class="btn btn-primary" href="#/">ابدأ برنامج</a></p></div>';
+    return;
+  }
+  var weekRows = r.weeks.map(function (w) {
+    return '<tr><td class="num">' + nf(w.n) + '</td><td class="num">' + nf(w.planned) + '</td><td class="num">' + nf(w.done) + '</td>' +
+      '<td class="num">' + nf(w.delayed) + '</td><td class="num">' + nf(w.changed) + '</td>' +
+      '<td class="num">' + nf(w.adherence) + '٪</td><td class="num">' + nf(w.plannedLoad) + '</td><td class="num">' + nf(w.actualLoad) + '</td></tr>';
+  }).join('');
+  var monthRows = r.months.map(function (m) {
+    return '<tr><td>' + esc(m.label) + '</td><td class="num">' + nf(m.planned) + '</td><td class="num">' + nf(m.done) + '</td>' +
+      '<td class="num">' + nf(m.adherence) + '٪</td><td class="num">' + nf(m.plannedLoad) + '</td><td class="num">' + nf(m.actualLoad) + '</td></tr>';
+  }).join('');
+
+  el('app').innerHTML =
+    '<div class="wrap prose" style="max-width:960px">' +
+      '<h1>التقرير</h1>' +
+      '<p class="lead">' + esc(r.rec.name) + ' · ' + nf(r.rec.weeks) + ' أسابيع</p>' +
+      '<div class="notice">الأرقام دي من سجل التنفيذ المحفوظ على الجهاز ده. الحمل الفعلي بيتحسب على الوحدات اللي اتعملت بس، بنفس معادلة الحمل.</div>' +
+      '<div class="kpis">' +
+        '<div class="kpi"><span class="k">' + nf(r.tot.done) + ' من ' + nf(r.tot.planned) + '</span><span class="l">وحدات اتعملت</span></div>' +
+        '<div class="kpi"><span class="k">' + nf(r.tot.adherence) + '٪</span><span class="l">نسبة الالتزام</span></div>' +
+        '<div class="kpi"><span class="k">' + nf(r.tot.plannedLoad) + ' / ' + nf(r.tot.actualLoad) + '</span><span class="l">الحمل المخطط / الفعلي</span></div>' +
+        '<div class="kpi"><span class="k">' + nf(r.tot.delayed) + '</span><span class="l">وحدات اتأجلت</span></div>' +
+      '</div>' +
+      '<div class="advice"><b>اللي محتاج يتظبط:</b> ' + esc(adviceFor(r)) + '</div>' +
+      '<h2>أسبوعي</h2>' +
+      '<table class="t"><thead><tr><th>الأسبوع</th><th>مخطط</th><th>اتعملت</th><th>اتأجلت</th><th>اتغيرت</th><th>الالتزام</th><th>حمل مخطط</th><th>حمل فعلي</th></tr></thead><tbody>' + weekRows + '</tbody></table>' +
+      '<h2>شهري</h2>' +
+      '<table class="t"><thead><tr><th>الشهر</th><th>مخطط</th><th>اتعملت</th><th>الالتزام</th><th>حمل مخطط</th><th>حمل فعلي</th></tr></thead><tbody>' + monthRows + '</tbody></table>' +
+      '<p class="load-note">أكتر حاجة اتأجلت: ' + (r.delayedTop.length ? r.delayedTop.map(function (x) { return esc(x.name) + ' (' + nf(x.count) + ' مرة)'; }).join(' · ') : 'مفيش تأجيل مسجل') + '.</p>' +
+      '<div class="tools-row" style="margin-top:18px">' +
+        '<a class="btn btn-ghost" href="#/program">ارجع للبرنامج</a>' +
+        '<a class="btn btn-ghost" href="#/saved">برامجي المحفوظة</a>' +
+      '</div>' +
+    '</div>';
+}
+
 /* ---------------- التوجيه ---------------- */
 
 function route() {
@@ -1934,6 +2345,8 @@ function route() {
     a.className = on ? 'on' : '';
   });
   if (h.indexOf('program') > -1) viewProgram();
+  else if (h.indexOf('saved') > -1) viewSaved();
+  else if (h.indexOf('report') > -1) viewReport();
   else if (h.indexOf('how') > -1) viewHow();
   else viewHome();
   window.scrollTo(0, 0);
