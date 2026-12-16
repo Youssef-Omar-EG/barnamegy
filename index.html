@@ -1842,17 +1842,30 @@ function sheetLoad() {
   return [main, quickSheet];
 }
 
+function weekLoadHtml(w, st, log) {
+  var done = 0, any = false;
+  w.sessions.forEach(function (s, si) {
+    var e = log[execKey(w.n, si)];
+    if (e) any = true;
+    if (e && e.st === 'done') done += sessionLoad(s);
+  });
+  done = Math.round(done);
+  return 'الحمل المخطط ' + nf(st.load) +
+    ((any && done !== st.load) ? '<span class="load-act no-print"> · الفعلي ' + nf(done) + '</span>' : '');
+}
+
+function refreshWeekLoad(wn) {
+  var b = document.querySelector('[data-wkload="' + wn + '"]');
+  if (!b || !program) return;
+  var wk = null;
+  program.weeks.forEach(function (w) { if (w.n === wn) wk = w; });
+  if (!wk) return;
+  b.innerHTML = weekLoadHtml(wk, program.stats[wk.n - 1], getLog());
+}
+
 function sheetWeek(w, idx, total) {
   var st = program.stats[idx];
-  var wkLog = getLog(), wkDone = 0, wkAny = false;
-  w.sessions.forEach(function (s, si) {
-    var e = wkLog[execKey(w.n, si)];
-    if (e) wkAny = true;
-    if (e && e.st === 'done') wkDone += sessionLoad(s);
-  });
-  wkDone = Math.round(wkDone);
-  var loadHtml = '<b>الحمل المخطط ' + nf(st.load) +
-    ((wkAny && wkDone !== st.load) ? '<span class="load-act no-print"> · الفعلي ' + nf(wkDone) + '</span>' : '') + '</b>';
+  var loadHtml = '<b data-wkload="' + w.n + '">' + weekLoadHtml(w, st, getLog()) + '</b>';
   var sessions = w.sessions.map(function (s, si) {
     var blocks = s.blocks.map(function (b) {
       return '<tr>' +
@@ -1995,10 +2008,12 @@ function wireExec() {
         var next = (cur === st) ? '' : st;
         setExec(key, next, note.value.trim());
         paint(next);
+        refreshWeekLoad(parseInt(key.replace(/^w(\d+)-s\d+$/, '$1'), 10));
       });
     });
     note.addEventListener('change', function () {
       setExec(key, (getLog()[key] || {}).st || '', note.value.trim());
+      refreshWeekLoad(parseInt(key.replace(/^w(\d+)-s\d+$/, '$1'), 10));
     });
   });
 }
