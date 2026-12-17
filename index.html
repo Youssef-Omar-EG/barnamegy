@@ -6,6 +6,24 @@
 <title>مِعيار — برامج تدريبية جاهزة للطباعة للمدربين</title>
 <meta name="description" content="مِعيار: المدرب يختار الرياضة والمرحلة السنية وعدد الأسابيع، والموقع يطلّع برنامج تدريبي كامل جاهز للطباعة على A4: غلاف، قواعد، جدول حمل، صفحة لكل أسبوع، وصفحة ملاحظات.">
 <meta name="theme-color" content="#101B2B">
+<!-- MIYAR_SHARE_V1: معاينة اللينك على واتساب وتويتر -->
+<link rel="canonical" href="https://youssef-omar-eg.github.io/barnamegy/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="مِعيار">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:title" content="مِعيار — برنامج تدريبي كامل، جاهز للطباعة في دقيقة">
+<meta property="og:description" content="اختار المرحلة السنية وعدد الأسابيع، والموقع يطلّع برنامج تدريبي كامل على A4: غلاف، قواعد، جدول حمل، صفحة لكل أسبوع، ومصادر. بيتولّد في المتصفح، بدون تسجيل ولا دفع.">
+<meta property="og:url" content="https://youssef-omar-eg.github.io/barnamegy/">
+<meta property="og:image" content="https://youssef-omar-eg.github.io/barnamegy/og-image.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="مِعيار — برنامج تدريبي كامل، جاهز للطباعة في دقيقة">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="مِعيار — برنامج تدريبي كامل، جاهز للطباعة في دقيقة">
+<meta name="twitter:description" content="اختار المرحلة السنية وعدد الأسابيع، والموقع يطلّع برنامج تدريبي كامل على A4: غلاف، قواعد، جدول حمل، صفحة لكل أسبوع، ومصادر. بيتولّد في المتصفح، بدون تسجيل ولا دفع.">
+<meta name="twitter:image" content="https://youssef-omar-eg.github.io/barnamegy/og-image.jpg">
+<meta name="twitter:image:alt" content="مِعيار — برنامج تدريبي كامل، جاهز للطباعة في دقيقة">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23101B2B'/%3E%3Cpath d='M9 21h14M9 16h9M9 11h12' stroke='%23C7F36B' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -168,6 +186,20 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 .btn-primary:hover { background: var(--lime-dark); border-color: var(--lime-dark); }
 .btn-ghost { background: #fff; border-color: var(--line); color: var(--navy); }
 .btn-ghost:hover { border-color: #B9C2CC; }
+
+/* ---------- توست المشاركة وصندوق اللينك ---------- */
+.toast {
+  position: fixed; inset-inline: 0; bottom: 18px; margin: 0 auto; width: fit-content; max-width: calc(100% - 32px);
+  background: var(--navy); color: #fff; font-size: 13.5px; font-weight: 600; text-align: center;
+  padding: 11px 18px; border-radius: 999px; box-shadow: 0 10px 30px rgba(16, 27, 43, .28);
+  opacity: 0; transform: translateY(10px); transition: opacity .18s, transform .18s; pointer-events: none; z-index: 60;
+}
+.toast.on { opacity: 1; transform: translateY(0); }
+.linkbox { position: fixed; inset: 0; background: rgba(16, 27, 43, .55); display: flex; align-items: center; justify-content: center; z-index: 70; padding: 18px; }
+.linkbox .lb-in { background: #fff; border-radius: var(--radius); padding: 20px; width: min(520px, 100%); box-shadow: 0 20px 50px rgba(16, 27, 43, .3); }
+.linkbox p { font-size: 14px; font-weight: 600; margin: 0 0 10px; }
+.linkbox input { width: 100%; font: inherit; font-size: 13px; padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--radius-sm); direction: ltr; text-align: left; }
+.linkbox .lb-actions { display: flex; justify-content: flex-start; margin-top: 12px; }
 .actions .note { font-size: 12.5px; color: var(--ink-soft); }
 
 /* ---------- إزاي بيشتغل ---------- */
@@ -2158,6 +2190,8 @@ function viewHome() {
 
   var note = el('wkNote');
   if (note) note.textContent = state.match ? matchNote() : weekPlanNote(state.weeks);
+
+  syncURL();
 }
 
 function todayISO() {
@@ -2668,7 +2702,7 @@ function sheetWeek69(w, idx, total) {
 }
 
 function viewProgram() {
-  if (!currentId) { try { createRecord(); } catch (e) {} }
+  if (!currentId) { try { adoptOrCreate(); } catch (e) {} }
   if (!program) {
     var pk2 = PACKS[state.phase] || PACK10;
     if (pk2.mode === 'games') { program = buildGames({ weeks: state.weeks, pack: pk2 }); }
@@ -2699,12 +2733,14 @@ function viewProgram() {
       '<button class="btn btn-ghost" id="back">تعديل الاختيارات</button>' +
       '<a class="btn btn-ghost" href="#/saved">برامجي</a>' +
       '<a class="btn btn-ghost" href="#/report">التقرير</a>' +
+      '<button class="btn btn-ghost" id="share">شارك</button>' +
       '<button class="btn btn-primary" id="print">طباعة أو حفظ PDF</button>' +
     '</div></div>' +
     '<div class="doc">' + sheets.join('') + '</div>';
 
   el('back').addEventListener('click', function () { location.hash = '#/'; });
   el('print').addEventListener('click', function () { window.print(); });
+  el('share').addEventListener('click', shareProgram);
   wireExec();
 }
 
@@ -2798,6 +2834,22 @@ function newId() { return 'p' + Date.now().toString(36) + Math.random().toString
 
 function programName() {
   return (state.team || state.coach || '').trim() || ('برنامج كرة القدم — ' + state.weeks + ' أسابيع');
+}
+
+/* فتح لينك مشاركة تاني لنفس الإعدادات بيفتح نفس السجل بدل ما يعمل نسخة مكررة */
+function programSignature(st) {
+  st = st || state;
+  return [st.phase, st.weeks, st.matchUnknown ? '' : (st.match || '')].join('|');
+}
+
+function adoptOrCreate() {
+  var d = readStore();
+  var sig = programSignature();
+  for (var i = 0; i < d.programs.length; i++) {
+    var p = d.programs[i];
+    if (p && p.state && programSignature(p.state) === sig) { currentId = p.id; return p; }
+  }
+  return createRecord();
 }
 
 function createRecord() {
@@ -3079,6 +3131,141 @@ function viewReport() {
 
 /* ---------------- التوجيه ---------------- */
 
+/* ==========================================================================
+   MIYAR_SHARE_V1 — مشاركة البرنامج بلينك
+   إعدادات البرنامج (الرياضة، المرحلة، عدد الأسابيع، تاريخ الماتش) بتتحفظ في
+   الـURL، وفتح اللينك بيولّد نفس البرنامج بالظبط. بيانات الغلاف (الفريق،
+   المدرب، النادي، تاريخ البداية) بتفضل على الجهاز ومش بتتبعت في اللينك.
+   ========================================================================== */
+
+var SHARE_BASE = 'https://youssef-omar-eg.github.io/barnamegy/';
+var cameWithParams = false;
+var firstRender = true;
+
+function isISODate(s) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(String(s || ''))) return false;
+  return !isNaN(new Date(String(s) + 'T00:00:00').getTime());
+}
+
+function readyPhase(id) {
+  var p = PHASES.filter(function (x) { return x.id === id; })[0];
+  return !!(p && p.ready && PACKS[id]);
+}
+
+function shareQuery() {
+  var q = [];
+  if (state.sport && state.sport !== 'football') q.push('sport=' + encodeURIComponent(state.sport));
+  q.push('phase=' + encodeURIComponent(state.phase));
+  q.push('weeks=' + encodeURIComponent(state.weeks));
+  if (!state.matchUnknown && isISODate(state.match)) q.push('match=' + encodeURIComponent(state.match));
+  return q.join('&');
+}
+
+function shareBase() {
+  try {
+    if (/^https?:$/.test(location.protocol)) return location.origin + location.pathname;
+  } catch (e) {}
+  return SHARE_BASE;
+}
+
+function shareURL() { return shareBase() + '?' + shareQuery() + '#/program'; }
+
+function applyShareParams(search) {
+  var q;
+  try { q = new URLSearchParams(search || ''); } catch (e) { return false; }
+  var applied = false;
+  if (q.get('phase') && readyPhase(q.get('phase'))) { state.phase = q.get('phase'); applied = true; }
+  if (q.get('sport')) {
+    var ok = SPORTS.filter(function (s) { return s.id === q.get('sport') && s.ready; })[0];
+    if (ok) { state.sport = ok.id; applied = true; }
+  }
+  var wk = parseInt(q.get('weeks'), 10);
+  if (wk >= 4 && wk <= 12) { state.weeks = wk; applied = true; }
+  if (isISODate(q.get('start'))) { state.start = q.get('start'); applied = true; }
+  if (isISODate(q.get('match'))) {
+    state.match = q.get('match');
+    state.matchUnknown = false;
+    applied = true;
+    if (isNaN(wk)) { var sq = suggestWeeks(state.match, state.start); if (sq) state.weeks = sq; }
+  }
+  return applied;
+}
+
+/* يخلي شريط العنوان نفسه لينك قابل للنسخ بعد أي تغيير في الاختيارات */
+function syncURL() {
+  if (firstRender) { firstRender = false; if (!cameWithParams) return; }
+  if (!/^https?:$/.test(location.protocol)) return;
+  var want = location.pathname + '?' + shareQuery() + (location.hash || '');
+  if (want === location.pathname + location.search + location.hash) return;
+  try { history.replaceState(null, '', want); } catch (e) {}
+}
+
+function shareProgram() {
+  var url = shareURL();
+  var text = 'برنامج تدريبي — كرة القدم · ' + nf(state.weeks) + ' أسابيع';
+  if (navigator.share) {
+    navigator.share({ title: 'مِعيار — برنامج تدريبي جاهز للطباعة', text: text, url: url }).catch(function (err) {
+      if (err && err.name === 'AbortError') return;
+      copyLink(url);
+    });
+    return;
+  }
+  copyLink(url);
+}
+
+function copyLink(url) {
+  var ok = function () { toast('اتنسخ لينك البرنامج — ابعته لأي مدرب يفتح نفس البرنامج'); };
+  var bad = function () { showLinkBox(url); };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(url).then(ok, function () { if (legacyCopy(url)) ok(); else bad(); });
+    return;
+  }
+  if (legacyCopy(url)) ok(); else bad();
+}
+
+function legacyCopy(url) {
+  try {
+    var t = document.createElement('textarea');
+    t.value = url;
+    t.setAttribute('readonly', '');
+    t.style.position = 'fixed';
+    t.style.top = '-1000px';
+    document.body.appendChild(t);
+    t.select();
+    var ok = document.execCommand('copy');
+    document.body.removeChild(t);
+    return ok;
+  } catch (e) { return false; }
+}
+
+function toast(msg) {
+  var box = document.getElementById('toast');
+  if (!box) {
+    box = document.createElement('div');
+    box.id = 'toast';
+    box.className = 'toast no-print';
+    box.setAttribute('role', 'status');
+    document.body.appendChild(box);
+  }
+  box.textContent = msg;
+  box.classList.add('on');
+  clearTimeout(toast._t);
+  toast._t = setTimeout(function () { box.classList.remove('on'); }, 3400);
+}
+
+function showLinkBox(url) {
+  var box = document.createElement('div');
+  box.className = 'linkbox no-print';
+  box.innerHTML = '<div class="lb-in"><p>انسخ اللينك ده وابعته لأي حد:</p>' +
+    '<input readonly value="' + esc(url) + '">' +
+    '<div class="lb-actions"><button class="btn btn-ghost" id="lb-close">قفل</button></div></div>';
+  document.body.appendChild(box);
+  var inp = box.querySelector('input');
+  inp.focus();
+  inp.select();
+  box.querySelector('#lb-close').addEventListener('click', function () { document.body.removeChild(box); });
+}
+
 function route() {
   var h = location.hash || '#/';
   document.querySelectorAll('[data-nav]').forEach(function (a) {
@@ -3097,23 +3284,6 @@ function route() {
 window.addEventListener('hashchange', route);
 window.addEventListener('DOMContentLoaded', function () {
   try {
-    var q = new URLSearchParams(location.search);
-    if (q.get('weeks')) {
-      var wq = parseInt(q.get('weeks'), 10);
-      if (wq >= 4 && wq <= 12) state.weeks = wq;
-    }
-    if (q.get('phase') && PACKS[q.get('phase')]) state.phase = q.get('phase');
-    if (q.get('start')) state.start = q.get('start');
-    if (q.get('match')) {
-      state.match = q.get('match');
-      state.matchUnknown = false;
-      if (!q.get('weeks')) {
-        var sq = suggestWeeks(state.match, state.start);
-        if (sq) state.weeks = sq;
-      }
-    }
-  } catch (e) {}
-  try {
     var saved = sessionStorage.getItem('barnamegy');
     if (saved) {
       var s = JSON.parse(saved);
@@ -3122,6 +3292,8 @@ window.addEventListener('DOMContentLoaded', function () {
       });
     }
   } catch (e) {}
+  /* اللينك بيغلب أي حالة محفوظة في الجلسة، عشان يفتح نفس البرنامج اللي اتبعت */
+  try { if (applyShareParams(location.search)) cameWithParams = true; } catch (e) {}
   route();
 });
 </script>
