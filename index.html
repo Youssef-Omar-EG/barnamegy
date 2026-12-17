@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>مِعيار — برامج تدريبية جاهزة للطباعة للمدربين</title>
-<meta name="description" content="مِعيار: المدرب يختار الرياضة والمرحلة السنية وعدد الأسابيع، والموقع يطلّع برنامج تدريبي كامل جاهز للطباعة على A4: غلاف، قواعد، جدول حمل، صفحة لكل أسبوع، وصفحة ملاحظات.">
+<meta name="description" content="مِعيار: اختار كرة القدم أو السلة، والمرحلة السنية وعدد الأسابيع. اطبع برنامجك على A4: غلاف، قواعد، صفحة لكل أسبوع، ومصادر.">
 <meta name="theme-color" content="#101B2B">
 <!-- MIYAR_SHARE_V1: معاينة اللينك على واتساب وتويتر -->
 <link rel="canonical" href="https://youssef-omar-eg.github.io/barnamegy/">
@@ -12,7 +12,7 @@
 <meta property="og:site_name" content="مِعيار">
 <meta property="og:locale" content="ar_AR">
 <meta property="og:title" content="مِعيار — برنامج تدريبي كامل، جاهز للطباعة في دقيقة">
-<meta property="og:description" content="اختار المرحلة السنية وعدد الأسابيع، والموقع يطلّع برنامج تدريبي كامل على A4: غلاف، قواعد، جدول حمل، صفحة لكل أسبوع، ومصادر. بيتولّد في المتصفح، بدون تسجيل ولا دفع.">
+<meta property="og:description" content="اختار كرة القدم أو السلة، والمرحلة السنية وعدد الأسابيع. برنامج A4 في المتصفح: غلاف، قواعد، صفحة لكل أسبوع، ومصادر. بدون تسجيل ولا دفع.">
 <meta property="og:url" content="https://youssef-omar-eg.github.io/barnamegy/">
 <meta property="og:image" content="https://youssef-omar-eg.github.io/barnamegy/og-image.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -21,7 +21,7 @@
 <meta property="og:image:alt" content="مِعيار — برنامج تدريبي كامل، جاهز للطباعة في دقيقة">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="مِعيار — برنامج تدريبي كامل، جاهز للطباعة في دقيقة">
-<meta name="twitter:description" content="اختار المرحلة السنية وعدد الأسابيع، والموقع يطلّع برنامج تدريبي كامل على A4: غلاف، قواعد، جدول حمل، صفحة لكل أسبوع، ومصادر. بيتولّد في المتصفح، بدون تسجيل ولا دفع.">
+<meta name="twitter:description" content="اختار كرة القدم أو السلة، والمرحلة السنية وعدد الأسابيع. برنامج A4 في المتصفح: غلاف، قواعد، صفحة لكل أسبوع، ومصادر. بدون تسجيل ولا دفع.">
 <meta name="twitter:image" content="https://youssef-omar-eg.github.io/barnamegy/og-image.jpg">
 <meta name="twitter:image:alt" content="مِعيار — برنامج تدريبي كامل، جاهز للطباعة في دقيقة">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23101B2B'/%3E%3Cpath d='M9 21h14M9 16h9M9 11h12' stroke='%23C7F36B' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
@@ -486,6 +486,22 @@ table.t.compact th, table.t.compact td { padding: 5px 6px; font-size: 10.5px; }
 /* ---- الحمل المخطط / الفعلي في رأس الأسبوع ---- */
 .load-act { color: #64748B; font-weight: 600; }
 .wk-head .l .avg-line { display: block; }
+
+.basket-rules { margin-top: 14px; }
+.basket-table th:nth-child(1) { width: 70px; }
+.basket-table th:nth-child(3) { width: 94px; }
+.basket-table th:nth-child(4) { width: 66px; }
+.basket-table th:nth-child(5) { width: 94px; }
+.basket-table th:nth-child(6) { width: 31px; }
+.basket-dose small { display: block; font-size: .83em; color: var(--ink-soft); }
+.basket-table .basket-ref { text-decoration: underline; }
+.basket-sources .src { break-inside: avoid; }
+.basket-sources .src-c { text-align: right; }
+@media print {
+  .basket-week table.basket-table td, .basket-week table.basket-table th { padding: 2px 5px; line-height: 1.35; }
+  .basket-week .sess { margin-bottom: 8px; }
+  .basket-week .legend { margin-bottom: 7px; }
+}
 
 </style>
 </head>
@@ -2039,6 +2055,215 @@ function ruleChecks(program) {
 }
 
 if (typeof module !== 'undefined') { module.exports = { buildProgram, weekStats, sessionAvg, sessionMain, ruleChecks }; }
+</script><script>/* Miyar basketball 13-16. FIBA/WABC concepts, adapted practice doses. */
+const PACK_BASKET = (() => {
+  const docs = {
+    L1: ['WABC Level 1 Coaches Manual','https://assets.fiba.basketball/image/upload/documents-corporate-wabc-coaching-level-manuals-level-1-eng.pdf'],
+    L2: ['WABC Level 2 Coaches Manual','https://assets.fiba.basketball/image/upload/documents-corporate-wabc-coaching-manual-level-2-eng.pdf'],
+    A: ['WABC Start Coaching: Activities Book','https://assets.fiba.basketball/image/upload/documents-corporate-wabc-start-coaching-eng-activities-book.pdf'],
+    P: ['WABC Start Coaching: Practice Plans','https://assets.fiba.basketball/image/upload/documents-corporate-wabc-start-coaching-eng-practice-plans.pdf']
+  };
+  const src = (doc, section, page, title, note) => ({doc,section,page,title,note,url:docs[doc][1]+'#page='+(page+(doc === 'P' ? 0 : 2))});
+  // Page numbers below are printed manual pages; keep PDF page numbers separate.
+  const refs = {
+    W: src('L1','Player §3.3.1',238,'الإحماء والتهدئة','حركة متدرجة قبل التدريب وتهدئة تدريجية بعده، 5 إلى 10 دقائق لكل منهما.'),
+    PL: src('L1','Coach §2.1.3–2.1.4',27,'هيكل الوحدة واختيار النشاط','يتدرّج النشاط من البسيط للمركب، وتنتقل المهارة بين التمرين واللعب.'),
+    CP: src('L1','Coach §2.1.8',38,'زيادة صعوبة التمرين','ما تزودش التعقيد قبل ما المجموعة تستوعب النسخة الأبسط.'),
+    R: src('L1','Coach §2.1.7',35,'الجهد والراحة أثناء الوحدة','التناوب بين المجهود والراحة، ومراعاة السن والمدرسة والماتشات.'),
+    R2: src('L2','Coach §2.1.2',20,'الاستشفاء بين الوحدات','راجع مع اللاعبين النوم والتعب والمشاركة مع فرق تانية.'),
+    P1: src('P','Practice Plan #1, pp. 10–14',10,'مثال لوحدة تدريب سلة','إحماء، مهارات فردية وجماعية، وضع تنافسي، تهدئة. مجموع المثال 59 دقيقة، وليس وصفة عمرية.'),
+    M: src('A','§4.3, p. 19',19,'Dribble Mirror','لاعب يقود وزميله يقلّد حركة التنطيط.'),
+    PI: src('A','§4.3, p. 20',20,'Dribble, Pivot & Pass','تنطيط، توقف، ارتكاز ثم تمرير.'),
+    LY: src('A','§4.4, p. 22',22,'Teaching Lay-up Footwork','تدرّج الخطوات باتجاه السلة وتنفيذ من الجانبين.'),
+    S: src('A','§4.5, p. 23',23,'Around the World','التصويب من محطات تقع داخل مدى اللاعب.'),
+    DC: src('P','Practice Plan #4, p. 27',27,'Defend the Circles','حماية المسار أمام المهاجم بدل محاولة خطف الكرة.'),
+    T: src('P','Practice Plan #1, pp. 13–14',13,'Into the Key / 5 Possessions','تحرّك بعد التمرير، افتح مسار دخول المنطقة وبدّل الأدوار.'),
+    PC: src('L1','Team §2.1.1, pp. 308–312',308,'Pass and Cut / Give and Go','مسافات هجومية وتحرك نحو السلة بعد التمرير ثم شغل المساحة.'),
+    BR: src('L1','Team §2.1.4, pp. 317–318',317,'Ball Reversal','انقل الكرة للجهة التانية لما الدفاع يقفل الجهة الأولى؛ التطبيق هنا في ٣ ضد ٣.'),
+    CO: src('L1','Player §1.1.2, p. 139',139,'1×1 Close-Out','اقتراب متزن ثم دفاع على الكرة من غير اندفاع أو ملامسة.'),
+    H: src('L1','Player §1.2.2, p. 148',148,'3×2 Half Court','مهاجم زائد في نصف ملعب ودفاع يتحرك بين الكرة والمساحة.'),
+    RB: src('L1','Player §1.2.4, p. 157',157,'3×3 Rebounds','راقب التسديدة، خُد مكان للمتابعة، وأمّن الكرة.'),
+    MP: src('L1','Team §1.1.6',253,'Moving on the Pass','يتحرك الدفاع أثناء انتقال التمريرة، مش بعد الاستلام.'),
+    G: src('L1','Team §2.1.8',325,'Scrimmage Activity','لعب مصغّر بنصف ملعب مع تغيير قاعدة واحدة لخدمة الهدف.'),
+    FB: src('L1','Team §2.3.3, p. 348',348,'Basic Fast Break: Pass the Ball Ahead','ابدأ الانتقال بتمريرة للأمام لو المسار مفتوح.')
+  };
+  const activities = {
+    mirror: ['مراية التنطيط','كل اتنين بكورتين؛ واحد يقود والثاني يقلده. بدّل اليد والدور، وخلي العين لفوق.','M'],
+    pivot: ['تنطيط، ارتكاز وتمرير','ننطّط جوه المسار، نقف بتوازن، نثبت قدم الارتكاز ونمرر للي بعدنا.','PI'],
+    lay: ['لي أب من الناحيتين','ابدأ بخطوة واحدة قريب من السلة، زوّد خطوة وبعدين تنطيط. بدّل الجنب واليد.','LY'],
+    shot: ['تصويب من محطات قريبة','وزّع اللاعبين أزواج على محطات في مداهم. اللي يصوّب يتابع ويرجع الكورة لزميله.','S'],
+    cut: ['مرّر واقطع','مرّر لزميلك واقطع ناحية السلة؛ لو التمريرة ما رجعتش، املا مكان فاضي بدل ما تقف.','PC'],
+    space: ['ملء المساحة الفاضية','٣ مهاجمين على علامات؛ بعد القطع، اللاعب البعيد يملأ المكان الفاضي. ابدأ من غير دفاع.','PC'],
+    lane: ['اقفل مسار الاختراق','١ ضد ١ بمسار واضح؛ المدافع يمنع التقدم بجسمه في وضع متزن، من غير ما يمد إيده للكرة.','DC'],
+    close: ['اقتراب وتحكم','استلم على الجناح؛ المدافع يقرب بخطوات قصيرة ويد مرفوعة، ثم العب ١ ضد ١ من غير احتكاك.','CO'],
+    move: ['اتحرك مع التمريرة','٣ مهاجمين يمرروا على المحيط؛ المدافعون ينقلوا مكانهم والكرة في الهوا. بدّل الأدوار.','MP'],
+    help: ['٣ ضد ٢: غطّي الكرة والمساحة','نصف ملعب؛ مهاجم زائد. أقرب مدافع يقابل الكرة والتاني يقفل المسار، ثم بدّل الأدوار.','H'],
+    board: ['متابعة ٣ ضد ٣','المدرب يبدأ بتسديدة. خُد مكانك بأمان، تابع الكرة، ثبّتها وبعدين دوّر على تمريرة خروج.','RB'],
+    outlet: ['تمرير للأمام في التحول','من متابعة أو بداية من المدرب: افتح على الجنب ومرر للأمام لو فيه خط واضح، وإلا احتفظ بالكرة.','FB'],
+    key: ['٣ ضد ٣: دخول المنطقة','في نصف ملعب، نقطة لدخول المنطقة بتحكم؛ شايف زميل فاضي؟ مرّر واقطع. بعد كل حيازة بدّل.','T'],
+    small: ['٣ ضد ٣: قرار بعد التمرير','نصف ملعب، قاعدة واحدة: بعد التمرير اتحرك لمساحة مفيدة. بدّل الأدوار كل جولة.','G'],
+    clean: ['٣ ضد ٣: تأمين المتابعة','المدرب يبدأ بتسديدة. نقطة إضافية للفريق اللي يؤمّن المتابعة قبل ما يهاجم تاني.','RB'],
+    open: ['٣ ضد ٣: قرار حر','نصف ملعب، من غير فرض عدد تمريرات؛ هل الأفضل تسديد، اختراق، ولا تمرير؟ بدّل كل جولة.','G'],
+    read: ['٣ ضد ٣: اقرأ الدفاع','ابدأ الكرة من الجناح؛ دور على القطع لو المسار مفتوح، أو غيّر جهة اللعب لو مقفول.','BR'],
+    calm: ['٣ ضد ٣: مراجعة هادية','نصف ملعب من غير ضغط نتيجة. جمّد اللعب للشرح السريع لو المساحات اتقفلت.','G']
+  };
+  // Each row is a week, each group is a session: technical / connection / small-sided application.
+  const menu = {
+    a:['base','تحكم وتوازن','وقف، استلم ومرّر من وضع متزن قبل ما تزود السرعة.', ['mirror pivot key','pivot cut small','lay pivot key']],
+    b:['base','حركة بعد التمريرة','اختار توقيت القطع واملا المكان اللي فضي بدل ما تتابع الكرة بعينك بس.', ['pivot cut small','lay space key','shot cut small']],
+    c:['base','قرار التصويب','قرّب التصويبة للجودة، وميّز بين لي أب مفتوح وتمرير لزميل.', ['shot lay key','lay cut small','pivot shot key']],
+    d:['pressure','حماية المسار','اقرب بتوازن كمُدافع؛ كمهاجم اختار مسار مفتوح بدل الاصطدام.', ['lane pivot key','close lane key','lay cut read']],
+    e:['pressure','دفاع على التمريرة','انقل مكانك والكرة في الهوا وخلّي بينك وبين زميلك خط مساعدة.', ['close move small','move help key','lane move read']],
+    f:['pressure','اقرأ المدافع الزائد','اللاعب من غير كرة يفتح زاوية، والدفاع يوزّع مسؤولية الكرة والمساحة.', ['pivot help small','space help key','close cut read']],
+    g:['pressure','متابعة تحت رقابة','خُد مكانك قبل القفز، مسك الكرة أولوية قبل تمريرة الخروج.', ['shot board clean','close board clean','board outlet clean']],
+    h:['apply','متابعة وتحول','بعد التأمين، افتح المسار للأمام؛ لو مش متاح ارجع لتمريرة مضمونة.', ['board outlet clean','outlet board open','pivot outlet read']],
+    i:['apply','اختيار المسار','اقطع أو غيّر جهة اللعب بناءً على مكان الدفاع، مش لمجرد اتباع القاعدة.', ['cut space read','close help open','shot cut read']],
+    j:['apply','قرار لعب متصل','اربط التصويب والمتابعة والتمريرة الأولى؛ بدّل الأدوار بعد كل حيازة.', ['shot board clean','board outlet open','move cut open']],
+    k:['apply','تطبيق تحت ضغط محسوب','انقل قرار الأسبوع للعب مفتوح مع قاعدة واحدة فقط في أول جولتين.', ['lane help read','outlet move open','shot space open']],
+    z:['review','مراجعة ونقل للعب','راجع ثلاث إشارات: توازن عند الاستلام، حركة بعد التمرير، وتأمين المتابعة.', ['pivot cut calm','shot move calm','board outlet calm']]
+  };
+  const sequences = {4:'adhz',5:'abdhz',6:'abdehz',7:'abdehjz',8:'abdefhjz',9:'abcdefhjz',10:'abcdefghjz',11:'abcdefghijz',12:'abcdefghijkz'};
+  const phaseNames = {base:'تأسيس',pressure:'قرار تحت ضغط',apply:'تطبيق في اللعب',review:'مراجعة أخف'};
+  const phaseGoals = {
+    base:'ثبّت الاستلام والتوازن والمهارة من غير ضغط أو بمدافع موجه.',
+    pressure:'أضف مدافع أو قرار واحد لما التنفيذ يبقى ثابت؛ ما تزودش الصعوبة والسرعة مع بعض.',
+    apply:'انقل المهارة للعب ٣ ضد ٣، مع تبديل الأدوار والقرار حسب موقف اللعب.',
+    review:'خفف التنافس وقصّر اللعب الحي. راقب نفس الإشارات من غير اختبار سرعة أو إجهاد.'
+  };
+  return {id:'basket-13-16',sport:'basket',label:'13 إلى 16 سنة',mode:'basket',docs,refs,activities,menu,sequences,phaseNames,phaseGoals};
+})();
+</script><script>/* No football constants, numeric load or block RPE. Rest is counted in time, never in active dose. */
+function buildBasketProgram(opts) {
+  const pack = PACK_BASKET;
+  const n = Math.max(4, Math.min(12, Math.trunc(Number(opts.weeks)) || 8));
+  const days = [0, 2, 4]; // Suggested weekday slots, not a dated calendar.
+  const round = (sets, work, rest, setup = 0) => ({sets,work,rest,setup});
+  const block = (part, title, content, ref, effort, dose) => ({
+    part,title,content,ref,effort,dose,min:(dose.sets * (dose.work + dose.rest) + dose.setup) / 60
+  });
+  const weeks = Array.from(pack.sequences[n], (key, wi) => {
+    const [phase, theme, goal, entries] = pack.menu[key];
+    const sessions = entries.map((entry, si) => {
+      const harder = si === 1 && (phase === 'pressure' || phase === 'apply');
+      const review = phase === 'review';
+      const doses = [round(3,240,60,60), round(3,180,60), round(4,review ? 90 : harder ? 150 : 120,review ? 150 : harder ? 90 : 120)];
+      const effort = ['خفيف إلى متوسط', review ? 'خفيف' : 'متوسط', review ? 'خفيف' : harder ? 'متوسط مع دفعات أسرع' : 'متوسط'];
+      const main = entry.split(' ').map((id, i) => block(['مهارة','ربط المهارات','لعب مصغّر'][i], ...pack.activities[id], effort[i], doses[i]));
+      const blocks = [
+        block('إحماء','تجهيز للحركة','٥ د جري خفيف وحركة ديناميكية. ٥ د توقف متزن، خطوات جانبية وتنطيط بسهولة.','W','خفيف ومتدرّج',round(1,600,0)),
+        ...main,
+        block('تهدئة','نزّل الإيقاع','٣ د مشي هادي، وبعدها ٣ د حركة خفيفة وتمدد مريح تحت إشراف المدرب.','W','خفيف جدًا',round(1,360,0))
+      ];
+      return {day:DAY_NAMES[days[si]],dayIndex:days[si],title:['تعلّم','طبّق','ثبّت'][si]+' · '+main[0].title,blocks,minutes:blocks.reduce((sum,b)=>sum+b.min,0)};
+    });
+    return {n:wi+1,phase,theme,goal,phaseLabel:pack.phaseNames[phase],sessions,minutes:sessions[0].minutes};
+  });
+  const p = {pack,weeks,meta:{weeks:n,sessions:weeks.reduce((sum,w)=>sum+w.sessions.length,0),phases:4}};
+  p.meta.minutes = weeks.reduce((sum,w)=>sum+w.sessions.reduce((d,s)=>d+s.minutes,0),0);
+  p.checks = basketRuleChecks(p);
+  return p;
+}
+
+function basketRuleChecks(p) {
+  const sessions = p.weeks.flatMap(w => w.sessions.map(s => ({...s,slot:(w.n-1)*7+s.dayIndex})));
+  const all = sessions.flatMap(s=>s.blocks);
+  const layout = p.weeks.map(w=>w.phase).filter((phase,i,a)=>i===0||phase!==a[i-1]).join(',');
+  const test = (label,ok) => ({label,ok});
+  return [
+    test('٤ مراحل بالترتيب، وآخر أسبوع مراجعة أخف', layout==='base,pressure,apply,review' && p.weeks[p.weeks.length-1].phase==='review'),
+    test('٣ وحدات في الأسبوع، كل وحدة ٦٠ دقيقة، ومنها ١٠ إحماء و٦ تهدئة', p.weeks.every(w=>w.sessions.length===3) && sessions.every(s=>s.blocks.length===5 && s.blocks[0].min===10 && s.blocks[4].min===6 && s.blocks.reduce((t,b)=>t+b.min,0)===60)),
+    test('يوم كامل من غير وحدة معيار على الأقل بين أي وحدتين', sessions.every((s,i)=>i===0||s.slot-sessions[i-1].slot>=2) && 7-sessions[sessions.length-1].dayIndex+sessions[0].dayIndex>=2),
+    test('جرعة كل بلوك داخلة في وقته، بفواصل واضحة', all.every(b=>b.dose.sets>=1 && b.dose.work>0 && b.dose.rest>=0 && b.dose.setup>=0 && (b.dose.sets===1||b.dose.rest>=60) && b.min*60===b.dose.sets*(b.dose.work+b.dose.rest)+b.dose.setup)),
+    test('٤ جولات لعب، كل جولة ≤ ٢:٣٠، وراحة ≥ ١:٣٠؛ في المراجعة اللعب ١:٣٠', p.weeks.every(w=>w.sessions.every(s=>{const d=s.blocks[3].dose;return d.sets===4 && d.work<=150 && d.rest>=90 && (w.phase!=='review'||d.work===90);}))),
+    test('كل بلوك مربوط بصفحة أو قسم محدد من FIBA/WABC', all.every(b=>{const r=p.pack.refs[b.ref];return r&&r.section&&r.page>0&&r.url.startsWith('https://assets.fiba.basketball/');})),
+    test('الجهد وصف مقترح فقط، من غير حمل محسوب أو RPE للبلوك', all.every(b=>typeof b.effort==='string' && b.effort.length>0 && !('rpe' in b)) && !('stats' in p))
+  ];
+}
+</script><script>function sportName(sport) { return sport === 'basket' ? 'كرة السلة' : 'كرة القدم'; }
+function basketSelected() { return state.sport === 'basket'; }
+function isBasket() { return curPack().mode === 'basket'; }
+function packFor(sport,phase) { return sport === 'basket' ? PACK_BASKET : PACKS[phase] || PACK10; }
+function programFor(st) {
+  var pk=packFor(st.sport,st.phase);
+  var opts={weeks:st.weeks,matchDate:st.matchUnknown ? null : (st.match || null),pack:pk};
+  if (pk.mode==='basket') return buildBasketProgram(opts);
+  if (pk.mode==='games') return buildGames(opts);
+  var out=buildProgram(opts);
+  out.checks=ruleChecks(out);
+  return out;
+}
+function recordSport(r) { return (r.sport || r.state.sport) === 'basket' ? 'basket' : 'football'; }
+function recordBasketProgram(r) { return buildBasketProgram({weeks:r.state.weeks}); }
+function basketPlanNote() {
+  var p=buildBasketProgram({weeks:state.weeks});
+  return p.meta.sessions+' وحدة × ٦٠ دقيقة. ٤ مراحل: تأسيس، قرار تحت ضغط، تطبيق، ومراجعة أخف.' +
+    (state.match ? ' تاريخ الماتش للغلاف؛ اختار أيام الراحة حسب جدول فريقك.' : ' الأيام مقترحة، ووقت الوحدة شامل الراحة.');
+}
+function basketRefs(code) {
+  var r=PACK_BASKET.refs[code];
+  return '<a class="ref basket-ref" href="'+esc(r.url)+'" target="_blank" rel="noopener noreferrer">مرجع <bdi>'+esc(code)+'</bdi></a>';
+}
+function basketCover() {
+  var meta=docMeta(), m=program.meta;
+  var fields=[['الفريق',state.team],['المدرب',state.coach],['النادي أو المركز',state.club],['تاريخ البداية',state.start ? formatDate(state.start) : '']];
+  return sheet('<div class="cover"><div class="cover-top">معيار · برنامج للمدرب</div><h1>'+esc(meta.title)+'</h1><p class="sub">'+esc(meta.sub)+'</p><div class="cover-fields">'+fields.map(function(f){
+    return '<div class="cover-field"><span class="k">'+esc(f[0])+':</span><span class="v'+(f[1]?'':' empty')+'">'+(f[1]?esc(f[1]):'................................')+'</span></div>';
+  }).join('')+'</div>'+(state.match&&!state.matchUnknown?'<div class="cover-match">أول ماتش رسمي: <b>'+esc(formatDate(state.match))+'</b> · للتذكير فقط، مش بيحرّك أيام الخطة.</div>':'')+
+    '<div class="stats">'+[[m.phases,'مراحل'],[m.sessions,'وحدة تدريب'],[m.weeks,'أسابيع'],[m.minutes,'دقيقة مجدولة']].map(function(x){return '<div class="stat"><span class="n">'+nf(x[0])+'</span><span class="l">'+esc(x[1])+'</span></div>';}).join('')+'</div>'+
+    '<p class="cover-note">الهدف هو تعليم المهارة والقرار تحت إشراف المدرب. هيكل التدريب وأفكار البلوكات من FIBA/WABC، لكن الجدول والجرعات من «معيار». مفيش رقم حمل متوقّع أو مقاس. متعاملش مع كل اللاعبين بنفس السرعة لمجرد إن سنهم واحد.</p>'+
+    '<div class="prebox"><h3>قبل أول وحدة</h3><ul><li>جهّز مساحة آمنة، سلة، كور مناسبة للمجموعة، علامات أرضية وصدريات للتبديل.</li><li>لو المجموعة صغيرة استخدم ٢ ضد ٢ بدل ٣ ضد ٣. لو العدد كبير شغّل محطة مهارة تانية وبدّل كل جولة.</li><li>اسأل عن التعب والماتشات والمدرسة. اللاعب اللي عنده ألم أو دوخة يوقف التمرين ويتابع مع الشخص المختص.</li></ul></div></div>','غلاف','نسخة سلة · A4 · صفحة لكل أسبوع');
+}
+function basketRules() {
+  var phases=program.pack.phaseGoals;
+  var rows=Object.keys(phases).map(function(k){
+    var ws=program.weeks.filter(function(w){return w.phase===k;});
+    var span=ws.length===1 ? 'أسبوع '+ws[0].n : 'أسابيع '+ws[0].n+' إلى '+ws[ws.length-1].n;
+    return '<tr><td>'+esc(program.pack.phaseNames[k])+'</td><td>'+esc(span)+'</td><td>'+esc(phases[k])+'</td></tr>';
+  }).join('');
+  return sheet('<h2 class="sec">خريطة التدريب والفحوص</h2><table class="t"><thead><tr><th>المرحلة</th><th>وقتها</th><th>الهدف</th></tr></thead><tbody>'+rows+'</tbody></table>'+
+    '<ol class="rule-list basket-rules"><li><b>التوزيع:</b> الأحد تعلّم، الثلاثاء تطبيق، الخميس تثبيت؛ بين التمارين يوم كامل على الأقل من غير وحدة معيار. لو المواعيد اتغيرت حافظ على الفصل ونسّق مع الماتشات وباقي الفرق. خفف الشغل يوم أو اتنين قبل الماتش واليوم اللي بعده. الماتش مش جزء من الدقائق المعروضة.</li>'+
+    '<li><b>٦٠ دقيقة:</b> ١٠ إحماء + ١٦ مهارة + ١٢ ربط + ١٦ لعب + ٦ تهدئة. وقت البلوك شامل الراحة والمياه والتبديل. الجولة الأخيرة لها راحة برضه. اسمح بمياه أو راحة زيادة حسب الحالة.</li>'+
+    '<li><b>التدرج:</b> لو التحكم مش ثابت قلل السرعة أو خلي المدافع موجه. أضف قرار واحد في المرة. ابدأ بدفاع موجه للاعب الأقل خبرة. لو المتمرس حافظ على الجودة، خلّي القرار مفتوح من غير إطالة الجولة. المراجعة بتقلل وقت اللعب الحي إلى ٦ د إجمالي في الوحدة بدل ٨ أو ١٠ د، والباقي راحة وتعليم.</li>'+
+    '<li><b>الجهد هدف للمدرب، مش قياس:</b> خفّف لو التنفيذ اتدهور أو التعب زاد. مفيش معادلة حمل في النسخة دي؛ التقرير بيسجل تنفيذ الوحدات فقط.</li></ol>'+
+    '<h3 class="sub">فحص قواعد الخطة</h3><ul class="checks">'+program.checks.map(function(c){return '<li class="'+(c.ok?'ok':'bad')+'"><b>'+(c.ok?'✓':'×')+'</b> '+esc(c.label)+'</li>';}).join('')+'</ul><p class="legend">الأساس من FIBA/WABC: <bdi>PL · CP · R · R2 · P1</bdi>. الفحوص تخص تصميم الخطة، مش جاهزية اللاعب.</p>','خريطة وفحوص');
+}
+function basketClock(sec) { return Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0'); }
+function basketDose(d) { return '<span class="basket-dose"><bdi dir="ltr">'+esc(d.sets===1 ? basketClock(d.work) : d.sets+' × '+basketClock(d.work))+'</bdi>'+(d.setup?'<small>+ دقيقة شرح</small>':'')+'</span>'; }
+function basketExec(key) {
+  return '<div class="exec no-print" data-key="'+key+'"><span class="exec-lbl">حالة الوحدة:</span><button class="exbtn" data-st="done">✓ اتعملت</button><button class="exbtn" data-st="delayed">⏱ اتأجلت</button><button class="exbtn" data-st="changed">✎ اتغيرت</button><input class="exnote" type="text" maxlength="120" placeholder="ملاحظة (اختياري)"></div>';
+}
+function basketWeek(w, idx, total) {
+  var rows=w.sessions.map(function(s,i){
+    var key=execKey(w.n,i);
+    return '<div class="sess"><div class="sess-head"><h3>'+esc(s.title)+'</h3><span class="sess-state no-print" data-state="'+key+'"></span><span class="tags"><span class="tag">'+esc(s.day)+'</span><span class="tag alt">'+nf(s.minutes)+' د</span></span></div>'+
+      '<table class="t responsive basket-table"><thead><tr><th>الجزء</th><th>التمرين</th><th>الجولات</th><th>راحة/جولة</th><th>جهد مقترح، مش قياس</th><th>د</th></tr></thead><tbody>'+s.blocks.map(function(b){
+        return '<tr><td data-label="الجزء">'+esc(b.part)+'</td><td data-label="التمرين"><div class="basket-exercise"><b>'+esc(b.title)+'</b> · '+esc(b.content)+basketRefs(b.ref)+'</div></td><td data-label="الجولات">'+basketDose(b.dose)+'</td><td data-label="راحة/جولة"><bdi>'+esc(b.dose.rest?basketClock(b.dose.rest):'—')+'</bdi></td><td data-label="جهد مقترح، مش قياس">'+esc(b.effort)+'</td><td data-label="دقيقة">'+nf(b.min)+'</td></tr>';
+      }).join('')+'</tbody></table>'+basketExec(key)+'</div>';
+  }).join('');
+  return sheet('<div class="basket-week"><div class="wk-head"><div class="r"><div>'+esc(w.phaseLabel)+' · '+esc(w.theme)+'</div><h2>الأسبوع '+nf(w.n)+'</h2></div><div class="l"><b>٣ وحدات × ٦٠ د</b><div class="avg-line">الأحد · الثلاثاء · الخميس</div></div></div><div class="wk-goal"><b>هدف الأسبوع:</b> '+esc(w.goal)+'</div>'+rows+'<p class="legend">الجولات والراحة بالدقيقة:الثانية. الشرطة تعني مفيش راحة ثابتة. آخر عمود وقت البلوك كله.</p></div>','الأسبوع '+nf(w.n)+' من '+nf(total));
+}
+function basketSources() {
+  var refs=program.pack.refs, docs=program.pack.docs;
+  return [['W','PL','CP','R','R2','P1','M','PI','LY','S'],['DC','T','PC','BR','CO','H','RB','MP','G','FB']].map(function(keys,i){
+    return sheet('<h2 class="sec">مصادر FIBA / WABC · '+(i+1)+' من ٢</h2><p class="lead">الأكواد بتوصل للصفحات الأصلية. وصف التمرين مُعاد بصياغة «معيار»، والأزمنة والجولات والراحة المقترحة قرار تصميمي، مش جرعات FIBA الرسمية.</p><div class="srcs basket-sources">'+keys.map(function(k){
+      var r=refs[k];
+      return '<div class="src"><div class="src-n"><bdi>'+k+'</bdi></div><div class="src-b"><div class="src-t"><a dir="auto" href="'+esc(r.url)+'" target="_blank" rel="noopener noreferrer">'+esc(r.title)+'</a></div><div class="src-c" dir="ltr">'+esc(docs[r.doc][0]+' · '+r.section+(/p\./.test(r.section)?'':' · p. '+r.page))+'</div><div class="src-note">'+esc(r.note)+'</div></div></div>';
+    }).join('')+'</div>','مصادر السلة '+(i+1)+' من ٢');
+  });
+}
+function basketReport(rec) {
+  var p=recordBasketProgram(rec), totals={done:0,planned:0};
+  var rows=p.weeks.map(function(w){
+    var c={done:0,delayed:0,changed:0};
+    w.sessions.forEach(function(s,i){var x=(rec.log||{})[execKey(w.n,i)]; if(x && Object.hasOwn(c,x.st))c[x.st]++;});
+    totals.done+=c.done; totals.planned+=w.sessions.length;
+    return '<tr><td>'+nf(w.n)+'</td><td>'+nf(w.sessions.length)+'</td><td>'+nf(c.done)+'</td><td>'+nf(c.delayed)+'</td><td>'+nf(c.changed)+'</td></tr>';
+  }).join('');
+  el('app').innerHTML='<div class="wrap prose"><h1>تقرير تنفيذ السلة</h1><p class="lead">'+esc(rec.name)+' · '+nf(totals.done)+' من '+nf(totals.planned)+' وحدة اتعملت</p><div class="notice">من سجل التنفيذ على الجهاز فقط. مفيش حمل مخطّط أو فعلي محسوب.</div><table class="t"><thead><tr><th>الأسبوع</th><th>مخطط</th><th>اتعملت</th><th>اتأجلت</th><th>اتغيرت</th></tr></thead><tbody>'+rows+'</tbody></table><div class="tools-row"><a class="btn btn-ghost" href="#/program">ارجع للبرنامج</a><a class="btn btn-ghost" href="#/saved">برامجي المحفوظة</a></div></div>';
+}
+function basketHow() {
+  el('app').innerHTML='<div class="wrap prose"><h1>إزاي بيتبني برنامج السلة؟</h1><p class="lead">من مهارة بسيطة لقرار تحت ضغط، ثم لعب مصغّر ومراجعة أخف. كل أسبوع ٣ وحدات، كل واحدة ٦٠ دقيقة بالراحة.</p><p>زمن التمرين والراحة معروفين قبل الوحدة، لكن الجهد المعروض اقتراح للمدرب مش قياس للاعب. كل تمرين مربوط بمكانه في أدلة FIBA / WABC، والجرعات من تصميم «معيار».</p><p><a class="btn btn-primary" href="#/">ابدأ برنامج السلة</a></p></div>';
+}
 </script><script>
 
 /* ==========================================================================
@@ -2047,7 +2272,7 @@ if (typeof module !== 'undefined') { module.exports = { buildProgram, weekStats,
 
 var SPORTS = [
   { id: 'football', name: 'كرة القدم', desc: 'برنامج كامل: أحمال، وحدات، تقدم أسبوعي', ready: true },
-  { id: 'basket', name: 'كرة السلة', desc: 'قيد الإعداد', ready: false },
+  { id: 'basket', name: 'كرة السلة', desc: '١٣–١٦ سنة · مهارة وقرار ولعب مصغّر', ready: true },
   { id: 'athletics', name: 'ألعاب القوى', desc: 'قيد الإعداد', ready: false }
 ];
 
@@ -2064,6 +2289,8 @@ var state = {
 };
 
 var program = null;
+var lastFootballPhase = '10-13';
+var markOwnBasketEntry = false;
 
 function esc(s) {
   return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
@@ -2071,7 +2298,7 @@ function esc(s) {
   });
 }
 function el(id) { return document.getElementById(id); }
-function curPack() { return (program && program.pack) || PACKS[state.phase] || PACK10; }
+function curPack() { return (program && program.pack) || packFor(state.sport,state.phase); }
 function isGames() { return curPack().mode === 'games'; }
 function nf(n) { return String(n); }
 
@@ -2088,11 +2315,12 @@ function viewHome() {
   }).join('');
 
   var phases = PHASES.map(function (p) {
+    var ready = readyPhase(p.id,state.sport);
     return '<button class="choice' + (state.phase === p.id ? ' on' : '') + '" data-phase="' + p.id + '"' +
-      (p.ready ? '' : ' disabled') + '>' +
+      (ready ? '' : ' disabled') + '>' +
       '<span class="t">' + esc(p.name) + '</span>' +
-      '<span class="d">' + esc(p.desc) + '</span>' +
-      (p.ready ? '' : '<span class="soon">قريبًا</span>') +
+      '<span class="d">' + esc(ready ? p.desc : 'مش متاحة للسلة دلوقتي') + '</span>' +
+      (ready ? '' : '<span class="soon">قريبًا</span>') +
       '</button>';
   }).join('');
 
@@ -2103,9 +2331,10 @@ function viewHome() {
 
   var html =
     '<section class="hero"><div class="wrap">' +
-      '<span class="eyebrow">نسخة أولى — كرة القدم</span>' +
+      '<span class="eyebrow">نسخة أولى — '+esc(sportName(state.sport))+'</span>' +
       '<h1>برنامج تدريبي كامل، جاهز للطباعة في دقيقة.</h1>' +
-      '<p class="lead">اختار الرياضة والمرحلة السنية وعدد الأسابيع، والموقع يطلّعلك برنامج فيه غلاف لبيانات الفريق، قواعد البرنامج، جدول الحمل والتقدم، جدول عام للأسابيع، صفحة لكل أسبوع بوحداتها، وصفحة ملاحظات للمدرب. المكتبة فيها خمسة أنواع وحدات، وكل أسبوع بياخد أربعة منهم. كل رقم محسوب من البلوكات نفسها، مش مكتوب بالإيد.</p>' +
+      (basketSelected() ? '<p class="lead">ابدأ من أساسيات السلة وتدرّج لقرارات في لعب ٣ ضد ٣. كل أسبوع فيه ٣ وحدات، ومدة كل وحدة ٦٠ دقيقة شاملة الراحة. اطبع صفحة لكل أسبوع، وكل تمرين معاه مرجع FIBA/WABC.</p>' :
+      '<p class="lead">اختار الرياضة والمرحلة السنية وعدد الأسابيع، والموقع يطلّعلك برنامج فيه غلاف لبيانات الفريق، قواعد البرنامج، جدول الحمل والتقدم، جدول عام للأسابيع، صفحة لكل أسبوع بوحداتها، وصفحة ملاحظات للمدرب. المكتبة فيها خمسة أنواع وحدات، وكل أسبوع بياخد أربعة منهم. كل رقم محسوب من البلوكات نفسها، مش مكتوب بالإيد.</p>') +
     '</div></section>' +
     '<div class="wrap"><div class="builder">' +
       '<div class="step"><div class="step-head"><span class="step-num">1</span><h2>الرياضة</h2></div>' +
@@ -2138,7 +2367,8 @@ function viewHome() {
       '<div class="section-title"><h2>إزاي بيشتغل</h2><span>تلات خطوات</span></div>' +
       '<div class="steps3">' +
         '<div class="box"><span class="n">1</span><h3>بتختار</h3><p>الرياضة والمرحلة السنية وعدد الأسابيع من ٤ إلى ١٢.</p></div>' +
-        '<div class="box"><span class="n">2</span><h3>الموقع بيحسب</h3><p>تقسيم المراحل بنسب، أنواع الوحدات، والجرعة والراحة والشدة لكل بلوك، مع سقف ١٠ في المية زيادة في الحمل الأسبوعي.</p></div>' +
+        (basketSelected() ? '<div class="box"><span class="n">2</span><h3>الموقع بيرتّب</h3><p>من تمرين مهارة للقرار في اللعب. الجولات والراحة مكتوبة لكل بلوك. مفيش رقم حمل مقدّر.</p></div>' :
+        '<div class="box"><span class="n">2</span><h3>الموقع بيحسب</h3><p>تقسيم المراحل بنسب، أنواع الوحدات، والجرعة والراحة والشدة لكل بلوك، مع سقف ١٠ في المية زيادة في الحمل الأسبوعي.</p></div>') +
         '<div class="box"><span class="n">3</span><h3>بتطبع</h3><p>البرنامج كامل على A4، صفحة لكل أسبوع، ومعاه صفحة ملاحظات تكتب فيها اللي بيحصل فعلًا.</p></div>' +
       '</div>' +
       '<div class="section-title"><h2>الرياضات والمراحل</h2><span>اللي متاح دلوقتي واللي جاي</span></div>' +
@@ -2150,7 +2380,7 @@ function viewHome() {
         '</ul></div>' +
         '<div class="cat"><h3>المراحل السنية</h3><ul>' +
           PHASES.map(function (p) {
-            return '<li><span>' + esc(p.name) + '</span>' + (p.ready ? '<span class="ready">متاح</span>' : '<span class="later">قريبًا</span>') + '</li>';
+            return '<li><span>' + esc(p.name) + '</span>' + (readyPhase(p.id,state.sport) ? '<span class="ready">متاح</span>' : '<span class="later">قريبًا</span>') + '</li>';
           }).join('') +
         '</ul></div>' +
       '</div>' +
@@ -2159,7 +2389,14 @@ function viewHome() {
   el('app').innerHTML = html;
 
   document.querySelectorAll('[data-sport]').forEach(function (b) {
-    b.addEventListener('click', function () { state.sport = b.getAttribute('data-sport'); viewHome(); });
+    b.addEventListener('click', function () {
+      var next = b.getAttribute('data-sport');
+      if (next === state.sport) return;
+      if (state.sport === 'football') lastFootballPhase = state.phase;
+      state.sport = next;
+      state.phase = basketSelected() ? '13-16' : lastFootballPhase;
+      viewHome();
+    });
   });
   document.querySelectorAll('[data-phase]').forEach(function (b) {
     b.addEventListener('click', function () { state.phase = b.getAttribute('data-phase'); viewHome(); });
@@ -2175,8 +2412,10 @@ function viewHome() {
   if (mf) mf.addEventListener('change', function () {
     state.match = mf.value;
     state.matchUnknown = !mf.value;
-    var sug = suggestWeeks(state.match, state.start);
-    if (sug) state.weeks = sug;
+    if (!basketSelected()) {
+      var sug = suggestWeeks(state.match, state.start);
+      if (sug) state.weeks = sug;
+    }
     viewHome();
   });
   var mu = el('f-match-unknown');
@@ -2189,7 +2428,7 @@ function viewHome() {
   el('go').addEventListener('click', generate);
 
   var note = el('wkNote');
-  if (note) note.textContent = state.match ? matchNote() : weekPlanNote(state.weeks);
+  if (note) note.textContent = basketSelected() ? basketPlanNote() : state.match ? matchNote() : weekPlanNote(state.weeks);
 
   syncURL();
 }
@@ -2299,21 +2538,20 @@ function sheetSources() {
 /* ---------------- المستند ---------------- */
 
 function generate() {
-  var pk = PACKS[state.phase] || PACK10;
-  if (pk.mode === 'games') { program = buildGames({ weeks: state.weeks, pack: pk }); }
-  else {
-    program = buildProgram({ weeks: state.weeks, matchDate: state.matchUnknown ? null : (state.match || null), pack: pk });
-    program.checks = ruleChecks(program);
-  }
+  program = programFor(state);
   try { sessionStorage.setItem('barnamegy', JSON.stringify(state)); } catch (e) {}
   createRecord();
+  if (basketSelected()) {
+    syncURL();
+    markOwnBasketEntry = true;
+  }
   location.hash = '#/program';
 }
 
 function docMeta() {
   var p = program;
   return {
-    title: 'برنامج تدريبي — كرة القدم',
+    title: 'برنامج تدريبي — ' + sportName(p.pack && p.pack.sport),
     sub: 'مرحلة ' + (p.pack ? p.pack.label : '10 إلى 13 سنة') + ' · ' + nf(p.meta.weeks) + ' أسابيع · ' + nf(p.weeks[0].sessions.length) + ' وحدات أسبوعيًا · ' + nf(p.weeks[0].minutes) + ' دقيقة للوحدة'
   };
 }
@@ -2702,19 +2940,23 @@ function sheetWeek69(w, idx, total) {
 }
 
 function viewProgram() {
-  if (!currentId) { try { adoptOrCreate(); } catch (e) {} }
-  if (!program) {
-    var pk2 = PACKS[state.phase] || PACK10;
-    if (pk2.mode === 'games') { program = buildGames({ weeks: state.weeks, pack: pk2 }); }
-    else {
-      program = buildProgram({ weeks: state.weeks, matchDate: state.matchUnknown ? null : (state.match || null), pack: pk2 });
-      program.checks = ruleChecks(program);
-    }
+  if (markOwnBasketEntry && basketSelected()) {
+    try {
+      sessionStorage.setItem('barnamegy',JSON.stringify(state));
+      history.replaceState({miyarOwnBasketQuery:shareQuery(),miyarOwnBasketId:currentId},'');
+    } catch (e) {}
+    markOwnBasketEntry=false;
   }
+  if (!currentId) { try { adoptOrCreate(); } catch (e) {} }
+  if (!program) program = programFor(state);
   var meta = docMeta();
   document.body.setAttribute('data-pack', program.pack ? program.pack.id : '10-13');
   var sheets;
-  if (isGames()) {
+  if (isBasket()) {
+    sheets = [basketCover(),basketRules()];
+    program.weeks.forEach(function(w,i){sheets.push(basketWeek(w,i,program.weeks.length));});
+    sheets = sheets.concat(basketSources());
+  } else if (isGames()) {
     sheets = [sheetCover(), sheetRules69(), sheetAttendance()];
     program.weeks.forEach(function (w, i) { sheets.push(sheetWeek69(w, i, program.weeks.length)); });
     sheets.push(sheetSources());
@@ -2783,6 +3025,7 @@ function wireExec() {
 /* ---------------- صفحة إزاي بنبني ---------------- */
 
 function viewHow() {
+  if (basketSelected()) return basketHow();
   el('app').innerHTML =
     '<div class="wrap prose">' +
       '<h1>إزاي بنبني البرنامج</h1>' +
@@ -2833,13 +3076,13 @@ function writeStore(d) {
 function newId() { return 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
 
 function programName() {
-  return (state.team || state.coach || '').trim() || ('برنامج كرة القدم — ' + state.weeks + ' أسابيع');
+  return (state.team || state.coach || '').trim() || ('برنامج ' + sportName(state.sport) + ' — ' + state.weeks + ' أسابيع');
 }
 
 /* فتح لينك مشاركة تاني لنفس الإعدادات بيفتح نفس السجل بدل ما يعمل نسخة مكررة */
 function programSignature(st) {
   st = st || state;
-  return [st.phase, st.weeks, st.matchUnknown ? '' : (st.match || '')].join('|');
+  return [st.sport || 'football',st.phase, st.weeks, st.matchUnknown ? '' : (st.match || '')].join('|');
 }
 
 function adoptOrCreate() {
@@ -2847,7 +3090,7 @@ function adoptOrCreate() {
   var sig = programSignature();
   for (var i = 0; i < d.programs.length; i++) {
     var p = d.programs[i];
-    if (p && p.state && programSignature(p.state) === sig) { currentId = p.id; return p; }
+    if (p && p.state && programSignature(Object.assign({},p.state,{sport:recordSport(p)})) === sig) { currentId = p.id; return p; }
   }
   return createRecord();
 }
@@ -2859,7 +3102,7 @@ function createRecord() {
     name: programName(),
     sport: state.sport, phase: state.phase, weeks: state.weeks,
     createdAt: new Date().toISOString(), updatedAt: new Date().toISOString(),
-    state: { phase: state.phase, weeks: state.weeks, start: state.start, match: state.match, matchUnknown: state.matchUnknown, team: state.team, coach: state.coach, club: state.club },
+    state: { sport: state.sport, phase: state.phase, weeks: state.weeks, start: state.start, match: state.match, matchUnknown: state.matchUnknown, team: state.team, coach: state.coach, club: state.club },
     log: {}
   };
   d.programs.unshift(rec);
@@ -2915,7 +3158,7 @@ function viewSaved() {
   var rows = d.programs.map(function (p) {
     var planned = 0, done = 0;
     try {
-      var pr = buildProgram({ weeks: p.state.weeks, matchDate: p.state.matchUnknown ? null : (p.state.match || null), pack: PACKS[p.phase] || PACK10 });
+      var pr = recordSport(p)==='basket' ? recordBasketProgram(p) : buildProgram({ weeks: p.state.weeks, matchDate: p.state.matchUnknown ? null : (p.state.match || null), pack: PACKS[p.phase] || PACK10 });
       pr.weeks.forEach(function (w) {
         planned += w.sessions.length;
         w.sessions.forEach(function (s, si) { var e = p.log && p.log[execKey(w.n, si)]; if (e && e.st === 'done') done++; });
@@ -2924,7 +3167,7 @@ function viewSaved() {
     return '<div class="saved-card">' +
       '<div class="saved-main">' +
         '<div class="saved-name">' + esc(p.name) + '</div>' +
-        '<div class="saved-meta">كرة القدم · ' + esc((PHASES.filter(function (x) { return x.id === p.phase; })[0] || {}).name || p.phase) + ' · ' + nf(p.weeks) + ' أسابيع · اتحفظ ' + esc(fmtDate(p.createdAt)) + '</div>' +
+        '<div class="saved-meta">' + esc(sportName(recordSport(p))) + ' · ' + esc((PHASES.filter(function (x) { return x.id === p.phase; })[0] || {}).name || p.phase) + ' · ' + nf(p.weeks) + ' أسابيع · اتحفظ ' + esc(fmtDate(p.createdAt)) + '</div>' +
         '<div class="saved-prog"><b>' + nf(done) + '</b> من ' + nf(planned) + ' وحدة اتعملت</div>' +
       '</div>' +
       '<div class="saved-actions">' +
@@ -2958,11 +3201,14 @@ function viewSaved() {
       dd.programs.forEach(function (p) { if (p.id === id) rec = p; });
       if (!rec) return;
       currentId = id;
-      state.phase = rec.state.phase || rec.phase || '10-13';
+      state.sport = recordSport(rec);
+      state.phase = state.sport==='basket' ? '13-16' : rec.state.phase || rec.phase || '10-13';
       state.weeks = rec.state.weeks; state.start = rec.state.start || '';
       state.match = rec.state.match || ''; state.matchUnknown = !!rec.state.matchUnknown;
       state.team = rec.state.team || ''; state.coach = rec.state.coach || ''; state.club = rec.state.club || '';
       program = null;
+      syncURL();
+      if (basketSelected()) markOwnBasketEntry=true;
       location.hash = '#/program';
     });
   });
@@ -3090,6 +3336,8 @@ function adviceFor(r) {
 }
 
 function viewReport() {
+  var rec = currentRecord();
+  if (rec && recordSport(rec)==='basket') return basketReport(rec);
   var r = reportData();
   if (!r) {
     el('app').innerHTML = '<div class="wrap prose"><h1>التقرير</h1><p class="empty">مفيش برنامج مفتوح. افتح برنامج من «برامجي» أو اعمل واحد من الرئيسية.</p><p><a class="btn btn-primary" href="#/">ابدأ برنامج</a></p></div>';
@@ -3147,7 +3395,8 @@ function isISODate(s) {
   return !isNaN(new Date(String(s) + 'T00:00:00').getTime());
 }
 
-function readyPhase(id) {
+function readyPhase(id, sport) {
+  if (sport === 'basket') return id === '13-16';
   var p = PHASES.filter(function (x) { return x.id === id; })[0];
   return !!(p && p.ready && PACKS[id]);
 }
@@ -3174,19 +3423,30 @@ function applyShareParams(search) {
   var q;
   try { q = new URLSearchParams(search || ''); } catch (e) { return false; }
   var applied = false;
-  if (q.get('phase') && readyPhase(q.get('phase'))) { state.phase = q.get('phase'); applied = true; }
-  if (q.get('sport')) {
-    var ok = SPORTS.filter(function (s) { return s.id === q.get('sport') && s.ready; })[0];
-    if (ok) { state.sport = ok.id; applied = true; }
+  var oldSport=state.sport;
+  var linkSport=q.get('sport')==='basket' ? 'basket' : 'football';
+  var explicit=q.has('sport')||q.has('phase')||q.has('weeks')||q.has('match');
+  if (explicit && (linkSport==='basket' || oldSport==='basket')) {
+    state.sport=linkSport;
+    state.phase = linkSport==='basket' ? '13-16' : '10-13';
+    var own=linkSport==='basket' && oldSport==='basket' && history.state &&
+      history.state.miyarOwnBasketQuery===q.toString() && shareQuery()===q.toString() &&
+      readStore().programs.some(function(p){return p.id===history.state.miyarOwnBasketId && recordSport(p)==='basket';});
+    if (own) currentId=history.state.miyarOwnBasketId;
+    else { state.team=''; state.coach=''; state.club=''; state.start=''; }
+    state.weeks=8;
+    state.match=''; state.matchUnknown=true;
+    applied=true;
   }
+  if (q.get('phase') && readyPhase(q.get('phase'),state.sport)) { state.phase = q.get('phase'); applied = true; }
   var wk = parseInt(q.get('weeks'), 10);
   if (wk >= 4 && wk <= 12) { state.weeks = wk; applied = true; }
-  if (isISODate(q.get('start'))) { state.start = q.get('start'); applied = true; }
+  if (!basketSelected() && isISODate(q.get('start'))) { state.start = q.get('start'); applied = true; }
   if (isISODate(q.get('match'))) {
     state.match = q.get('match');
     state.matchUnknown = false;
     applied = true;
-    if (isNaN(wk)) { var sq = suggestWeeks(state.match, state.start); if (sq) state.weeks = sq; }
+    if (!basketSelected() && isNaN(wk)) { var sq = suggestWeeks(state.match, state.start); if (sq) state.weeks = sq; }
   }
   return applied;
 }
@@ -3202,7 +3462,7 @@ function syncURL() {
 
 function shareProgram() {
   var url = shareURL();
-  var text = 'برنامج تدريبي — كرة القدم · ' + nf(state.weeks) + ' أسابيع';
+  var text = 'برنامج تدريبي — ' + sportName(state.sport) + ' · ' + nf(state.weeks) + ' أسابيع';
   if (navigator.share) {
     navigator.share({ title: 'مِعيار — برنامج تدريبي جاهز للطباعة', text: text, url: url }).catch(function (err) {
       if (err && err.name === 'AbortError') return;
@@ -3294,6 +3554,7 @@ window.addEventListener('DOMContentLoaded', function () {
   } catch (e) {}
   /* اللينك بيغلب أي حالة محفوظة في الجلسة، عشان يفتح نفس البرنامج اللي اتبعت */
   try { if (applyShareParams(location.search)) cameWithParams = true; } catch (e) {}
+  if (basketSelected()) state.phase = '13-16';
   route();
 });
 </script>
